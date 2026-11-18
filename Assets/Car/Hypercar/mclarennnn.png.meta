@@ -1,0 +1,988 @@
+fileFormatVersion: 2
+guid: d629f631784a71044bbbeaea24b74091
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 661965944068306980
+    second: mclarennnn_0
+  - first:
+      213: 3826521837251898477
+    second: mclarennnn_1
+  - first:
+      213: -961336126367815219
+    second: mclarennnn_2
+  - first:
+      213: -3922182753557218164
+    second: mclarennnn_3
+  - first:
+      213: -1880214526936465179
+    second: mclarennnn_4
+  - first:
+      213: 3852627864705324285
+    second: mclarennnn_5
+  - first:
+      213: -1013705903362754725
+    second: mclarennnn_6
+  - first:
+      213: 3901133253253737181
+    second: mclarennnn_7
+  - first:
+      213: 3138718435845498400
+    second: mclarennnn_8
+  - first:
+      213: 7842525246980593315
+    second: mclarennnn_9
+  - first:
+      213: 7722715360417555433
+    second: mclarennnn_10
+  - first:
+      213: 5274317162352687857
+    second: mclarennnn_11
+  - first:
+      213: -7585308220016836358
+    second: mclarennnn_12
+  - first:
+      213: 3302111832214311614
+    second: mclarennnn_13
+  - first:
+      213: -5529942893586078608
+    second: mclarennnn_14
+  - first:
+      213: -5336883771447250968
+    second: mclarennnn_15
+  - first:
+      213: 8172316628456881291
+    second: mclarennnn_16
+  - first:
+      213: -9026819692453271294
+    second: mclarennnn_17
+  - first:
+      213: 4026600458414123231
+    second: mclarennnn_18
+  - first:
+      213: 2782436396446303247
+    second: mclarennnn_19
+  - first:
+      213: 553379949777320634
+    second: mclarennnn_20
+  - first:
+      213: 7881988301860000562
+    second: mclarennnn_21
+  - first:
+      213: -7534080928873124260
+    second: mclarennnn_22
+  - first:
+      213: 2304311368718393610
+    second: mclarennnn_23
+  - first:
+      213: 6210663898345396355
+    second: mclarennnn_24
+  - first:
+      213: 3336343765769562602
+    second: mclarennnn_25
+  - first:
+      213: -2408704292215481558
+    second: mclarennnn_26
+  - first:
+      213: -3677806751236349114
+    second: mclarennnn_27
+  - first:
+      213: 4539507953353003270
+    second: mclarennnn_28
+  - first:
+      213: 9217798526635869971
+    second: mclarennnn_29
+  - first:
+      213: 3188195855218427565
+    second: mclarennnn_30
+  - first:
+      213: -6587551614642393894
+    second: mclarennnn_31
+  - first:
+      213: -1864351395489703783
+    second: mclarennnn_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 137
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mclarennnn_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 2064
+        height: 714
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428f895d486cf2900800000000000000
+      internalID: 661965944068306980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_1
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 656
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6caca256598a1530800000000000000
+      internalID: 3826521837251898477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_2
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 65
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc9a81ee2e5a8a2f0800000000000000
+      internalID: -961336126367815219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_3
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 65
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8cfe06f09b9199c0800000000000000
+      internalID: -3922182753557218164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_4
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 47
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e04c6c79d228e5e0800000000000000
+      internalID: -1880214526936465179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_5
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 27
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4588f71a8477530800000000000000
+      internalID: 3852627864705324285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_6
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 47
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b57b85b0ad79ee1f0800000000000000
+      internalID: -1013705903362754725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_7
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 17
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda27a5560c932630800000000000000
+      internalID: 3901133253253737181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_8
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 15
+        width: 61
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0266a8aa9c7fe8b20800000000000000
+      internalID: 3138718435845498400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_9
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 31
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a69f40292f36dc60800000000000000
+      internalID: 7842525246980593315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_10
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 15
+        width: 35
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e3242f14b89c2b60800000000000000
+      internalID: 7722715360417555433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_11
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 29
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fa37ceb383223940800000000000000
+      internalID: 5274317162352687857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_12
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 13
+        width: 41
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0cb02dc529bb690800000000000000
+      internalID: -7585308220016836358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_13
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 7
+        width: 64
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb29fbf473573dd20800000000000000
+      internalID: 3302111832214311614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_14
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 17
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0742b97bc32b143b0800000000000000
+      internalID: -5529942893586078608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_15
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 15
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8efe6536c749fe5b0800000000000000
+      internalID: -5336883771447250968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_16
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 15
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8cb03fbca6e96170800000000000000
+      internalID: 8172316628456881291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_17
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 17
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20962dbd05b4ab280800000000000000
+      internalID: -9026819692453271294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_18
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 17
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd8e23878cb51e730800000000000000
+      internalID: 4026600458414123231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_19
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 18
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f04cc4c19233d9620800000000000000
+      internalID: 2782436396446303247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_20
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 15
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abafc44e1200ea700800000000000000
+      internalID: 553379949777320634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_21
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 13
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23356289992726d60800000000000000
+      internalID: 7881988301860000562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_22
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 17
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5ee87dff41917790800000000000000
+      internalID: -7534080928873124260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_23
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 17
+        width: 25
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a01aa582bfe8aff10800000000000000
+      internalID: 2304311368718393610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_24
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 15
+        width: 39
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3885838f8e5b03650800000000000000
+      internalID: 6210663898345396355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_25
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 15
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae9a84f6af21d4e20800000000000000
+      internalID: 3336343765769562602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_26
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 15
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b99854530929ed0800000000000000
+      internalID: -2408704292215481558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_27
+      rect:
+        serializedVersion: 2
+        x: 1257
+        y: 17
+        width: 21
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6432600ee3ec5fcc0800000000000000
+      internalID: -3677806751236349114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_28
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 13
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6019aa6ae629ffe30800000000000000
+      internalID: 4539507953353003270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_29
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 17
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31700470ce23cef70800000000000000
+      internalID: 9217798526635869971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_30
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 16
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da6caa01d3fbe3c20800000000000000
+      internalID: 3188195855218427565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_31
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 15
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adc60b575b05494a0800000000000000
+      internalID: -6587551614642393894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mclarennnn_32
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 14
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9981557984e7026e0800000000000000
+      internalID: -1864351395489703783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mclarennnn_0: 661965944068306980
+      mclarennnn_1: 3826521837251898477
+      mclarennnn_10: 7722715360417555433
+      mclarennnn_11: 5274317162352687857
+      mclarennnn_12: -7585308220016836358
+      mclarennnn_13: 3302111832214311614
+      mclarennnn_14: -5529942893586078608
+      mclarennnn_15: -5336883771447250968
+      mclarennnn_16: 8172316628456881291
+      mclarennnn_17: -9026819692453271294
+      mclarennnn_18: 4026600458414123231
+      mclarennnn_19: 2782436396446303247
+      mclarennnn_2: -961336126367815219
+      mclarennnn_20: 553379949777320634
+      mclarennnn_21: 7881988301860000562
+      mclarennnn_22: -7534080928873124260
+      mclarennnn_23: 2304311368718393610
+      mclarennnn_24: 6210663898345396355
+      mclarennnn_25: 3336343765769562602
+      mclarennnn_26: -2408704292215481558
+      mclarennnn_27: -3677806751236349114
+      mclarennnn_28: 4539507953353003270
+      mclarennnn_29: 9217798526635869971
+      mclarennnn_3: -3922182753557218164
+      mclarennnn_30: 3188195855218427565
+      mclarennnn_31: -6587551614642393894
+      mclarennnn_32: -1864351395489703783
+      mclarennnn_4: -1880214526936465179
+      mclarennnn_5: 3852627864705324285
+      mclarennnn_6: -1013705903362754725
+      mclarennnn_7: 3901133253253737181
+      mclarennnn_8: 3138718435845498400
+      mclarennnn_9: 7842525246980593315
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

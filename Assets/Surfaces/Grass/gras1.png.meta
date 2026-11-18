@@ -1,0 +1,2236 @@
+fileFormatVersion: 2
+guid: 20e4d3d2babed224ca80b5cfa12f3224
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2870940294307335422
+    second: gras1_0
+  - first:
+      213: 5343367398439300916
+    second: gras1_1
+  - first:
+      213: -496610113952209233
+    second: gras1_2
+  - first:
+      213: -903141192148229655
+    second: gras1_3
+  - first:
+      213: -7206536693023445051
+    second: gras1_4
+  - first:
+      213: 4034593506313213342
+    second: gras1_5
+  - first:
+      213: -5463312233449857797
+    second: gras1_6
+  - first:
+      213: 7092663024540615711
+    second: gras1_7
+  - first:
+      213: 292576098692067612
+    second: gras1_8
+  - first:
+      213: -2772793212615930149
+    second: gras1_9
+  - first:
+      213: 707013841506243924
+    second: gras1_10
+  - first:
+      213: 4961142453327888634
+    second: gras1_11
+  - first:
+      213: 458999849263568900
+    second: gras1_12
+  - first:
+      213: 2572166040369072230
+    second: gras1_13
+  - first:
+      213: 7079780049274206164
+    second: gras1_14
+  - first:
+      213: -3501910944983882616
+    second: gras1_15
+  - first:
+      213: -8968356417864171084
+    second: gras1_16
+  - first:
+      213: -4626278864486038634
+    second: gras1_17
+  - first:
+      213: -7574275887756158046
+    second: gras1_18
+  - first:
+      213: 6846509234866869916
+    second: gras1_19
+  - first:
+      213: 8251464577803357172
+    second: gras1_20
+  - first:
+      213: -150826890562361215
+    second: gras1_21
+  - first:
+      213: 6712589160076882926
+    second: gras1_22
+  - first:
+      213: 1493393543944411979
+    second: gras1_23
+  - first:
+      213: -7309455280176038089
+    second: gras1_24
+  - first:
+      213: -4511133084951266599
+    second: gras1_25
+  - first:
+      213: 4595402724993047935
+    second: gras1_26
+  - first:
+      213: 6302556835015081904
+    second: gras1_27
+  - first:
+      213: -1411661411651121263
+    second: gras1_28
+  - first:
+      213: 5826165070444657430
+    second: gras1_29
+  - first:
+      213: -2547007550680464272
+    second: gras1_30
+  - first:
+      213: 6950696986897197236
+    second: gras1_31
+  - first:
+      213: -4361338721325174495
+    second: gras1_32
+  - first:
+      213: 7311131065669334850
+    second: gras1_33
+  - first:
+      213: -3308956255460388675
+    second: gras1_34
+  - first:
+      213: -9055506360599309498
+    second: gras1_35
+  - first:
+      213: -333756930013000792
+    second: gras1_36
+  - first:
+      213: 7526627156677331035
+    second: gras1_37
+  - first:
+      213: 8172855679903425279
+    second: gras1_38
+  - first:
+      213: 6282064203626242781
+    second: gras1_39
+  - first:
+      213: 7748873103884640000
+    second: gras1_40
+  - first:
+      213: 3103893269658722591
+    second: gras1_41
+  - first:
+      213: -129682940903650140
+    second: gras1_42
+  - first:
+      213: 3802537162378535434
+    second: gras1_43
+  - first:
+      213: 2215010390072153561
+    second: gras1_44
+  - first:
+      213: 5700755310917273744
+    second: gras1_45
+  - first:
+      213: 3558396771464416066
+    second: gras1_46
+  - first:
+      213: 4539095208443826153
+    second: gras1_47
+  - first:
+      213: -4942511179020275057
+    second: gras1_48
+  - first:
+      213: 5120834485015538539
+    second: gras1_49
+  - first:
+      213: 5128664165501397530
+    second: gras1_50
+  - first:
+      213: 1359023476084076287
+    second: gras1_51
+  - first:
+      213: -33457081456934127
+    second: gras1_52
+  - first:
+      213: 5808221464795057589
+    second: gras1_53
+  - first:
+      213: 7182651568895886789
+    second: gras1_54
+  - first:
+      213: 3842710924898176063
+    second: gras1_55
+  - first:
+      213: -6161406532583927604
+    second: gras1_56
+  - first:
+      213: -4827349476990690314
+    second: gras1_57
+  - first:
+      213: -1487570954959443259
+    second: gras1_58
+  - first:
+      213: -922493865150066568
+    second: gras1_59
+  - first:
+      213: -2167849348865251
+    second: gras1_60
+  - first:
+      213: 1863351266232340594
+    second: gras1_61
+  - first:
+      213: 2556788385921503704
+    second: gras1_62
+  - first:
+      213: -7267718576330132503
+    second: gras1_63
+  - first:
+      213: -9149259110423643261
+    second: gras1_64
+  - first:
+      213: -5549482044989768763
+    second: gras1_65
+  - first:
+      213: 7405228391247488928
+    second: gras1_66
+  - first:
+      213: -7089548397065845654
+    second: gras1_67
+  - first:
+      213: -4338973534898430742
+    second: gras1_68
+  - first:
+      213: -3112596877980870746
+    second: gras1_69
+  - first:
+      213: 557259890595151355
+    second: gras1_70
+  - first:
+      213: 6828610051663422548
+    second: gras1_71
+  - first:
+      213: -1308878318618699984
+    second: gras1_72
+  - first:
+      213: 2855920529848497733
+    second: gras1_73
+  - first:
+      213: -5969774442063097534
+    second: gras1_74
+  - first:
+      213: -8232423189369999546
+    second: gras1_75
+  - first:
+      213: 5475135955603972826
+    second: gras1_76
+  - first:
+      213: 7701718652492871269
+    second: gras1_77
+  - first:
+      213: -3736441380161176709
+    second: gras1_78
+  - first:
+      213: 4308769637972580129
+    second: gras1_79
+  - first:
+      213: 4420524743361737927
+    second: gras1_80
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 54, y: 0, z: 60, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gras1_0
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 604
+        width: 43
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efc4b8d9cf0a7d720800000000000000
+      internalID: 2870940294307335422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_1
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 594
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43fa068a654772a40800000000000000
+      internalID: 5343367398439300916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_2
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 545
+        width: 37
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa623068bbfab19f0800000000000000
+      internalID: -496610113952209233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_3
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 548
+        width: 87
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e16bfbeed56773f0800000000000000
+      internalID: -903141192148229655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_4
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 559
+        width: 106
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cfe48f3f0d3dfb90800000000000000
+      internalID: -7206536693023445051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_5
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 522
+        width: 114
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9595e4fa61cdf730800000000000000
+      internalID: 4034593506313213342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_6
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 605
+        width: 120
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfcdc24387a6e24b0800000000000000
+      internalID: -5463312233449857797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_7
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 559
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f148a4931733e6260800000000000000
+      internalID: 7092663024540615711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_8
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 531
+        width: 86
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c117f4069607f0400800000000000000
+      internalID: 292576098692067612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_9
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 609
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdec966934f0589d0800000000000000
+      internalID: -2772793212615930149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_10
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 595
+        width: 26
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455934ac751dfc900800000000000000
+      internalID: 707013841506243924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_11
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 626
+        width: 39
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af008baa6c489d440800000000000000
+      internalID: 4961142453327888634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_12
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 595
+        width: 39
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40810575ee1be5600800000000000000
+      internalID: 458999849263568900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_13
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 605
+        width: 76
+        height: 47
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6688583c26b22b320800000000000000
+      internalID: 2572166040369072230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_14
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 574
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d7f2ecc17e604260800000000000000
+      internalID: 7079780049274206164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_15
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 576
+        width: 48
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884ee29ac86b66fc0800000000000000
+      internalID: -3501910944983882616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_16
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 607
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b18c16ba5ff98380800000000000000
+      internalID: -8968356417864171084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_17
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 603
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 693896242e72ccfb0800000000000000
+      internalID: -4626278864486038634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_18
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 611
+        width: 25
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2abdc77d534c2e690800000000000000
+      internalID: -7574275887756158046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_19
+      rect:
+        serializedVersion: 2
+        x: 1639
+        y: 606
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c96dbafefdfa30f50800000000000000
+      internalID: 6846509234866869916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_20
+      rect:
+        serializedVersion: 2
+        x: 1663
+        y: 617
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fb00bcb057138270800000000000000
+      internalID: 8251464577803357172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_21
+      rect:
+        serializedVersion: 2
+        x: 1667
+        y: 597
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 188247dfdb728edf0800000000000000
+      internalID: -150826890562361215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_22
+      rect:
+        serializedVersion: 2
+        x: 1678
+        y: 565
+        width: 22
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee33589b648e72d50800000000000000
+      internalID: 6712589160076882926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_23
+      rect:
+        serializedVersion: 2
+        x: 1684
+        y: 603
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4b1ba0148999b410800000000000000
+      internalID: 1493393543944411979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_24
+      rect:
+        serializedVersion: 2
+        x: 1693
+        y: 531
+        width: 66
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ff08b56299f8a90800000000000000
+      internalID: -7309455280176038089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_25
+      rect:
+        serializedVersion: 2
+        x: 1697
+        y: 591
+        width: 121
+        height: 73
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dab7f83c5c3561c0800000000000000
+      internalID: -4511133084951266599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_26
+      rect:
+        serializedVersion: 2
+        x: 1894
+        y: 560
+        width: 84
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7d921f4e6626cf30800000000000000
+      internalID: 4595402724993047935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_27
+      rect:
+        serializedVersion: 2
+        x: 1962
+        y: 607
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bfb8cf8c0e277750800000000000000
+      internalID: 6302556835015081904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_28
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 578
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f8867ec65c86ce0800000000000000
+      internalID: -1411661411651121263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_29
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 582
+        width: 61
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61b74a26342bad050800000000000000
+      internalID: 5826165070444657430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_30
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 594
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0740475902637acd0800000000000000
+      internalID: -2547007550680464272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_31
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 590
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b8a26d4516d57060800000000000000
+      internalID: 6950696986897197236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_32
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 576
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 121b1425a896973c0800000000000000
+      internalID: -4361338721325174495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_33
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 574
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2473b8bd7fa567560800000000000000
+      internalID: 7311131065669334850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_34
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 591
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db01af731d93412d0800000000000000
+      internalID: -3308956255460388675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_35
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 576
+        width: 18
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 643103371f0645280800000000000000
+      internalID: -9055506360599309498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_36
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 590
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab004927d14e5bf0800000000000000
+      internalID: -333756930013000792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_37
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 559
+        width: 35
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b588f8e6583f37860800000000000000
+      internalID: 7526627156677331035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_38
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 546
+        width: 49
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff26d2170f0db6170800000000000000
+      internalID: 8172855679903425279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_39
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 582
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd2e6510c106e2750800000000000000
+      internalID: 6282064203626242781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_40
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 588
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00f5f9e5807898b60800000000000000
+      internalID: 7748873103884640000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_41
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 583
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f11ebbecb7e331b20800000000000000
+      internalID: 3103893269658722591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_42
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 571
+        width: 23
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ac82066d06433ef0800000000000000
+      internalID: -129682940903650140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_43
+      rect:
+        serializedVersion: 2
+        x: 1356
+        y: 544
+        width: 102
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a026bc8076355c430800000000000000
+      internalID: 3802537162378535434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_44
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 574
+        width: 41
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5dc02d63c4dbe10800000000000000
+      internalID: 2215010390072153561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_45
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 579
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09845aa50c62d1f40800000000000000
+      internalID: 5700755310917273744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_46
+      rect:
+        serializedVersion: 2
+        x: 1515
+        y: 580
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b880da207f16130800000000000000
+      internalID: 3558396771464416066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_47
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 532
+        width: 100
+        height: 71
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9efc8fcfa0b1efe30800000000000000
+      internalID: 4539095208443826153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_48
+      rect:
+        serializedVersion: 2
+        x: 1654
+        y: 590
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f82791ce44ca86bb0800000000000000
+      internalID: -4942511179020275057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_49
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 563
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6bebe035dbd01740800000000000000
+      internalID: 5120834485015538539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_50
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 563
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a6cfcb2ecac2740800000000000000
+      internalID: 5128664165501397530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_51
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 565
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe686da6a83cd210800000000000000
+      internalID: 1359023476084076287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_52
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 573
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113c98036f2298ff0800000000000000
+      internalID: -33457081456934127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_53
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 537
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bd88e126a2fa9050800000000000000
+      internalID: 5808221464795057589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_54
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 521
+        width: 47
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5017deb87eda360800000000000000
+      internalID: 7182651568895886789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_55
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 575
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3c81150a3d045530800000000000000
+      internalID: 3842710924898176063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_56
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 542
+        width: 62
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc0509437694e7aa0800000000000000
+      internalID: -6161406532583927604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_57
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 567
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb5d412a3fc10db0800000000000000
+      internalID: -4827349476990690314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_58
+      rect:
+        serializedVersion: 2
+        x: 1874
+        y: 563
+        width: 8
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ca247319161b5be0800000000000000
+      internalID: -1487570954959443259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_59
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 561
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 870d04c97b4a233f0800000000000000
+      internalID: -922493865150066568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_60
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 558
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1362ad3a5c48fff0800000000000000
+      internalID: -2167849348865251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_61
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 565
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2709d8baa14fbd910800000000000000
+      internalID: 1863351266232340594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_62
+      rect:
+        serializedVersion: 2
+        x: 1834
+        y: 520
+        width: 33
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d112b49d798b7320800000000000000
+      internalID: 2556788385921503704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_63
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 550
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e3b55af570e32b90800000000000000
+      internalID: -7267718576330132503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_64
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 558
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b313d505d470180800000000000000
+      internalID: -9149259110423643261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_65
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 553
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cbf9f48b774cf2b0800000000000000
+      internalID: -5549482044989768763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_66
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 544
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a7a1fcbcf7a4c660800000000000000
+      internalID: 7405228391247488928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_67
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 544
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6443fe7b4ddc9d90800000000000000
+      internalID: -7089548397065845654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_68
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 525
+        width: 41
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aecde821f8ed8c3c0800000000000000
+      internalID: -4338973534898430742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_69
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 21
+        width: 2005
+        height: 502
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7d5f671a5ddc4d0800000000000000
+      internalID: -3112596877980870746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_70
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 510
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd3f720be8cbb700800000000000000
+      internalID: 557259890595151355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_71
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 520
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4546f0799a814ce50800000000000000
+      internalID: 6828610051663422548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_72
+      rect:
+        serializedVersion: 2
+        x: 1795
+        y: 118
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 037958c9a1ee5dde0800000000000000
+      internalID: -1308878318618699984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_73
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 87
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5467d50379442a720800000000000000
+      internalID: 2855920529848497733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_74
+      rect:
+        serializedVersion: 2
+        x: 1335
+        y: 91
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2419f9f26c9172da0800000000000000
+      internalID: -5969774442063097534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_75
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 99
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64fa9ecf9be80cd80800000000000000
+      internalID: -8232423189369999546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_76
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 81
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad26eb2a4279bfb40800000000000000
+      internalID: 5475135955603972826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_77
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 81
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56676d91f4002ea60800000000000000
+      internalID: 7701718652492871269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_78
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 46
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b3c6b7c5e752cc0800000000000000
+      internalID: -3736441380161176709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_79
+      rect:
+        serializedVersion: 2
+        x: 1307
+        y: 59
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 127185a2823dbcb30800000000000000
+      internalID: 4308769637972580129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gras1_80
+      rect:
+        serializedVersion: 2
+        x: 1627
+        y: 59
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c4b6e845dbd85d30800000000000000
+      internalID: 4420524743361737927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 1537655665
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gras1_0: 2870940294307335422
+      gras1_1: 5343367398439300916
+      gras1_10: 707013841506243924
+      gras1_11: 4961142453327888634
+      gras1_12: 458999849263568900
+      gras1_13: 2572166040369072230
+      gras1_14: 7079780049274206164
+      gras1_15: -3501910944983882616
+      gras1_16: -8968356417864171084
+      gras1_17: -4626278864486038634
+      gras1_18: -7574275887756158046
+      gras1_19: 6846509234866869916
+      gras1_2: -496610113952209233
+      gras1_20: 8251464577803357172
+      gras1_21: -150826890562361215
+      gras1_22: 6712589160076882926
+      gras1_23: 1493393543944411979
+      gras1_24: -7309455280176038089
+      gras1_25: -4511133084951266599
+      gras1_26: 4595402724993047935
+      gras1_27: 6302556835015081904
+      gras1_28: -1411661411651121263
+      gras1_29: 5826165070444657430
+      gras1_3: -903141192148229655
+      gras1_30: -2547007550680464272
+      gras1_31: 6950696986897197236
+      gras1_32: -4361338721325174495
+      gras1_33: 7311131065669334850
+      gras1_34: -3308956255460388675
+      gras1_35: -9055506360599309498
+      gras1_36: -333756930013000792
+      gras1_37: 7526627156677331035
+      gras1_38: 8172855679903425279
+      gras1_39: 6282064203626242781
+      gras1_4: -7206536693023445051
+      gras1_40: 7748873103884640000
+      gras1_41: 3103893269658722591
+      gras1_42: -129682940903650140
+      gras1_43: 3802537162378535434
+      gras1_44: 2215010390072153561
+      gras1_45: 5700755310917273744
+      gras1_46: 3558396771464416066
+      gras1_47: 4539095208443826153
+      gras1_48: -4942511179020275057
+      gras1_49: 5120834485015538539
+      gras1_5: 4034593506313213342
+      gras1_50: 5128664165501397530
+      gras1_51: 1359023476084076287
+      gras1_52: -33457081456934127
+      gras1_53: 5808221464795057589
+      gras1_54: 7182651568895886789
+      gras1_55: 3842710924898176063
+      gras1_56: -6161406532583927604
+      gras1_57: -4827349476990690314
+      gras1_58: -1487570954959443259
+      gras1_59: -922493865150066568
+      gras1_6: -5463312233449857797
+      gras1_60: -2167849348865251
+      gras1_61: 1863351266232340594
+      gras1_62: 2556788385921503704
+      gras1_63: -7267718576330132503
+      gras1_64: -9149259110423643261
+      gras1_65: -5549482044989768763
+      gras1_66: 7405228391247488928
+      gras1_67: -7089548397065845654
+      gras1_68: -4338973534898430742
+      gras1_69: -3112596877980870746
+      gras1_7: 7092663024540615711
+      gras1_70: 557259890595151355
+      gras1_71: 6828610051663422548
+      gras1_72: -1308878318618699984
+      gras1_73: 2855920529848497733
+      gras1_74: -5969774442063097534
+      gras1_75: -8232423189369999546
+      gras1_76: 5475135955603972826
+      gras1_77: 7701718652492871269
+      gras1_78: -3736441380161176709
+      gras1_79: 4308769637972580129
+      gras1_8: 292576098692067612
+      gras1_80: 4420524743361737927
+      gras1_9: -2772793212615930149
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

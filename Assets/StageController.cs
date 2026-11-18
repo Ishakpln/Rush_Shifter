@@ -1,0 +1,126 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+[DisallowMultipleComponent]
+public class StageController : MonoBehaviour
+{
+    [Tooltip("Number keys select these prefabs in order: 1, 2, 3, and so on.")]
+    [SerializeField] private GameObject[] vehicles = new GameObject[0];
+    [SerializeField, Min(0)] private int startingVehicleIndex;
+
+    private LevelSceneManager sceneManager;
+    private Vehicle currentVehicle;
+    private int currentVehicleIndex = -1;
+    private GameObject[] runSlots = Array.Empty<GameObject>();
+    private IReadOnlyDictionary<Enum, KeyCode>[] slotBindings;
+
+    public Vehicle CurrentVehicle => currentVehicle;
+    public int CurrentVehicleIndex => currentVehicleIndex;
+    public IReadOnlyList<GameObject> AvailableVehicles => vehicles;
+    public IReadOnlyList<GameObject> RunSlots => runSlots;
+
+    public bool Initialize(LevelSceneManager manager)
+    {
+        sceneManager = manager;
+        return sceneManager != null;
+    }
+
+    public void SetLoadout(GameObject[] slots, IReadOnlyDictionary<Enum, KeyCode>[] bindings)
+    {
+        ClearVehicle();
+        runSlots = slots != null ? (GameObject[])slots.Clone() : Array.Empty<GameObject>();
+        slotBindings = bindings;
+    }
+
+    public bool SpawnStartingVehicle()
+    {
+        if (startingVehicleIndex >= 0 && startingVehicleIndex < runSlots.Length && runSlots[startingVehicleIndex] != null)
+            return SelectVehicle(startingVehicleIndex);
+        for (int i = 0; i < runSlots.Length; i++)
+            if (runSlots[i] != null)
+                return SelectVehicle(i);
+        return false;
+    }
+
+    public void ClearVehicle()
+    {
+        if (currentVehicle != null)
+        {
+            currentVehicle.ControlsEnabled = false;
+            currentVehicle.gameObject.SetActive(false);
+            Destroy(currentVehicle.gameObject);
+        }
+        currentVehicle = null;
+        currentVehicleIndex = -1;
+    }
+
+    private void Update()
+    {
+        if (sceneManager == null || !sceneManager.IsRunning)
+            return;
+
+        for (int i = 0; i < Mathf.Min(runSlots.Length, 9); i++)
+        {
+            if (Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1 + i)) ||
+                Input.GetKeyDown((KeyCode)((int)KeyCode.Keypad1 + i)))
+            {
+                SelectVehicle(i);
+                break;
+            }
+        }
+    }
+
+    public bool SelectVehicle(int index)
+    {
+        if (sceneManager == null || !sceneManager.isActiveAndEnabled || !sceneManager.IsRunning)
+            return false;
+
+        if (currentVehicle != null && index == currentVehicleIndex)
+            return true;
+
+        if (index < 0 || index >= runSlots.Length || runSlots[index] == null)
+            return false;
+
+        GameObject prefab = runSlots[index];
+        Vehicle prefabVehicle = prefab.GetComponent<Vehicle>();
+        if (prefabVehicle == null || prefabVehicle.Body == null || !prefab.activeSelf || !prefabVehicle.enabled)
+        {
+            Debug.LogError("Each vehicle prefab needs an enabled Vehicle component and an assigned Body.", prefab);
+            return false;
+        }
+
+        GameObject replacementObject = Instantiate(prefab, sceneManager.SpawnPosition, prefab.transform.rotation);
+        Vehicle replacement = replacementObject.GetComponent<Vehicle>();
+        replacement.SetInputBindings(slotBindings != null && index < slotBindings.Length ? slotBindings[index] : null);
+        Vehicle previous = currentVehicle;
+        if (previous != null)
+        {
+            // The root stays at spawn while the chassis and wheels move independently.
+            // Align the new chassis, moving its entire suspension along with it.
+            float angle = previous.Body.rotation - replacement.Body.transform.eulerAngles.z;
+            replacement.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward) * replacement.transform.rotation;
+            Vector3 position = previous.Body.transform.position;
+            position.x = previous.Body.position.x;
+            position.y = previous.Body.position.y;
+            replacement.transform.position += position - replacement.Body.transform.position;
+        }
+
+        Physics2D.SyncTransforms();
+        if (previous != null)
+            replacement.CopyMotionFrom(previous);
+
+        currentVehicle = replacement;
+        currentVehicleIndex = index;
+        sceneManager.SetActiveVehicle(replacement, previous == null);
+
+        if (previous != null)
+        {
+            // Stop collisions immediately; Destroy completes at the end of the frame.
+            previous.gameObject.SetActive(false);
+            Destroy(previous.gameObject);
+        }
+
+        return true;
+    }
+}

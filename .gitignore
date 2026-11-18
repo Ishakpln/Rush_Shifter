@@ -1,0 +1,76 @@
+# Unity-generated folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emory[Cc]aptures/
+/[Rr]ecordings/
+/.utmp/
+
+# Generated IDE projects and personal settings
+/.vs/
+/.idea/
+/.gradle/
+/.consulo/
+/[Ee]xportedObj/
+/*.csproj
+/*.unityproj
+/*.sln
+/*.slnx
+*.suo
+*.user
+*.userprefs
+*.DotSettings.user
+*.pidb
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.booproj
+*.svd
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+/.vsconfig
+
+# Logs, temporary files, and crash reports
+*.log
+*.tmp
+/sysinfo.txt
+/mono_crash.*
+/.dirstamp
+/tmpinst-dir.stamp
+
+# Unity build backups and debug output
+/*_BackUpThisFolder_ButDontShipItWithYourGame/
+/*_BurstDebugInformation_DoNotShip/
+/*.apk
+/*.aab
+/*.obb
+/*.app
+/*.unitypackage
+/*.unitypackage.meta
+
+# Unity recovery files and generated Rider integration
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
+/[Aa]ssets/Plugins/Editor/JetBrains*
+/UIElementsSchema/
+/[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Blender backups; keep the original art files
+*.blend1
+*.blend2
+*.blend1.meta
+*.blend2.meta
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Keep Assets (including .meta files), Packages, ProjectSettings,
+# ArtSource, and the shared .vscode configuration in Git.

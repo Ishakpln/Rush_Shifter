@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1254" height="1254" viewBox="0 0 1254 1254">
+  <title>Symmetric five split-spoke wheel</title>
+  <desc>Transparent wheel sprite. Hub and tire share the center (627,627).
+    Outer tire radius: 600. Every sector repeats at exactly 72 degrees.
+    All shading is radial or repeated with its spoke. No brake calipers.</desc>
+  <defs>
+    <radialGradient id="tire-shine" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="600">
+      <stop offset="0" stop-color="#202227"/>
+      <stop offset="0.82" stop-color="#202227"/>
+      <stop offset="0.86" stop-color="#292c31"/>
+      <stop offset="0.91" stop-color="#303338"/>
+      <stop offset="0.96" stop-color="#292b30"/>
+      <stop offset="1" stop-color="#17191d"/>
+    </radialGradient>
+    <radialGradient id="rim-shine" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="505">
+      <stop offset="0" stop-color="#30333a"/>
+      <stop offset="0.89" stop-color="#383c43"/>
+      <stop offset="0.97" stop-color="#595d65"/>
+      <stop offset="1" stop-color="#363940"/>
+    </radialGradient>
+    <radialGradient id="spoke-shine" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="500">
+      <stop offset="0" stop-color="#373a41"/>
+      <stop offset="0.6" stop-color="#3c4047"/>
+      <stop offset="1" stop-color="#4b4f57"/>
+    </radialGradient>
+    <radialGradient id="disc-shade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="370">
+      <stop offset="0" stop-color="#74777c"/>
+      <stop offset="1" stop-color="#65686e"/>
+    </radialGradient>
+    <radialGradient id="hub-shine">
+      <stop offset="0" stop-color="#41454c"/>
+      <stop offset="0.8" stop-color="#3b3e45"/>
+      <stop offset="1" stop-color="#4c5058"/>
+    </radialGradient>
+    <g id="tread-mark" fill="none" stroke="#101115" stroke-width="7" stroke-linecap="round">
+      <path d="M 0 -585 L 0 -557"/>
+    </g>
+    <g id="tread-sector">
+      <use xlink:href="#tread-mark" transform="rotate(-27)"/>
+      <use xlink:href="#tread-mark" transform="rotate(-9)"/>
+      <use xlink:href="#tread-mark" transform="rotate(9)"/>
+      <use xlink:href="#tread-mark" transform="rotate(27)"/>
+    </g>
+    <g id="disc-holes" fill="#17191e">
+      <circle cx="0" cy="-235" r="5.2"/>
+      <circle cx="-64" cy="-278" r="5.2"/>
+      <circle cx="64" cy="-278" r="5.2"/>
+      <circle cx="-54" cy="-331" r="5.2"/>
+      <circle cx="54" cy="-331" r="5.2"/>
+      <circle cx="0" cy="-354" r="5.2"/>
+    </g>
+    <g id="spoke">
+      <path d="M -39 -94 L -53 -226 Q -55 -259 -75 -288
+        L -166 -422 Q -179 -442 -180 -459 L -142 -475
+        Q -136 -457 -124 -438 L -41 -322 Q -16 -291 0 -291
+        Q 16 -291 41 -322 L 124 -438 Q 136 -457 142 -475
+        L 180 -459 Q 179 -442 166 -422 L 75 -288
+        Q 55 -259 53 -226 L 39 -94 Z"
+        fill="url(#spoke-shine)" stroke="#101115" stroke-width="10" stroke-linejoin="round"/>
+      <g fill="none" stroke="#959aa4" stroke-width="4" stroke-linecap="round" opacity="0.22">
+        <path d="M -27 -151 L -37 -235 Q -39 -259 -51 -278"/>
+        <path d="M 27 -151 L 37 -235 Q 39 -259 51 -278"/>
+        <path d="M -73 -328 L -143 -431 Q -154 -448 -158 -459"/>
+        <path d="M 73 -328 L 143 -431 Q 154 -448 158 -459"/>
+      </g>
+    </g>
+    <g id="lug">
+      <circle cx="0" cy="-106" r="20" fill="#101115"/>
+      <circle cx="0" cy="-106" r="12.5" fill="url(#hub-shine)"/>
+    </g>
+  </defs>
+  <g transform="translate(627 627)">
+    <!-- The outside silhouette is this single circle, with no projecting shapes. -->
+    <circle r="600" fill="#101115"/>
+    <circle r="589" fill="url(#tire-shine)"/>
+    <circle r="575" fill="none" stroke="#727781" stroke-width="3" opacity="0.09"/>
+    <circle r="534" fill="none" stroke="#6d727b" stroke-width="3" opacity="0.12"/>
+    <g>
+      <use xlink:href="#tread-sector" transform="rotate(0)"/>
+      <use xlink:href="#tread-sector" transform="rotate(72)"/>
+      <use xlink:href="#tread-sector" transform="rotate(144)"/>
+      <use xlink:href="#tread-sector" transform="rotate(216)"/>
+      <use xlink:href="#tread-sector" transform="rotate(288)"/>
+    </g>
+    <circle r="511" fill="#101115"/>
+    <circle r="501" fill="url(#rim-shine)"/>
+    <circle r="489" fill="none" stroke="#9a9ea7" stroke-width="3" opacity="0.25"/>
+    <circle r="470" fill="#15171b" stroke="#101115" stroke-width="8"/>
+    <circle r="370" fill="url(#disc-shade)" stroke="#101115" stroke-width="9"/>
+    <circle r="347" fill="none" stroke="#55595f" stroke-width="3" opacity="0.35"/>
+    <g>
+      <use xlink:href="#disc-holes" transform="rotate(36)"/>
+      <use xlink:href="#disc-holes" transform="rotate(108)"/>
+      <use xlink:href="#disc-holes" transform="rotate(180)"/>
+      <use xlink:href="#disc-holes" transform="rotate(252)"/>
+      <use xlink:href="#disc-holes" transform="rotate(324)"/>
+    </g>
+    <g>
+      <use xlink:href="#spoke" transform="rotate(0)"/>
+      <use xlink:href="#spoke" transform="rotate(72)"/>
+      <use xlink:href="#spoke" transform="rotate(144)"/>
+      <use xlink:href="#spoke" transform="rotate(216)"/>
+      <use xlink:href="#spoke" transform="rotate(288)"/>
+    </g>
+    <circle r="139" fill="url(#spoke-shine)" stroke="#101115" stroke-width="8"/>
+    <g>
+      <use xlink:href="#lug" transform="rotate(36)"/>
+      <use xlink:href="#lug" transform="rotate(108)"/>
+      <use xlink:href="#lug" transform="rotate(180)"/>
+      <use xlink:href="#lug" transform="rotate(252)"/>
+      <use xlink:href="#lug" transform="rotate(324)"/>
+    </g>
+    <circle r="61" fill="url(#hub-shine)" stroke="#101115" stroke-width="9"/>
+    <circle r="50" fill="none" stroke="#8b909a" stroke-width="2" opacity="0.18"/>
+  </g>
+</svg>
