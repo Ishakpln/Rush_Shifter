@@ -47,6 +47,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aac0b6aa7960e54f81817c8c2fd9f92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Car
+  health: 100
+  vehicleName: Hill Car
+  previewSprite: {fileID: 183986859118846406, guid: 69631e89b4f9651428f209547e71d692, type: 3}
   wheels:
   - {fileID: 2686506351702801238}
   - {fileID: 7806669795680805603}
@@ -230,6 +233,7 @@ MonoBehaviour:
   tireGrip: {fileID: 6200000, guid: 31167c98c6946244fa4238cc435daa0e, type: 2}
   grassFriction: 1
   snowFriction: 0.1
+  asphaltFriction: 0.5
 --- !u!1 &4473897365145445409
 GameObject:
   m_ObjectHideFlags: 0
@@ -625,3 +629,4 @@ MonoBehaviour:
   tireGrip: {fileID: 6200000, guid: 31167c98c6946244fa4238cc435daa0e, type: 2}
   grassFriction: 1
   snowFriction: 0.1
+  asphaltFriction: 0.5

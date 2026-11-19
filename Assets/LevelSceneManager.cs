@@ -9,7 +9,7 @@ public class LevelSceneManager : MonoBehaviour
     [FormerlySerializedAs("car")]
     [SerializeField] private Vehicle vehicle;
     [SerializeField] private StageController stageController;
-    [Tooltip("Terrain prefabs with a Level component, in level selection order.")]
+    [Tooltip("Complete level prefabs with a Level component on the root, in level selection order.")]
     [SerializeField] private Level[] levels = Array.Empty<Level>();
     [SerializeField] private GameFlowUI menuUI;
     [SerializeField] private CameraScript followCamera;
@@ -18,7 +18,7 @@ public class LevelSceneManager : MonoBehaviour
 
     private GameObject[] runSlots;
     private IReadOnlyDictionary<Enum, KeyCode>[] runBindings;
-    private Level terrainInstance;
+    private Level levelInstance;
     private Transform start;
     private Collider2D finish;
 
@@ -61,12 +61,14 @@ public class LevelSceneManager : MonoBehaviour
     public bool StartLevel(Level level, GameObject[] slots, IReadOnlyDictionary<Enum, KeyCode>[] bindings)
     {
         if (level == null || level.gameObject.scene.IsValid() || !level.gameObject.activeSelf || !level.enabled ||
-            level.Terrain == null || !level.Terrain.transform.IsChildOf(level.transform) ||
-            level.Terrain.StartPosition == null || !level.Terrain.StartPosition.IsChildOf(level.transform) ||
-            level.Terrain.Finish == null || !level.Terrain.Finish.transform.IsChildOf(level.transform) ||
+            level.transform != level.transform.root ||
+            level.Terrain == null || level.Terrain.transform == level.transform || !level.Terrain.transform.IsChildOf(level.transform) ||
+            level.Terrain.StartPosition == null || !level.Terrain.StartPosition.IsChildOf(level.Terrain.transform) ||
+            level.Terrain.Finish == null || !level.Terrain.Finish.transform.IsChildOf(level.Terrain.transform) ||
+            (level.Backgrounds != null && (level.Backgrounds.transform == level.transform || !level.Backgrounds.transform.IsChildOf(level.transform))) ||
             !level.Terrain.Finish.isTrigger || slots == null || slots.Length != level.Slots)
         {
-            Debug.LogError("Assign a terrain prefab's Level component from the Project window. Its TerrainData, Start, and trigger Finish must belong to that prefab, and the vehicle slots must match Level.Slots.", this);
+            Debug.LogError("Assign a complete level prefab's root Level component from the Project window. Terrain and Backgrounds belong under Level; Start and trigger Finish belong under Terrain. Vehicle slots must match Level.Slots.", this);
             return false;
         }
         bool hasVehicle = false;
@@ -95,13 +97,13 @@ public class LevelSceneManager : MonoBehaviour
         stageController.SetLoadout(runSlots, runBindings);
         vehicle = null;
         followCamera.SetTarget(null);
-        ClearTerrain();
+        ClearLevel();
 
-        // Clone the whole prefab so Start, Finish, and surface data reference the live map.
+        // Clone the whole level, including its backgrounds, terrain, and live markers.
         // Keep its authored position because surface sections use world-space coordinates.
-        terrainInstance = Instantiate(CurrentLevel);
-        start = terrainInstance.Terrain.StartPosition;
-        finish = terrainInstance.Terrain.Finish;
+        levelInstance = Instantiate(CurrentLevel);
+        start = levelInstance.Terrain.StartPosition;
+        finish = levelInstance.Terrain.Finish;
         ElapsedTime = 0f;
         EarnedStars = 0;
         Physics2D.SyncTransforms();
@@ -111,9 +113,12 @@ public class LevelSceneManager : MonoBehaviour
         {
             IsRunning = false;
             Time.timeScale = 0f;
-            ClearTerrain();
+            ClearLevel();
             return false;
         }
+        // Center background layers on the actual starting view after the vehicle snaps the camera.
+        if (levelInstance.Backgrounds != null)
+            levelInstance.Backgrounds.Initialize(followCamera.transform);
         menuUI.ShowGameplay();
         return true;
     }
@@ -153,27 +158,27 @@ public class LevelSceneManager : MonoBehaviour
         stageController.ClearVehicle();
         vehicle = null;
         followCamera.SetTarget(null);
-        ClearTerrain();
+        ClearLevel();
         CurrentLevel = null;
         runSlots = null;
         runBindings = null;
         menuUI.ShowGarage();
     }
 
-    private void ClearTerrain()
+    private void ClearLevel()
     {
         start = null;
         finish = null;
-        if (terrainInstance == null) return;
+        if (levelInstance == null) return;
         // Disable immediately so a replacement cannot collide with the old map this frame.
-        terrainInstance.gameObject.SetActive(false);
-        Destroy(terrainInstance.gameObject);
-        terrainInstance = null;
+        levelInstance.gameObject.SetActive(false);
+        Destroy(levelInstance.gameObject);
+        levelInstance = null;
     }
 
     private void OnDestroy()
     {
-        ClearTerrain();
+        ClearLevel();
         // A paused menu must not leave the editor or the next scene paused.
         Time.timeScale = 1f;
     }

@@ -27,7 +27,7 @@ public sealed class TerrainDataEditor : Editor
         if (shape == null)
             EditorGUILayout.HelpBox("This terrain object needs a Sprite Shape Controller.", MessageType.Warning);
         else if (editingAsset)
-            EditorGUILayout.HelpBox("Open the terrain prefab in Prefab Mode to rebuild its collider.", MessageType.Info);
+            EditorGUILayout.HelpBox("Open the level prefab in Prefab Mode and select its Terrain child to rebuild the collider.", MessageType.Info);
 
         using (new EditorGUI.DisabledScope(shape == null || editingAsset || EditorApplication.isPlayingOrWillChangePlaymode))
         {
@@ -55,7 +55,7 @@ public sealed class TerrainDataEditor : Editor
     {
         if (terrain == null) throw new ArgumentNullException(nameof(terrain));
         if (EditorUtility.IsPersistent(terrain))
-            throw new InvalidOperationException("Open the terrain prefab in Prefab Mode before rebuilding.");
+            throw new InvalidOperationException("Open the level prefab in Prefab Mode and select its Terrain child before rebuilding.");
         if (!IsFinite(spacing) || spacing < 0.02f || !IsFinite(verticalOffset))
             throw new ArgumentException("Point Spacing must be at least 0.02, and both settings must be finite numbers.");
 

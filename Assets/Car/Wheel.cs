@@ -10,8 +10,12 @@ public class Wheel : MonoBehaviour
     [SerializeField, Min(0f)] private float snowFriction = 0.2f;
     [SerializeField, Min(0f)] private float asphaltFriction = 2f;
 
+    [Header("Current Contact")]
+    [Tooltip("Detected automatically during play. None means the wheel is not touching a configured terrain surface.")]
+    [SerializeField] private TerrainData.TerrainType currentSurface = TerrainData.TerrainType.None;
+
     public bool HasSurfaceContact { get; private set; }
-    public TerrainData.TerrainType CurrentSurface { get; private set; }
+    public TerrainData.TerrainType CurrentSurface => currentSurface;
 
     private readonly List<ContactPoint2D> contacts = new List<ContactPoint2D>(8);
     private CircleCollider2D wheelCollider;
@@ -32,6 +36,8 @@ public class Wheel : MonoBehaviour
 
     private void OnEnable()
     {
+        HasSurfaceContact = false;
+        currentSurface = TerrainData.TerrainType.None;
         if (wheelCollider != null)
             wheelCollider.sharedMaterial = runtimeGrip;
     }
@@ -39,6 +45,7 @@ public class Wheel : MonoBehaviour
     private void FixedUpdate()
     {
         HasSurfaceContact = false;
+        currentSurface = TerrainData.TerrainType.None;
         float friction = defaultFriction;
         float bestGroundNormal = 0.05f;
         Vector2 up = Physics2D.gravity.sqrMagnitude > 0f ? -Physics2D.gravity.normalized : Vector2.up;
@@ -65,7 +72,7 @@ public class Wheel : MonoBehaviour
 
             bestGroundNormal = groundNormal;
             HasSurfaceContact = true;
-            CurrentSurface = surface;
+            currentSurface = surface;
             switch (surface)
             {
                 case TerrainData.TerrainType.Snow: friction = snowFriction; break;
@@ -85,6 +92,7 @@ public class Wheel : MonoBehaviour
     private void OnDisable()
     {
         HasSurfaceContact = false;
+        currentSurface = TerrainData.TerrainType.None;
         if (wheelCollider != null)
             wheelCollider.sharedMaterial = originalGrip;
     }

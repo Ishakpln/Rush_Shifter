@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 [DisallowMultipleComponent]
@@ -9,16 +10,77 @@ public class GameFlowUI : MonoBehaviour
 {
     public enum Screen { Garage, Levels, Configuration, Gameplay, Results }
 
-    [Header("Optional background images; red is used until assigned")]
+    [Header("Menu backgrounds")]
     [SerializeField] private Sprite garageBackground;
     [SerializeField] private Sprite levelSelectionBackground;
     [SerializeField] private Sprite configurationBackground;
 
-    private static readonly Color Green = new Color(0.05f, 0.8f, 0.25f);
-    private static readonly Color Purple = new Color(0.56f, 0.1f, 1f);
-    private static readonly Color Cyan = new Color(0f, 1f, 0.92f);
-    private static readonly Color Yellow = new Color(1f, 0.85f, 0f);
+    [Header("Garage and configuration vehicle preview")]
+    [SerializeField] private Sprite vehicleShadow;
+    [Tooltip("Keeps this vehicle's preview size and tire baseline. Other previews follow their authored chassis sprite sizes and scales.")]
+    [SerializeField] private Vehicle previewReferenceVehicle;
+
+    [Header("UI artwork")]
+    [SerializeField] private Font menuFont;
+    [SerializeField] private Sprite backButtonSprite;
+    [SerializeField] private Sprite startButtonSprite;
+    [SerializeField] private Sprite upgradeButtonSprite;
+    [SerializeField] private Sprite leftArrowSprite;
+    [SerializeField] private Sprite rightArrowSprite;
+    [SerializeField] private Sprite controlsButtonSprite;
+    [SerializeField] private Sprite infoButtonSprite;
+    [SerializeField] private Sprite saveButtonSprite;
+    [SerializeField] private Sprite garageButtonSprite;
+    [SerializeField] private Sprite restartButtonSprite;
+    [SerializeField] private Sprite filledStarSprite;
+    [SerializeField] private Sprite emptyStarSprite;
+    [SerializeField] private Shader resultsBlurShader;
+
+    private sealed class VehiclePreview
+    {
+        public RectTransform Frame, Content;
+        public Image Image, Shadow;
+
+        public void Show(Vehicle prototype, Vehicle reference, bool showShadow)
+        {
+            Image.sprite = prototype != null ? prototype.PreviewSprite : null;
+            Image.enabled = Image.sprite != null;
+            Shadow.enabled = Image.sprite != null && showShadow;
+            UpdateLayout(prototype, reference);
+        }
+
+        public void UpdateLayout(Vehicle prototype, Vehicle reference)
+        {
+            if (prototype == null || Image.sprite == null) return;
+            Sprite referenceSprite = reference != null ? reference.PreviewSprite : null;
+            if (referenceSprite == null) referenceSprite = Image.sprite;
+            float referenceAspect = referenceSprite.rect.width / referenceSprite.rect.height;
+            float referenceWidth = Mathf.Min(Frame.rect.width, Frame.rect.height * referenceAspect);
+            float width = referenceWidth * AuthoredSpriteWidth(prototype) / AuthoredSpriteWidth(reference != null ? reference : prototype);
+            Vector2 size = new Vector2(width, width * Image.sprite.rect.height / Image.sprite.rect.width);
+            Vector2 baseline = new Vector2(0f, -0.5f * referenceWidth / referenceAspect);
+            if (Content.sizeDelta != size) Content.sizeDelta = size;
+            if (Content.anchoredPosition != baseline) Content.anchoredPosition = baseline;
+        }
+
+        private static float AuthoredSpriteWidth(Vehicle vehicle)
+        {
+            SpriteRenderer chassis = vehicle.Body != null ? vehicle.Body.GetComponent<SpriteRenderer>() : null;
+            if (chassis != null && chassis.sprite != null)
+            {
+                float width = chassis.drawMode == SpriteDrawMode.Simple ? chassis.sprite.bounds.size.x : chassis.size.x;
+                return Mathf.Max(0.001f, width * Mathf.Abs(chassis.transform.lossyScale.x));
+            }
+            return vehicle.PreviewSprite != null ? Mathf.Max(0.001f, vehicle.PreviewSprite.bounds.size.x) : 1f;
+        }
+    }
+
+    private static readonly Color TrayColor = new Color(0.075f, 0.09f, 0.10f, 0.72f);
+    private static readonly Color CellColor = new Color(0.045f, 0.055f, 0.06f, 0.75f);
+    private static readonly Color Gold = new Color(1f, 0.72f, 0.19f);
     private static readonly KeyCode[] Keys = (KeyCode[])Enum.GetValues(typeof(KeyCode));
+    private const int LevelsPerPage = 15;
+    private const int VisibleVehicleCells = 7;
 
     private LevelSceneManager manager;
     private StageController stage;
@@ -28,18 +90,23 @@ public class GameFlowUI : MonoBehaviour
     private readonly Dictionary<Screen, GameObject> panels = new Dictionary<Screen, GameObject>();
     private readonly Dictionary<GameObject, Dictionary<Enum, KeyCode>> bindings = new Dictionary<GameObject, Dictionary<Enum, KeyCode>>();
     private readonly Dictionary<Level, int[]> loadouts = new Dictionary<Level, int[]>();
-    private readonly List<Image> garageThumbnails = new List<Image>();
-    private readonly List<Image> configurationThumbnails = new List<Image>();
-    private readonly List<Image> gameplaySlotImages = new List<Image>();
+    private readonly List<GameObject> garageHighlights = new List<GameObject>();
+    private readonly List<GameObject> configurationHighlights = new List<GameObject>();
+    private readonly List<Graphic> gameplaySlotImages = new List<Graphic>();
     private readonly Dictionary<Enum, Text> bindingLabels = new Dictionary<Enum, Text>();
+    private readonly Image[] resultStars = new Image[3];
 
-    private Text garageName, configurationName, timerLabel, resultsTime, bindingTitle, bindingMessage;
-    private Image garagePreview, configurationPreview;
+    private Text timerLabel, resultsTime, bindingMessage, infoTitle, infoBody;
+    private VehiclePreview garagePreview, configurationPreview;
     private Button garageStart, configurationStart, controlsButton, previousPage, nextPage;
     private RectTransform levelContainer, slotContainer, gameplaySlots, bindingRows;
-    private GameObject controlsWindow;
-    private readonly MenuIcon[] resultStars = new MenuIcon[3];
-    private int selectedVehicleIndex, selectedLevelIndex = -1, levelPage;
+    private ScrollRect garageScroll, configurationScroll;
+    private GameObject controlsWindow, infoWindow;
+    private RawImage resultsBackdropView;
+    private RenderTexture resultsBackdrop;
+    private Material blurMaterial;
+    private Dictionary<Enum, KeyCode> draftBindings;
+    private int selectedVehicleIndex, selectedLevelIndex = -1, levelPage, editingVehicleIndex = -1;
     private Enum waitingForAction;
     private int waitingFrame;
 
@@ -61,19 +128,30 @@ public class GameFlowUI : MonoBehaviour
     private void Update()
     {
         if (manager == null) return;
+        if (CurrentScreen == Screen.Garage || CurrentScreen == Screen.Configuration)
+        {
+            Vehicle prototype = Prototype(selectedVehicleIndex);
+            Vehicle reference = PreviewReference;
+            if (CurrentScreen == Screen.Garage) garagePreview.UpdateLayout(prototype, reference);
+            else configurationPreview.UpdateLayout(prototype, reference);
+        }
         if (CurrentScreen == Screen.Gameplay)
         {
             int stars = manager.CurrentLevel.GetStars(manager.ElapsedTime);
             timerLabel.text = $"Time: {manager.ElapsedTime:0.00}s   Stars: {stars}/3";
             for (int i = 0; i < gameplaySlotImages.Count; i++)
-                gameplaySlotImages[i].color = i == stage.CurrentVehicleIndex ? Yellow : Color.white;
+                gameplaySlotImages[i].color = i == stage.CurrentVehicleIndex ? Gold : Color.white;
         }
-        if (waitingForAction == null || Time.frameCount <= waitingFrame || !Input.anyKeyDown) return;
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            CancelKeyCapture();
+            if (waitingForAction != null) CancelKeyCapture();
+            else if (controlsWindow.activeSelf) CloseControls();
+            else if (infoWindow.activeSelf) infoWindow.SetActive(false);
+            else if (CurrentScreen == Screen.Configuration) ShowLevelSelection();
+            else if (CurrentScreen == Screen.Levels) ShowGarage();
             return;
         }
+        if (waitingForAction == null || Time.frameCount <= waitingFrame || !Input.anyKeyDown) return;
         foreach (KeyCode key in Keys)
         {
             if (!Input.GetKeyDown(key)) continue;
@@ -87,11 +165,7 @@ public class GameFlowUI : MonoBehaviour
         }
     }
 
-    public void ShowGarage()
-    {
-        SetScreen(Screen.Garage);
-        RefreshPreview();
-    }
+    public void ShowGarage() => SetScreen(Screen.Garage);
 
     public void ShowLevelSelection()
     {
@@ -104,6 +178,12 @@ public class GameFlowUI : MonoBehaviour
         if (index < 0 || index >= VehicleCount || Prototype(index) == null) return;
         selectedVehicleIndex = index;
         RefreshPreview();
+    }
+
+    private void CycleVehicle(int direction)
+    {
+        if (VehicleCount > 0)
+            SelectVehicle((selectedVehicleIndex + direction + VehicleCount) % VehicleCount);
     }
 
     public void SelectLevel(int index)
@@ -119,7 +199,6 @@ public class GameFlowUI : MonoBehaviour
             loadouts[level] = slots;
         }
         SetScreen(Screen.Configuration);
-        RefreshPreview();
         RefreshSlots();
     }
 
@@ -157,56 +236,89 @@ public class GameFlowUI : MonoBehaviour
         {
             int slot = i;
             GameObject prefab = stage.RunSlots[i];
-            Button button = MakeButton(gameplaySlots, "Run slot " + (i + 1), SlotRect(i, stage.RunSlots.Count),
-                Color.white, "", () => stage.SelectVehicle(slot));
+            Button button = MakeRoundedButton(gameplaySlots, "Run slot " + (i + 1),
+                CellRect(i, stage.RunSlots.Count), Color.white, "", () => stage.SelectVehicle(slot), 7f);
             button.interactable = prefab != null;
-            gameplaySlotImages.Add(button.image);
+            gameplaySlotImages.Add(button.targetGraphic);
             Vehicle prototype = prefab != null ? prefab.GetComponent<Vehicle>() : null;
-            AddPreview(button.transform, prototype != null ? prototype.PreviewSprite : null, new Rect(0.08f, 0.2f, 0.84f, 0.75f));
-            MakeText(button.transform, "Slot number", new Rect(0f, 0f, 1f, 0.26f), (i + 1).ToString(), 17, Color.black);
+            AddPreview(button.transform, prototype != null ? prototype.PreviewSprite : null, new Rect(0.06f, 0.24f, 0.88f, 0.7f));
+            MakeText(button.transform, "Slot number", new Rect(0f, 0f, 1f, 0.24f), (i + 1).ToString(), 17, Color.black);
         }
     }
 
     public void ShowResults(float seconds, int stars)
     {
+        CaptureResultsBackdrop();
         SetScreen(Screen.Results);
-        resultsTime.text = $"Time: {seconds:0.00}s";
+        resultsTime.text = $"Time: {seconds:0.00}";
         for (int i = 0; i < resultStars.Length; i++)
-            resultStars[i].color = i < stars ? Yellow : new Color(0.4f, 0.4f, 0.4f);
+            resultStars[i].sprite = i < stars ? filledStarSprite : emptyStarSprite;
     }
 
     public void OpenControls()
     {
         Vehicle prototype = Prototype(selectedVehicleIndex);
         if (prototype == null) return;
+        editingVehicleIndex = selectedVehicleIndex;
+        draftBindings = new Dictionary<Enum, KeyCode>(Profile(editingVehicleIndex));
         controlsWindow.SetActive(true);
-        bindingTitle.text = prototype.DisplayName + " controls";
         Clear(bindingRows);
         bindingLabels.Clear();
         int count = prototype.AvailableActions.Count;
         for (int i = 0; i < count; i++)
         {
             Vehicle.ActionDefinition definition = prototype.AvailableActions[i];
-            float height = Mathf.Min(0.23f, 1f / Mathf.Max(1, count));
+            float height = Mathf.Min(0.4f, 1f / Mathf.Max(1, count));
             float bottom = 1f - (i + 1) * height;
-            MakeText(bindingRows, definition.Name, new Rect(0f, bottom, 0.48f, height * 0.8f), definition.Name, 25, Color.black);
-            Button button = MakeButton(bindingRows, definition.Name + " key", new Rect(0.52f, bottom, 0.48f, height * 0.8f),
-                new Color(0.85f, 0.85f, 0.85f), "", () => BeginKeyCapture(definition.Id));
-            bindingLabels[definition.Id] = button.GetComponentInChildren<Text>();
+            MakeText(bindingRows, definition.Name, new Rect(0f, bottom, 0.6f, height * 0.8f),
+                definition.Name, 56, Color.black, TextAnchor.MiddleLeft);
+            Button button = MakeRoundedButton(bindingRows, definition.Name + " key",
+                new Rect(0.67f, bottom + height * 0.08f, 0.32f, height * 0.66f),
+                new Color(0.87f, 0.87f, 0.87f), "", () => BeginKeyCapture(definition.Id), 100f);
+            bindingLabels[definition.Id] = MakeText(button.transform, "Key", new Rect(0.04f, 0.02f, 0.92f, 0.96f), "", 52, Color.black);
+            if (i < count - 1)
+            {
+                Image line = MakeImage(bindingRows, "Divider", new Rect(0.01f, bottom - height * 0.04f, 0.98f, 0f), new Color(0.76f, 0.76f, 0.76f));
+                line.rectTransform.sizeDelta = new Vector2(0f, 1f);
+                line.raycastTarget = false;
+            }
         }
         CancelKeyCapture();
     }
 
+    public void SaveControls()
+    {
+        if (draftBindings == null || editingVehicleIndex < 0) return;
+        Dictionary<Enum, KeyCode> profile = Profile(editingVehicleIndex);
+        foreach (KeyValuePair<Enum, KeyCode> pair in draftBindings)
+        {
+            profile[pair.Key] = pair.Value;
+            PlayerPrefs.SetInt(BindingPreferenceKey(editingVehicleIndex, pair.Key), (int)pair.Value);
+        }
+        PlayerPrefs.Save();
+        CloseControls();
+    }
+
+    private void CloseControls()
+    {
+        waitingForAction = null;
+        draftBindings = null;
+        editingVehicleIndex = -1;
+        bindingLabels.Clear();
+        controlsWindow.SetActive(false);
+    }
+
     public bool TryRebindAction(Enum action, KeyCode key, out string message)
     {
-        message = "Choose another key. R and 1-9 are used for restart and vehicle slots.";
+        message = "Choose another key. R and 1-9 are reserved.";
         if (key == KeyCode.None || key == KeyCode.Escape || key == KeyCode.R ||
             (key >= KeyCode.Alpha1 && key <= KeyCode.Alpha9) ||
             (key >= KeyCode.Keypad1 && key <= KeyCode.Keypad9) ||
             (key >= KeyCode.Mouse0 && key <= KeyCode.Mouse6)) return false;
         Vehicle prototype = Prototype(selectedVehicleIndex);
         if (prototype == null) return false;
-        Dictionary<Enum, KeyCode> profile = Profile(selectedVehicleIndex);
+        Dictionary<Enum, KeyCode> profile = draftBindings != null && editingVehicleIndex == selectedVehicleIndex
+            ? draftBindings : Profile(selectedVehicleIndex);
         if (!profile.ContainsKey(action)) return false;
         foreach (Vehicle.ActionDefinition definition in prototype.AvailableActions)
         {
@@ -217,8 +329,20 @@ public class GameFlowUI : MonoBehaviour
             }
         }
         profile[action] = key;
-        message = action + " = " + key;
+        message = "";
         return true;
+    }
+
+    private void OpenVehicleInfo()
+    {
+        Vehicle prototype = Prototype(selectedVehicleIndex);
+        if (prototype == null) return;
+        infoTitle.text = prototype.DisplayName;
+        var lines = new List<string>();
+        foreach (Vehicle.ActionDefinition definition in prototype.AvailableActions)
+            lines.Add(definition.Name + "   " + Profile(selectedVehicleIndex)[definition.Id]);
+        infoBody.text = string.Join("\n\n", lines);
+        infoWindow.SetActive(true);
     }
 
     public Sprite GetVehiclePreview(int index) => Prototype(index) != null ? Prototype(index).PreviewSprite : null;
@@ -230,6 +354,9 @@ public class GameFlowUI : MonoBehaviour
         return prefab != null ? prefab.GetComponent<Vehicle>() : null;
     }
 
+    private string BindingPreferenceKey(int index, Enum action) =>
+        "VehicleControls." + stage.AvailableVehicles[index].name + "." + action.GetType().FullName + "." + action;
+
     private Dictionary<Enum, KeyCode> Profile(int index)
     {
         GameObject prefab = stage.AvailableVehicles[index];
@@ -237,26 +364,49 @@ public class GameFlowUI : MonoBehaviour
         {
             profile = new Dictionary<Enum, KeyCode>();
             foreach (Vehicle.ActionDefinition definition in Prototype(index).AvailableActions)
-                profile[definition.Id] = definition.DefaultKey;
+            {
+                int saved = PlayerPrefs.GetInt(BindingPreferenceKey(index, definition.Id), (int)definition.DefaultKey);
+                profile[definition.Id] = Enum.IsDefined(typeof(KeyCode), saved) ? (KeyCode)saved : definition.DefaultKey;
+            }
             bindings[prefab] = profile;
         }
         return profile;
     }
 
+    private Vehicle PreviewReference
+    {
+        get
+        {
+            if (previewReferenceVehicle != null) return previewReferenceVehicle;
+            for (int i = 0; i < VehicleCount; i++)
+            {
+                Vehicle prototype = Prototype(i);
+                if (prototype != null && prototype.PreviewSprite != null) return prototype;
+            }
+            return null;
+        }
+    }
+
     private void RefreshPreview()
     {
         Vehicle prototype = Prototype(selectedVehicleIndex);
-        string title = prototype != null ? prototype.DisplayName : "Assign vehicle prefabs";
-        garageName.text = configurationName.text = title;
-        garagePreview.sprite = configurationPreview.sprite = prototype != null ? prototype.PreviewSprite : null;
-        garagePreview.enabled = configurationPreview.enabled = prototype != null && prototype.PreviewSprite != null;
+        Vehicle reference = PreviewReference;
+        garagePreview.Show(prototype, reference, vehicleShadow != null);
+        configurationPreview.Show(prototype, reference, vehicleShadow != null);
         garageStart.interactable = controlsButton.interactable = prototype != null;
-        for (int i = 0; i < garageThumbnails.Count; i++)
+        for (int i = 0; i < garageHighlights.Count; i++)
         {
-            Color color = i == selectedVehicleIndex ? new Color(0.8f, 0.8f, 0.8f) : Color.white;
-            garageThumbnails[i].color = color;
-            configurationThumbnails[i].color = color;
+            garageHighlights[i].SetActive(i == selectedVehicleIndex);
+            configurationHighlights[i].SetActive(i == selectedVehicleIndex);
         }
+        RevealVehicle(garageScroll);
+        RevealVehicle(configurationScroll);
+    }
+
+    private void RevealVehicle(ScrollRect scroll)
+    {
+        if (VehicleCount <= VisibleVehicleCells) return;
+        scroll.horizontalNormalizedPosition = Mathf.Clamp01((selectedVehicleIndex - 3f) / (VehicleCount - VisibleVehicleCells));
     }
 
     private void RefreshSlots()
@@ -264,19 +414,22 @@ public class GameFlowUI : MonoBehaviour
         Clear(slotContainer);
         bool any = false;
         int[] slots = loadouts[SelectedLevel];
+        Vector2 maximum = slotContainer.anchorMax;
+        maximum.x = slotContainer.anchorMin.x + Mathf.Min(0.53f, 0.05f * slots.Length + 0.008f);
+        slotContainer.anchorMax = maximum;
         for (int i = 0; i < slots.Length; i++)
         {
             int index = slots[i];
             any |= index >= 0;
-            Button button = MakeButton(slotContainer, "Loadout slot " + (i + 1), SlotRect(i, slots.Length),
-                Color.black, "", () => SelectVehicle(index));
-            Outline outline = button.gameObject.AddComponent<Outline>();
-            outline.effectColor = Color.white;
-            outline.effectDistance = new Vector2(0.6f, -0.6f);
+            float cellWidth = 1f / slots.Length;
+            Button button = MakeRoundedButton(slotContainer, "Loadout slot " + (i + 1),
+                new Rect(i * cellWidth + 0.012f, 0.25f, cellWidth - 0.024f, 0.72f),
+                Color.white, "", () => SelectVehicle(index), 6f);
             button.gameObject.AddComponent<VehicleSlotDropTarget>().Initialize(this, i);
-            AddPreview(button.transform, GetVehiclePreview(index), new Rect(0.04f, 0.2f, 0.92f, 0.78f));
-            MakeText(button.transform, "Slot number", new Rect(0f, 0f, 1f, 0.28f), (i + 1).ToString(), 17,
-                Color.white);
+            AddPreview(button.transform, GetVehiclePreview(index), new Rect(0.04f, 0.08f, 0.92f, 0.84f));
+            RectTransform badge = MakePanel(slotContainer, "Slot badge " + (i + 1),
+                new Rect(i * cellWidth + cellWidth * 0.4f, 0.015f, cellWidth * 0.2f, 0.19f), Color.white, 100f).rectTransform;
+            MakeText(badge, "Slot number", new Rect(0f, 0f, 1f, 1f), (i + 1).ToString(), 14, Color.black);
         }
         configurationStart.interactable = any;
     }
@@ -284,21 +437,21 @@ public class GameFlowUI : MonoBehaviour
     private void RefreshLevels()
     {
         Clear(levelContainer);
-        const int perPage = 18;
-        int first = levelPage * perPage;
-        Vector2 size = levelContainer.rect.size;
-        float square = Mathf.Min(size.x * 0.12f, size.y * 0.25f);
-        for (int i = first; i < Mathf.Min(levels.Length, first + perPage); i++)
+        int pageCount = Mathf.Max(1, Mathf.CeilToInt(levels.Length / (float)LevelsPerPage));
+        levelPage = Mathf.Clamp(levelPage, 0, pageCount - 1);
+        int first = levelPage * LevelsPerPage;
+        for (int i = first; i < Mathf.Min(levels.Length, first + LevelsPerPage); i++)
         {
             int index = i;
             int cell = i - first;
-            MakeButton(levelContainer, "Level " + (i + 1),
-                new Rect(0.035f + cell % 6 * 0.155f, 0.67f - cell / 6 * 0.31f,
-                    square / Mathf.Max(1f, size.x), square / Mathf.Max(1f, size.y)),
-                Color.white, (i + 1).ToString(), () => SelectLevel(index));
+            RectTransform space = MakeRect(levelContainer, "Level cell " + (i + 1),
+                new Rect(0.065f + cell % 5 * 0.185f, 0.70f - cell / 5 * 0.285f, 0.13f, 0.195f));
+            Button button = MakeRoundedButton(space, "Level " + (i + 1), new Rect(0f, 0f, 1f, 1f),
+                new Color(0.95f, 0.95f, 0.95f), (i + 1).ToString(), () => SelectLevel(index), 12f, 2f, 52);
+            button.interactable = levels[i] != null;
         }
         previousPage.interactable = levelPage > 0;
-        nextPage.interactable = first + perPage < levels.Length;
+        nextPage.interactable = levelPage + 1 < pageCount;
     }
 
     private void BeginKeyCapture(Enum action)
@@ -306,37 +459,38 @@ public class GameFlowUI : MonoBehaviour
         CancelKeyCapture();
         waitingForAction = action;
         waitingFrame = Time.frameCount;
-        bindingLabels[action].text = "Press a key...";
-        bindingMessage.text = "Press a keyboard key. Escape cancels.";
+        bindingLabels[action].text = "...";
+        bindingMessage.text = "Press a key. Escape cancels.";
     }
 
     private void CancelKeyCapture()
     {
         waitingForAction = null;
         RefreshBindingLabels();
-        bindingMessage.text = "Click a key to change it. R restarts; 1-9 select vehicle slots.";
+        bindingMessage.text = "";
     }
 
     private void RefreshBindingLabels()
     {
         if (Prototype(selectedVehicleIndex) == null) return;
-        Dictionary<Enum, KeyCode> profile = Profile(selectedVehicleIndex);
+        Dictionary<Enum, KeyCode> profile = draftBindings ?? Profile(selectedVehicleIndex);
         foreach (KeyValuePair<Enum, Text> pair in bindingLabels) pair.Value.text = profile[pair.Key].ToString();
     }
 
     private void SetScreen(Screen screen)
     {
+        CloseControls();
+        infoWindow.SetActive(false);
         CurrentScreen = screen;
         foreach (KeyValuePair<Screen, GameObject> panel in panels) panel.Value.SetActive(panel.Key == screen);
-        waitingForAction = null;
-        controlsWindow.SetActive(false);
+        RefreshPreview();
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         Canvas.ForceUpdateCanvases();
     }
 
     private void BuildUI()
     {
-        font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        font = menuFont != null ? menuFont : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         var root = new GameObject("Menu Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         root.transform.SetParent(transform, false);
         canvas = root.GetComponent<Canvas>();
@@ -350,83 +504,226 @@ public class GameFlowUI : MonoBehaviour
             new GameObject("Menu Event System", typeof(EventSystem), typeof(StandaloneInputModule));
 
         RectTransform garage = Panel(Screen.Garage, garageBackground);
-        RectTransform selection = Panel(Screen.Levels, levelSelectionBackground);
-        RectTransform configuration = Panel(Screen.Configuration, configurationBackground);
+        RectTransform selection = Panel(Screen.Levels, levelSelectionBackground != null ? levelSelectionBackground : garageBackground);
+        RectTransform configuration = Panel(Screen.Configuration, configurationBackground != null ? configurationBackground : garageBackground);
         RectTransform gameplay = Panel(Screen.Gameplay, null, false);
-        RectTransform results = Panel(Screen.Results, null);
+        RectTransform results = Panel(Screen.Results, null, false);
 
-        BuildVehicleView(garage, out garageName, out garagePreview);
-        BuildVehicleView(configuration, out configurationName, out configurationPreview);
-        Button upgrade = MakeButton(garage, "Upgrade (not implemented)", new Rect(0.41f, 0.16f, 0.16f, 0.065f),
-            new Color(0.8f, 0.8f, 0.8f), "Upgrade", null);
+        garagePreview = BuildVehicleView(garage);
+        configurationPreview = BuildVehicleView(configuration);
+        Button upgrade = MakeImageButton(garage, "Upgrade (not implemented)", new Rect(0.425f, 0.16f, 0.15f, 0.09f), upgradeButtonSprite, "Upgrade", null);
         upgrade.interactable = false;
-        Button garageBack = MakeButton(garage, "Back", new Rect(0.035f, 0.045f, 0.065f, 0.08f), Purple, "Back", null);
+        ColorBlock upgradeColors = upgrade.colors;
+        upgradeColors.disabledColor = Color.white;
+        upgrade.colors = upgradeColors;
+        Button garageBack = MakeImageButton(garage, "Back", BackRect, backButtonSprite, "Back", null);
         garageBack.interactable = false;
-        garageStart = MakeButton(garage, "Start", new Rect(0.85f, 0.045f, 0.125f, 0.08f), Cyan, "Start", ShowLevelSelection);
-        RectTransform garageBar = MakeImage(garage, "Vehicle thumbnails", new Rect(0.27f, 0.045f, 0.46f, 0.085f), Color.white).rectTransform;
-        RectTransform configurationBar = MakeImage(configuration, "Draggable vehicles", new Rect(0.27f, 0.045f, 0.46f, 0.085f), Color.white).rectTransform;
-        for (int i = 0; i < VehicleCount; i++)
+        ColorBlock backColors = garageBack.colors;
+        backColors.disabledColor = Color.white;
+        garageBack.colors = backColors;
+        garageStart = MakeImageButton(garage, "Start", StartRect, startButtonSprite, "Start", ShowLevelSelection);
+        MakeImageButton(garage, "Vehicle info", new Rect(0.74f, 0.165f, 0.045f, 0.07f), infoButtonSprite, "i", OpenVehicleInfo);
+        garageScroll = BuildVehicleTray(garage, "Vehicle thumbnails", false, garageHighlights);
+        configurationScroll = BuildVehicleTray(configuration, "Draggable vehicles", true, configurationHighlights);
+
+        MakeImageButton(selection, "Back", BackRect, backButtonSprite, "Back", ShowGarage);
+        levelContainer = MakePanel(selection, "Level button container", new Rect(0.14f, 0.105f, 0.69f, 0.75f),
+            new Color(0.32f, 0.33f, 0.33f), 40f, 5f).rectTransform;
+        previousPage = MakeImageButton(selection, "Previous levels", new Rect(0.028f, 0.40f, 0.065f, 0.12f),
+            leftArrowSprite, "<", () => { levelPage--; RefreshLevels(); });
+        nextPage = MakeImageButton(selection, "Next levels", new Rect(0.91f, 0.40f, 0.065f, 0.12f),
+            rightArrowSprite, ">", () => { levelPage++; RefreshLevels(); });
+
+        MakeImageButton(configuration, "Back", BackRect, backButtonSprite, "Back", ShowLevelSelection);
+        configurationStart = MakeImageButton(configuration, "Start", StartRect, startButtonSprite, "Start", () => StartConfiguredLevel());
+        slotContainer = MakePanel(configuration, "Level vehicle slots", new Rect(0.20f, 0.145f, 0.25f, 0.105f), TrayColor, 5f).rectTransform;
+        controlsButton = MakeImageButton(configuration, "Vehicle controls", new Rect(0.69f, 0.16f, 0.10f, 0.065f),
+            controlsButtonSprite, "Controls", OpenControls);
+
+        timerLabel = MakeText(gameplay, "Run timer", new Rect(0.015f, 0.9f, 0.5f, 0.08f), "Time: 0.00s", 29, Color.white, TextAnchor.MiddleLeft);
+        timerLabel.fontStyle = FontStyle.Normal;
+        timerLabel.gameObject.AddComponent<Shadow>().effectColor = new Color(0f, 0f, 0f, 0.8f);
+        gameplaySlots = MakePanel(gameplay, "Equipped vehicle slots", new Rect(0.35f, 0.02f, 0.3f, 0.085f), TrayColor, 8f).rectTransform;
+
+        resultsBackdropView = MakeRect(results, "Blurred gameplay", new Rect(0f, 0f, 1f, 1f)).gameObject.AddComponent<RawImage>();
+        resultsBackdropView.raycastTarget = false;
+        MakeImage(results, "Results tint", new Rect(0f, 0f, 1f, 1f), new Color(0.21f, 0.20f, 0.20f, 0.62f));
+        MakeText(results, "Finished", new Rect(0.25f, 0.68f, 0.5f, 0.12f), "Finished", 56, Color.white);
+        resultsTime = MakeText(results, "Completion time", new Rect(0.25f, 0.61f, 0.5f, 0.07f), "", 27, Color.white);
+        resultsTime.fontStyle = FontStyle.Normal;
+        RectTransform starRow = MakeRect(results, "Stars", new Rect(0.37f, 0.43f, 0.26f, 0.15f));
+        for (int i = 0; i < 3; i++)
         {
-            AddThumbnail(garageBar, i, false, garageThumbnails);
-            AddThumbnail(configurationBar, i, true, configurationThumbnails);
+            resultStars[i] = MakeImage(starRow, "Star " + (i + 1), new Rect(i / 3f + 0.018f, 0f, 0.297f, 1f), Color.white);
+            resultStars[i].sprite = emptyStarSprite;
+            resultStars[i].preserveAspect = true;
+            resultStars[i].raycastTarget = false;
+        }
+        MakeImageButton(results, "Garage", new Rect(0.37f, 0.255f, 0.11f, 0.08f), garageButtonSprite, "Garage", manager.ReturnToGarage);
+        MakeImageButton(results, "Restart", new Rect(0.52f, 0.255f, 0.11f, 0.08f), restartButtonSprite, "Restart", manager.RestartLevel);
+
+        controlsWindow = MakeImage(CanvasTransform, "Controls window", new Rect(0f, 0f, 1f, 1f), new Color(0f, 0f, 0f, 0.46f)).gameObject;
+        RectTransform window = BuildPaperWindow(controlsWindow.transform, "Controls panel");
+        MakeText(window, "Title", new Rect(0.16f, 0.80f, 0.68f, 0.14f), "Controls", 70, Color.black);
+        bindingRows = MakeRect(window, "Available actions", new Rect(0.10f, 0.30f, 0.85f, 0.39f));
+        bindingMessage = MakeText(window, "Binding message", new Rect(0.10f, 0.07f, 0.54f, 0.10f), "", 21, new Color(0.35f, 0.35f, 0.35f), TextAnchor.MiddleLeft);
+        MakeImageButton(window, "Save", new Rect(0.72f, 0.065f, 0.20f, 0.13f), saveButtonSprite, "Save", SaveControls);
+
+        infoWindow = MakeImage(CanvasTransform, "Vehicle info window", new Rect(0f, 0f, 1f, 1f), new Color(0f, 0f, 0f, 0.46f)).gameObject;
+        RectTransform info = BuildPaperWindow(infoWindow.transform, "Vehicle info panel");
+        infoTitle = MakeText(info, "Vehicle name", new Rect(0.12f, 0.76f, 0.76f, 0.15f), "", 62, Color.black);
+        infoBody = MakeText(info, "Vehicle controls", new Rect(0.15f, 0.26f, 0.7f, 0.40f), "", 42, Color.black);
+        MakeImageButton(info, "Back", new Rect(0.36f, 0.08f, 0.28f, 0.11f), backButtonSprite, "Back", () => infoWindow.SetActive(false));
+    }
+
+    private static Rect BackRect => new Rect(0.02f, 0.03f, 0.125f, 0.085f);
+    private static Rect StartRect => new Rect(0.85f, 0.03f, 0.13f, 0.085f);
+
+    private RectTransform BuildPaperWindow(Transform parent, string name)
+    {
+        RectTransform bounds = MakeRect(parent, name + " bounds", new Rect(0.225f, 0.225f, 0.55f, 0.55f));
+        RectTransform window = MakePanel(bounds, name, new Rect(0f, 0f, 1f, 1f), Color.white, 30f, 4f).rectTransform;
+        AspectRatioFitter fitter = window.gameObject.AddComponent<AspectRatioFitter>();
+        fitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        fitter.aspectRatio = 1.38f;
+        return window;
+    }
+
+    private VehiclePreview BuildVehicleView(RectTransform parent)
+    {
+        RectTransform frame = MakeRect(parent, "Vehicle preview", new Rect(0.28f, 0.285f, 0.44f, 0.36f));
+        RectTransform vehicle = MakeRect(frame, "Complete vehicle", new Rect(0.5f, 0.5f, 0f, 0f));
+        vehicle.pivot = new Vector2(0.5f, 0f);
+        Image shadow = MakeImage(vehicle, "Vehicle shadow", new Rect(0.035f, -0.045f, 1.06f, 0.12f), Color.white);
+        shadow.sprite = vehicleShadow;
+        shadow.raycastTarget = false;
+        shadow.enabled = vehicleShadow != null;
+        MenuPanelGraphic contactShadow = MakePanel(vehicle, "Contact shadow", new Rect(0.07f, -0.035f, 1.05f, 0.06f), new Color(0f, 0f, 0f, 0.36f));
+        contactShadow.Oval = true;
+        contactShadow.raycastTarget = false;
+        Image preview = AddPreview(vehicle, null, new Rect(0f, 0f, 1f, 1f));
+        MakeImageButton(parent, "Previous vehicle", new Rect(0.028f, 0.39f, 0.065f, 0.12f), leftArrowSprite, "<", () => CycleVehicle(-1));
+        MakeImageButton(parent, "Next vehicle", new Rect(0.91f, 0.39f, 0.065f, 0.12f), rightArrowSprite, ">", () => CycleVehicle(1));
+        return new VehiclePreview { Frame = frame, Content = vehicle, Image = preview, Shadow = shadow };
+    }
+
+    private ScrollRect BuildVehicleTray(RectTransform parent, string name, bool draggable, List<GameObject> highlights)
+    {
+        RectTransform tray = MakePanel(parent, name, new Rect(0.20f, 0.025f, 0.58f, 0.105f), TrayColor, 9f).rectTransform;
+        RectTransform viewport = MakeRect(tray, "Viewport", new Rect(0.006f, 0.015f, 0.988f, 0.97f));
+        viewport.gameObject.AddComponent<RectMask2D>();
+        int cells = Mathf.Max(VisibleVehicleCells, VehicleCount);
+        RectTransform content = MakeRect(viewport, "Content", new Rect(0f, 0f, cells / (float)VisibleVehicleCells, 1f));
+        content.pivot = new Vector2(0f, 0.5f);
+        content.offsetMin = content.offsetMax = Vector2.zero;
+        ScrollRect scroll = tray.gameObject.AddComponent<ScrollRect>();
+        scroll.viewport = viewport;
+        scroll.content = content;
+        scroll.horizontal = true;
+        scroll.vertical = false;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 30f;
+        for (int i = 0; i < cells; i++)
+        {
+            if (i < VehicleCount) AddThumbnail(content, i, cells, draggable, highlights);
+            else MakePanel(content, "Empty vehicle cell " + (i + 1), CellRect(i, cells), CellColor, 7f).raycastTarget = false;
+        }
+        return scroll;
+    }
+
+    private void AddThumbnail(RectTransform parent, int index, int cellCount, bool draggable, List<GameObject> highlights)
+    {
+        Button button = MakeRoundedButton(parent, "Vehicle " + index, CellRect(index, cellCount), CellColor, "", () => SelectVehicle(index), 7f);
+        AddPreview(button.transform, GetVehiclePreview(index), new Rect(0.06f, 0.10f, 0.88f, 0.8f));
+        MenuPanelGraphic glow = MakePanel(button.transform, "Selection glow", new Rect(0f, 0f, 1f, 1f), new Color(Gold.r, Gold.g, Gold.b, 0.3f), 7f);
+        glow.BorderWidth = 4f;
+        glow.raycastTarget = false;
+        MenuPanelGraphic border = MakePanel(glow.transform, "Selected border", new Rect(0.012f, 0.025f, 0.976f, 0.95f), Gold, 6f);
+        border.BorderWidth = 1.8f;
+        border.raycastTarget = false;
+        highlights.Add(glow.gameObject);
+        button.interactable = Prototype(index) != null;
+        if (draggable) button.gameObject.AddComponent<VehicleDragItem>().Initialize(this, index);
+    }
+
+    private void CaptureResultsBackdrop()
+    {
+        Camera camera = Camera.main;
+        if (camera == null) { resultsBackdropView.enabled = false; return; }
+        int width = Mathf.Max(128, UnityEngine.Screen.width / 4);
+        int height = Mathf.Max(128, UnityEngine.Screen.height / 4);
+        if (resultsBackdrop == null || resultsBackdrop.width != width || resultsBackdrop.height != height)
+        {
+            if (resultsBackdrop != null) { resultsBackdrop.Release(); Destroy(resultsBackdrop); }
+            resultsBackdrop = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32)
+            {
+                name = "Finished gameplay snapshot", filterMode = FilterMode.Bilinear, hideFlags = HideFlags.HideAndDontSave
+            };
+            resultsBackdrop.Create();
         }
 
-        MakeButton(selection, "Back", new Rect(0.035f, 0.86f, 0.065f, 0.08f), Purple, "Back", ShowGarage);
-        levelContainer = MakeImage(selection, "Level button container", new Rect(0.16f, 0.15f, 0.68f, 0.7f), Yellow).rectTransform;
-        previousPage = MakeButton(selection, "Previous levels", new Rect(0.035f, 0.45f, 0.055f, 0.105f), Green, "<", () => { levelPage--; RefreshLevels(); });
-        nextPage = MakeButton(selection, "Next levels", new Rect(0.91f, 0.45f, 0.055f, 0.105f), Green, ">", () => { levelPage++; RefreshLevels(); });
-
-        MakeButton(configuration, "Back", new Rect(0.035f, 0.045f, 0.065f, 0.08f), Purple, "Back", ShowLevelSelection);
-        configurationStart = MakeButton(configuration, "Start", new Rect(0.85f, 0.045f, 0.125f, 0.08f), Cyan, "Start", () => StartConfiguredLevel());
-        slotContainer = MakeImage(configuration, "Level vehicle slots", new Rect(0.27f, 0.155f, 0.27f, 0.065f), Color.black).rectTransform;
-        MakeText(configuration, "Slot instructions", new Rect(0.27f, 0.225f, 0.46f, 0.04f), "Drag vehicles from the white bar into the slots.", 17, Color.white);
-        controlsButton = MakeButton(configuration, "Vehicle controls", new Rect(0.7f, 0.155f, 0.04f, 0.065f), Color.clear, "", OpenControls);
-        AddIcon(controlsButton.transform, MenuIcon.Kind.Gear, new Rect(0.05f, 0.05f, 0.9f, 0.9f), Color.black);
-
-        timerLabel = MakeText(gameplay, "Run timer", new Rect(0.015f, 0.9f, 0.5f, 0.08f), "Time: 0.00s", 26, Color.white, TextAnchor.MiddleLeft);
-        timerLabel.gameObject.AddComponent<Outline>().effectColor = Color.black;
-        gameplaySlots = MakeImage(gameplay, "Equipped vehicle slots", new Rect(0.35f, 0.015f, 0.3f, 0.085f), Color.black).rectTransform;
-        MakeText(results, "Finished", new Rect(0.25f, 0.72f, 0.5f, 0.1f), "Finished", 42, Color.white);
-        resultsTime = MakeText(results, "Completion time", new Rect(0.25f, 0.58f, 0.5f, 0.09f), "", 32, Color.white);
-        for (int i = 0; i < 3; i++) resultStars[i] = AddIcon(results, MenuIcon.Kind.Star, new Rect(0.365f + i * 0.09f, 0.4f, 0.075f, 0.15f), Yellow);
-        MakeButton(results, "Restart", new Rect(0.52f, 0.22f, 0.17f, 0.085f), Cyan, "Restart", manager.RestartLevel);
-        MakeButton(results, "Garage", new Rect(0.31f, 0.22f, 0.17f, 0.085f), Purple, "Garage", manager.ReturnToGarage);
-
-        controlsWindow = MakeImage(CanvasTransform, "Controls window", new Rect(0, 0, 1, 1), new Color(0, 0, 0, 0.65f)).gameObject;
-        RectTransform window = MakeImage(controlsWindow.transform, "Controls panel", new Rect(0.26f, 0.2f, 0.48f, 0.62f), Color.white).rectTransform;
-        MakeButton(window, "Back", new Rect(0.04f, 0.84f, 0.17f, 0.11f), Purple, "Back", () => { waitingForAction = null; controlsWindow.SetActive(false); });
-        bindingTitle = MakeText(window, "Vehicle name", new Rect(0.24f, 0.84f, 0.72f, 0.11f), "Controls", 27, Color.black);
-        bindingRows = MakeRect(window, "Available actions", new Rect(0.09f, 0.23f, 0.82f, 0.55f));
-        bindingMessage = MakeText(window, "Binding message", new Rect(0.08f, 0.04f, 0.84f, 0.16f), "", 18, Color.black);
+        RenderMode previousMode = canvas.renderMode;
+        Camera previousCamera = canvas.worldCamera;
+        float previousDistance = canvas.planeDistance;
+        try
+        {
+            // Include the gameplay HUD in the frozen background, then restore normal overlay UI.
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = camera;
+            canvas.planeDistance = Mathf.Max(camera.nearClipPlane + 0.01f, 1f);
+            Canvas.ForceUpdateCanvases();
+            if (GraphicsSettings.currentRenderPipeline != null)
+            {
+                var request = new RenderPipeline.StandardRequest { destination = resultsBackdrop };
+                if (!RenderPipeline.SupportsRenderRequest(camera, request)) { resultsBackdropView.enabled = false; return; }
+                RenderPipeline.SubmitRenderRequest(camera, request);
+            }
+            else
+            {
+                RenderTexture previous = camera.targetTexture;
+                try { camera.targetTexture = resultsBackdrop; camera.Render(); }
+                finally { camera.targetTexture = previous; }
+            }
+        }
+        finally
+        {
+            canvas.renderMode = previousMode;
+            canvas.worldCamera = previousCamera;
+            canvas.planeDistance = previousDistance;
+            Canvas.ForceUpdateCanvases();
+        }
+        if (resultsBlurShader != null)
+        {
+            if (blurMaterial == null) blurMaterial = new Material(resultsBlurShader) { hideFlags = HideFlags.HideAndDontSave };
+            blurMaterial.SetFloat("_BlurRadius", 1f);
+            RenderTexture temporary = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32);
+            try
+            {
+                // Repeated dense Gaussian passes avoid ghost edges from widely spaced samples.
+                for (int pass = 0; pass < 4; pass++)
+                {
+                    Graphics.Blit(resultsBackdrop, temporary, blurMaterial, 0);
+                    Graphics.Blit(temporary, resultsBackdrop, blurMaterial, 1);
+                }
+            }
+            finally { RenderTexture.ReleaseTemporary(temporary); }
+        }
+        resultsBackdropView.texture = resultsBackdrop;
+        resultsBackdropView.enabled = true;
     }
 
-    private void BuildVehicleView(RectTransform parent, out Text title, out Image preview)
+    private void OnDestroy()
     {
-        title = MakeText(parent, "Car name", new Rect(0.28f, 0.72f, 0.44f, 0.08f), "Car Name", 32, Color.white);
-        RectTransform frame = MakeImage(parent, "Gray vehicle preview", new Rect(0.28f, 0.32f, 0.44f, 0.36f), new Color(0.42f, 0.42f, 0.42f)).rectTransform;
-        preview = AddPreview(frame, null, new Rect(0.035f, 0.035f, 0.93f, 0.93f));
-        MakeButton(parent, "Previous vehicle", new Rect(0.035f, 0.45f, 0.055f, 0.105f), Green, "<", () =>
-        { if (VehicleCount > 0) SelectVehicle((selectedVehicleIndex - 1 + VehicleCount) % VehicleCount); });
-        MakeButton(parent, "Next vehicle", new Rect(0.91f, 0.45f, 0.055f, 0.105f), Green, ">", () =>
-        { if (VehicleCount > 0) SelectVehicle((selectedVehicleIndex + 1) % VehicleCount); });
-    }
-
-    private void AddThumbnail(RectTransform parent, int index, bool draggable, List<Image> images)
-    {
-        Button button = MakeButton(parent, "Vehicle " + index, SlotRect(index, VehicleCount), Color.white, "", () => SelectVehicle(index));
-        images.Add(button.image);
-        AddPreview(button.transform, GetVehiclePreview(index), new Rect(0.05f, 0.24f, 0.9f, 0.73f));
-        Vehicle prototype = Prototype(index);
-        MakeText(button.transform, "Vehicle name", new Rect(0.02f, 0f, 0.96f, 0.3f), prototype != null ? prototype.DisplayName : "Missing", 16, Color.black);
-        button.interactable = prototype != null;
-        if (draggable) button.gameObject.AddComponent<VehicleDragItem>().Initialize(this, index);
+        if (resultsBackdrop != null) { resultsBackdrop.Release(); Destroy(resultsBackdrop); }
+        if (blurMaterial != null) Destroy(blurMaterial);
     }
 
     private RectTransform Panel(Screen screen, Sprite background, bool opaque = true)
     {
-        Image image = MakeImage(CanvasTransform, screen.ToString(), new Rect(0, 0, 1, 1), background != null ? Color.white : Color.red);
+        Image image = MakeImage(CanvasTransform, screen.ToString(), new Rect(0f, 0f, 1f, 1f),
+            opaque ? (background != null ? Color.white : new Color(0.19f, 0.23f, 0.28f)) : Color.clear);
         image.sprite = background;
-        if (!opaque) { image.color = Color.clear; image.raycastTarget = false; }
+        image.raycastTarget = opaque;
         panels[screen] = image.gameObject;
         return image.rectTransform;
     }
@@ -448,9 +745,18 @@ public class GameFlowUI : MonoBehaviour
         return image;
     }
 
+    private MenuPanelGraphic MakePanel(Transform parent, string name, Rect area, Color color, float radius = 10f, float roughness = 0f)
+    {
+        MenuPanelGraphic graphic = MakeRect(parent, name, area).gameObject.AddComponent<MenuPanelGraphic>();
+        graphic.Radius = radius;
+        graphic.Roughness = roughness;
+        graphic.color = color;
+        return graphic;
+    }
+
     private Image AddPreview(Transform parent, Sprite sprite, Rect area)
     {
-        Image image = MakeImage(parent, "Chassis image", area, Color.white);
+        Image image = MakeImage(parent, "Vehicle image", area, Color.white);
         image.sprite = sprite;
         image.enabled = sprite != null;
         image.preserveAspect = true;
@@ -464,6 +770,7 @@ public class GameFlowUI : MonoBehaviour
         label.font = font;
         label.text = text;
         label.fontSize = size;
+        label.fontStyle = FontStyle.Bold;
         label.color = color;
         label.alignment = anchor;
         label.raycastTarget = false;
@@ -474,33 +781,43 @@ public class GameFlowUI : MonoBehaviour
         return label;
     }
 
-    private Button MakeButton(Transform parent, string name, Rect area, Color color, string text, UnityEngine.Events.UnityAction clicked)
+    private Button MakeImageButton(Transform parent, string name, Rect area, Sprite sprite, string fallbackText, UnityEngine.Events.UnityAction clicked)
     {
-        Image image = MakeImage(parent, name, area, color);
-        Button button = image.gameObject.AddComponent<Button>();
-        button.targetGraphic = image;
+        if (sprite == null) return MakeRoundedButton(parent, name, area, Color.white, fallbackText, clicked);
+        Image image = MakeImage(parent, name, area, Color.white);
+        image.sprite = sprite;
+        image.preserveAspect = true;
+        return AddButton(image, clicked);
+    }
+
+    private Button MakeRoundedButton(Transform parent, string name, Rect area, Color color, string text,
+        UnityEngine.Events.UnityAction clicked, float radius = 12f, float roughness = 0f, int fontSize = 29)
+    {
+        MenuPanelGraphic panel = MakePanel(parent, name, area, color, radius, roughness);
+        Button button = AddButton(panel, clicked);
+        if (!string.IsNullOrEmpty(text)) MakeText(panel.transform, "Label", new Rect(0.04f, 0.02f, 0.92f, 0.96f), text, fontSize, Color.black);
+        return button;
+    }
+
+    private Button AddButton(Graphic graphic, UnityEngine.Events.UnityAction clicked)
+    {
+        Button button = graphic.gameObject.AddComponent<Button>();
+        button.targetGraphic = graphic;
         button.navigation = new Navigation { mode = Navigation.Mode.None };
         ColorBlock colors = button.colors;
-        colors.disabledColor = Color.white;
+        colors.highlightedColor = new Color(1f, 0.97f, 0.88f);
+        colors.pressedColor = new Color(0.78f, 0.78f, 0.78f);
+        colors.selectedColor = Color.white;
+        colors.disabledColor = new Color(0.8f, 0.8f, 0.8f, 0.55f);
         button.colors = colors;
-        MakeText(button.transform, "Label", new Rect(0.02f, 0.02f, 0.96f, 0.96f), text, 29, Color.black);
         if (clicked != null) button.onClick.AddListener(clicked);
         return button;
     }
 
-    private MenuIcon AddIcon(Transform parent, MenuIcon.Kind kind, Rect area, Color color)
-    {
-        MenuIcon icon = MakeRect(parent, kind.ToString(), area).gameObject.AddComponent<MenuIcon>();
-        icon.Icon = kind;
-        icon.color = color;
-        icon.raycastTarget = false;
-        return icon;
-    }
-
-    private static Rect SlotRect(int index, int count)
+    private static Rect CellRect(int index, int count)
     {
         float width = 1f / Mathf.Max(1, count);
-        return new Rect(index * width + 0.008f, 0.04f, width - 0.016f, 0.92f);
+        return new Rect(index * width + 0.004f, 0.07f, width - 0.008f, 0.86f);
     }
 
     private static void Clear(Transform parent)
@@ -508,6 +825,7 @@ public class GameFlowUI : MonoBehaviour
         foreach (Transform child in parent)
         {
             child.gameObject.SetActive(false);
+            child.name = "Removed " + child.name;
             Destroy(child.gameObject);
         }
     }

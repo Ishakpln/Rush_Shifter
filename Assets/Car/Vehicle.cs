@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public abstract class Vehicle : MonoBehaviour
 {
@@ -18,8 +19,10 @@ public abstract class Vehicle : MonoBehaviour
     }
 
     [SerializeField] protected float health = 100f;
-    [SerializeField] private string displayName;
-    [Tooltip("Optional garage image. Until assigned, the chassis sprite is used.")]
+    [FormerlySerializedAs("displayName")]
+    [Tooltip("Name shown in the garage, configuration and vehicle controls.")]
+    [SerializeField] private string vehicleName;
+    [Tooltip("Complete vehicle image for menus and icons. Until assigned, the chassis sprite is used.")]
     [SerializeField] private Sprite previewSprite;
 
     private readonly Dictionary<Enum, KeyCode> inputBindings = new Dictionary<Enum, KeyCode>();
@@ -27,8 +30,8 @@ public abstract class Vehicle : MonoBehaviour
     public abstract Rigidbody2D Body { get; }
     public abstract IReadOnlyList<ActionDefinition> AvailableActions { get; }
     public bool ControlsEnabled { get; set; } = true;
-    public string DisplayName => string.IsNullOrWhiteSpace(displayName)
-        ? name.Replace("(Clone)", "").Trim() : displayName;
+    public string DisplayName => string.IsNullOrWhiteSpace(vehicleName)
+        ? name.Replace("(Clone)", "").Trim() : vehicleName;
     public Sprite PreviewSprite
     {
         get

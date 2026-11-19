@@ -251,7 +251,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.61, y: 1.72, z: -52.28}
+  m_LocalPosition: {x: 0, y: 0, z: -52.28}
   m_LocalScale: {x: 2.4444444, y: 2.4444444, z: 2.4444444}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -508,9 +508,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce8a83498c014101a380804e8ea3258d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameFlowUI
-  garageBackground: {fileID: 0}
-  levelSelectionBackground: {fileID: 0}
-  configurationBackground: {fileID: 0}
+  garageBackground: {fileID: 7705127687563758259, guid: c10f7fed49cd2a54ab2c6f311b8441a6, type: 3}
+  levelSelectionBackground: {fileID: 7705127687563758259, guid: c10f7fed49cd2a54ab2c6f311b8441a6, type: 3}
+  configurationBackground: {fileID: 7705127687563758259, guid: c10f7fed49cd2a54ab2c6f311b8441a6, type: 3}
+  vehicleShadow: {fileID: 8310683032266107931, guid: 2452e7ff63ca34248987c7c4139ea62c, type: 3}
+  previewReferenceVehicle: {fileID: 8499597542306384277, guid: 715b610870a7e744d9ff8be8cc094801, type: 3}
+  menuFont: {fileID: 12800000, guid: 4086ef1d1d9a44e2ad52ab033a659a88, type: 3}
+  backButtonSprite: {fileID: 5259354334308999520, guid: 8ae6c24624bbdd447a7ec0b278d02498, type: 3}
+  startButtonSprite: {fileID: 4867481717698581517, guid: 94885e9f1e01e8a458a7e1d179070444, type: 3}
+  upgradeButtonSprite: {fileID: 6187921338879160427, guid: 7d594daac34e63740ba73884316bd963, type: 3}
+  leftArrowSprite: {fileID: 9159483732125017881, guid: 7e700a175ca9c8f49b912776ea8a6f8d, type: 3}
+  rightArrowSprite: {fileID: -3547801648469258843, guid: 144e8a8e592f08c4888ab414d6e22abb, type: 3}
+  controlsButtonSprite: {fileID: 6782813536761691038, guid: f9f77ac58527fce4dbb7bede476d1c44, type: 3}
+  infoButtonSprite: {fileID: -7687702389306135508, guid: f11bd31895bdcd9488b70894594f4076, type: 3}
+  saveButtonSprite: {fileID: 1061801751286890457, guid: bdb778dfd731af743b0bf069727f3f2b, type: 3}
+  garageButtonSprite: {fileID: 3500446970079045336, guid: fdec5b2f0aa13bf4986a6cef3eca8591, type: 3}
+  restartButtonSprite: {fileID: -3026058171327407114, guid: a379933d213f9bb428b423100e01c19b, type: 3}
+  filledStarSprite: {fileID: 7809497162449050188, guid: f39838067bf5ae04f8aba98c037e074c, type: 3}
+  emptyStarSprite: {fileID: 2581766555314149452, guid: 1ffc9c6683676534d832d48dbcf5aef5, type: 3}
+  resultsBlurShader: {fileID: 4800000, guid: 63bd3a210e2a482d8725224f9747e237, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

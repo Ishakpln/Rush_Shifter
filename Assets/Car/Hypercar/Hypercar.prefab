@@ -170,8 +170,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Wheel
   tireGrip: {fileID: 6200000, guid: 31167c98c6946244fa4238cc435daa0e, type: 2}
-  grassFriction: 0.2
-  snowFriction: 0.05
+  grassFriction: 0.02
+  snowFriction: 0.01
   asphaltFriction: 2
 --- !u!1 &3136237541868244065
 GameObject:
@@ -566,8 +566,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Wheel
   tireGrip: {fileID: 6200000, guid: 31167c98c6946244fa4238cc435daa0e, type: 2}
-  grassFriction: 0.1
-  snowFriction: 0.05
+  grassFriction: 0.02
+  snowFriction: 0.01
   asphaltFriction: 2
 --- !u!1 &7339325098057873812
 GameObject:
@@ -617,8 +617,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hypercar
   health: 100
-  displayName: 
-  previewSprite: {fileID: 0}
+  vehicleName: Hypercar
+  previewSprite: {fileID: 2666845500136164236, guid: e70844e962ec4c94bab28280d32347a5, type: 3}
   wheels:
   - {fileID: 8492011147939583698}
   - {fileID: 2417711555413079059}
@@ -630,4 +630,4 @@ MonoBehaviour:
   maxBodyTorque: 200
   centerOfMassLowering: 1
   thisismotorfuck: 0
-  downforce: 50
+  downforce: 1
