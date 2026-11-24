@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: fb7e35d33b885254cb0fe25d0a28a0fe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1971811786764060323
+    second: wingset_spritesheet_0
+  - first:
+      213: 1068230331580686196
+    second: wingset_spritesheet_1
+  - first:
+      213: -2498894131753961399
+    second: wingset_spritesheet_2
+  - first:
+      213: -8040875211070004019
+    second: wingset_spritesheet_3
+  - first:
+      213: -7424819864988070027
+    second: wingset_spritesheet_4
+  - first:
+      213: 1099893558587251360
+    second: wingset_spritesheet_5
+  - first:
+      213: 4139618793248074070
+    second: wingset_spritesheet_6
+  - first:
+      213: 2418077765516646224
+    second: wingset_spritesheet_7
+  - first:
+      213: 8057914593198053450
+    second: wingset_spritesheet_8
+  - first:
+      213: 8207392967146900333
+    second: wingset_spritesheet_9
+  - first:
+      213: 1573792402879016467
+    second: wingset_spritesheet_10
+  - first:
+      213: -2134313253049320308
+    second: wingset_spritesheet_11
+  - first:
+      213: -640549617501161433
+    second: wingset_spritesheet_12
+  - first:
+      213: 2595423550384135103
+    second: wingset_spritesheet_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: wingset_spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 10
+        width: 323
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d59fff580a7b2a4e0800000000000000
+      internalID: -1971811786764060323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wingset_spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 9
+        width: 326
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47f1a2ca3dd13de00800000000000000
+      internalID: 1068230331580686196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wingset_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 9
+        width: 326
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9483f71e605225dd0800000000000000
+      internalID: -2498894131753961399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wingset_spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 1797
+        y: 9
+        width: 326
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc4ade01992196090800000000000000
+      internalID: -8040875211070004019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wingset_spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 2357
+        y: 9
+        width: 326
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57f4f12dbadb5f890800000000000000
+      internalID: -7424819864988070027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wingset_spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 2917
+        y: 9
+        width: 326
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa55523d5b934f00800000000000000
+      internalID: 1099893558587251360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wingset_spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 3477
+        y: 9
+        width: 326
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659251d1c51e27930800000000000000
+      internalID: 4139618793248074070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wingset_spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 4037
+        y: 9
+        width: 326
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 057d3ec8aecbe8120800000000000000
+      internalID: 2418077765516646224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wingset_spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 4597
+        y: 9
+        width: 326
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a48910e31a673df60800000000000000
+      internalID: 8057914593198053450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wingset_spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 5157
+        y: 9
+        width: 326
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6b84d24b6486e170800000000000000
+      internalID: 8207392967146900333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wingset_spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 5717
+        y: 9
+        width: 326
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31eefc32adb37d510800000000000000
+      internalID: 1573792402879016467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wingset_spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 6277
+        y: 9
+        width: 326
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c369887656162e0800000000000000
+      internalID: -2134313253049320308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wingset_spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 6837
+        y: 9
+        width: 326
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 728b4d3448f4c17f0800000000000000
+      internalID: -640549617501161433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wingset_spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 7397
+        y: 9
+        width: 326
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb545ac7fbc40420800000000000000
+      internalID: 2595423550384135103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      wingset_spritesheet_0: -1971811786764060323
+      wingset_spritesheet_1: 1068230331580686196
+      wingset_spritesheet_10: 1573792402879016467
+      wingset_spritesheet_11: -2134313253049320308
+      wingset_spritesheet_12: -640549617501161433
+      wingset_spritesheet_13: 2595423550384135103
+      wingset_spritesheet_2: -2498894131753961399
+      wingset_spritesheet_3: -8040875211070004019
+      wingset_spritesheet_4: -7424819864988070027
+      wingset_spritesheet_5: 1099893558587251360
+      wingset_spritesheet_6: 4139618793248074070
+      wingset_spritesheet_7: 2418077765516646224
+      wingset_spritesheet_8: 8057914593198053450
+      wingset_spritesheet_9: 8207392967146900333
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

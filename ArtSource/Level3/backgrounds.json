@@ -1,0 +1,58 @@
+[
+  {
+    "layer": "Sky",
+    "source": "Assets/Backgrounds/Distant/Mountains2.png",
+    "source_sha256": "7dc0941178508b854a1ea689e330b108fe948bfcc6a24a93f1d4231910feb156",
+    "factor": 1.0,
+    "size": [
+      2090,
+      941
+    ],
+    "width_multiplier": 1.25,
+    "asset": "Assets/Backgrounds/Level3/Sky-seamless.png",
+    "guid": "f7dadc9249074596b53146135dc22523",
+    "identical_wrap_edges": true
+  },
+  {
+    "layer": "Mountains",
+    "source": "Assets/Backgrounds/Intermiediate/Mountains.png",
+    "source_sha256": "49cee55de10d65df28cfafae9a94e67eefea83c5f23cb28cf3a4296971f9e908",
+    "factor": 0.98,
+    "size": [
+      2508,
+      941
+    ],
+    "width_multiplier": 1.5,
+    "asset": "Assets/Backgrounds/Level3/Mountains-seamless.png",
+    "guid": "0dfed5d360444b6c94be99eac9188f1f",
+    "identical_wrap_edges": true
+  },
+  {
+    "layer": "Hills",
+    "source": "Assets/Backgrounds/Intermiediate/Hills.png",
+    "source_sha256": "0f07d33fd63d230989a8132b81cfe812ab4ee36062a17d6b22ea6d141fd1b05d",
+    "factor": 0.92,
+    "size": [
+      4180,
+      941
+    ],
+    "width_multiplier": 2.5,
+    "asset": "Assets/Backgrounds/Level3/Hills-seamless.png",
+    "guid": "711e00cee7e8407a920b5a0c11db0616",
+    "identical_wrap_edges": true
+  },
+  {
+    "layer": "Meadow",
+    "source": "Assets/Backgrounds/Close/Hill2.png",
+    "source_sha256": "18bed8efc80cd0d7fc0ca6d9a79374d5a88973848c519d05875876545322dd15",
+    "factor": 0.7,
+    "size": [
+      6688,
+      941
+    ],
+    "width_multiplier": 4.0,
+    "asset": "Assets/Backgrounds/Level3/Meadow-seamless.png",
+    "guid": "59f9ec85054544ec8a264793e39fd0e1",
+    "identical_wrap_edges": true
+  }
+]

@@ -104,6 +104,8 @@ public class LevelSceneManager : MonoBehaviour
         levelInstance = Instantiate(CurrentLevel);
         start = levelInstance.Terrain.StartPosition;
         finish = levelInstance.Terrain.Finish;
+        TerrainStreaming streaming = levelInstance.Terrain.GetComponent<TerrainStreaming>();
+        if (streaming != null) streaming.SetTargets(followCamera.GetComponent<Camera>(), start);
         ElapsedTime = 0f;
         EarnedStars = 0;
         Physics2D.SyncTransforms();
@@ -130,6 +132,8 @@ public class LevelSceneManager : MonoBehaviour
         foreach (CarCollision collision in vehicle.GetComponentsInChildren<CarCollision>(true))
             collision.Initialize(this, vehicle);
         followCamera.SetTarget(vehicle.Body.transform, snapCamera);
+        TerrainStreaming streaming = levelInstance != null ? levelInstance.Terrain.GetComponent<TerrainStreaming>() : null;
+        if (streaming != null) streaming.SetTargets(followCamera.GetComponent<Camera>(), vehicle.Body.transform);
     }
 
     public void HandleFinishTrigger(Collider2D other, Vehicle source)

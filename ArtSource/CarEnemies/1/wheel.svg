@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1254" height="1254" viewBox="0 0 1254 1254">
+  <title>Enemy car 1 black and machined silver wheel</title>
+  <desc>Transparent orthographic game sprite. Center (627,627), tire radius 600.
+    Five identical black inset spokes alternate with five wide openings and ten
+    machined silver edges. A drilled brake rotor is visible behind the openings,
+    like the Hypercar wheel. Exact 72-degree repeating geometry with radial shine.
+    No lettering, logo, outside shadow, perspective distortion or caliper.</desc>
+  <defs>
+    <radialGradient id="tire" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="600">
+      <stop offset="0" stop-color="#33363b"/>
+      <stop offset="0.78" stop-color="#33363b"/>
+      <stop offset="0.83" stop-color="#44484e"/>
+      <stop offset="0.9" stop-color="#4b4f55"/>
+      <stop offset="0.97" stop-color="#41454b"/>
+      <stop offset="1" stop-color="#262a2f"/>
+    </radialGradient>
+    <radialGradient id="machined" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="465">
+      <stop offset="0" stop-color="#a6abb1"/>
+      <stop offset="0.65" stop-color="#b5b9bf"/>
+      <stop offset="0.94" stop-color="#bcc0c5"/>
+      <stop offset="1" stop-color="#ced1d5"/>
+    </radialGradient>
+    <radialGradient id="black-inset" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="460">
+      <stop offset="0" stop-color="#2c3036"/>
+      <stop offset="0.6" stop-color="#23272c"/>
+      <stop offset="1" stop-color="#191d22"/>
+    </radialGradient>
+    <radialGradient id="rotor" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="375">
+      <stop offset="0" stop-color="#60666d"/>
+      <stop offset="1" stop-color="#70767c"/>
+    </radialGradient>
+    <radialGradient id="cap">
+      <stop offset="0" stop-color="#858b92"/>
+      <stop offset="1" stop-color="#676e76"/>
+    </radialGradient>
+    <path id="opening" d="M -22 -116 Q 0 -99 22 -116
+      L 148 -403 Q 158 -426 140 -436
+      Q 0 -471 -140 -436 Q -158 -426 -148 -403 Z"/>
+    <mask id="face-openings" maskUnits="userSpaceOnUse" x="-480" y="-480" width="960" height="960">
+      <circle r="470" fill="white"/>
+      <g fill="black">
+        <use xlink:href="#opening" transform="rotate(36)"/>
+        <use xlink:href="#opening" transform="rotate(108)"/>
+        <use xlink:href="#opening" transform="rotate(180)"/>
+        <use xlink:href="#opening" transform="rotate(252)"/>
+        <use xlink:href="#opening" transform="rotate(324)"/>
+      </g>
+    </mask>
+    <g id="inset-spoke" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M -18 -82 Q -31 -88 -35 -113 L -69 -432
+        Q -71 -447 -58 -450 Q 0 -459 58 -450
+        Q 71 -447 69 -432 L 35 -113 Q 31 -88 18 -82 Q 0 -74 -18 -82 Z"
+        fill="url(#black-inset)" stroke="#373c42" stroke-width="7"/>
+      <path d="M -19 -98 Q -27 -105 -29 -124 L -59 -424
+        M 19 -98 Q 27 -105 29 -124 L 59 -424"
+        fill="none" stroke="#a2a6ac" stroke-width="3" opacity="0.45"/>
+      <path d="M -44 -421 Q 0 -429 44 -421"
+        fill="none" stroke="#686e75" stroke-width="5" opacity="0.55"/>
+      <circle cx="0" cy="-146" r="15" fill="#3a4047"/>
+      <circle cx="0" cy="-146" r="7" fill="#525a63"/>
+      <circle cx="0" cy="-112" r="20" fill="#13191f" stroke="#4a525c" stroke-width="3"/>
+      <circle cx="0" cy="-112" r="12" fill="#777f88"/>
+      <circle cx="0" cy="-112" r="6.5" fill="#a4aab1"/>
+    </g>
+    <g id="rotor-drills" fill="#20262d">
+      <circle cx="0" cy="-243" r="5.5"/>
+      <circle cx="-42" cy="-282" r="5"/>
+      <circle cx="42" cy="-282" r="5"/>
+      <circle cx="-56" cy="-329" r="5.5"/>
+      <circle cx="56" cy="-329" r="5.5"/>
+      <circle cx="0" cy="-353" r="5"/>
+    </g>
+    <g id="tread-sector" stroke="#1d2227" stroke-width="3.5" stroke-linecap="round">
+      <path d="M 0 -593 L 0 -582"/>
+      <path d="M 0 -593 L 0 -582" transform="rotate(6)"/>
+      <path d="M 0 -593 L 0 -582" transform="rotate(12)"/>
+      <path d="M 0 -593 L 0 -582" transform="rotate(18)"/>
+      <path d="M 0 -593 L 0 -582" transform="rotate(24)"/>
+      <path d="M 0 -593 L 0 -582" transform="rotate(30)"/>
+      <path d="M 0 -593 L 0 -582" transform="rotate(36)"/>
+      <path d="M 0 -593 L 0 -582" transform="rotate(42)"/>
+      <path d="M 0 -593 L 0 -582" transform="rotate(48)"/>
+      <path d="M 0 -593 L 0 -582" transform="rotate(54)"/>
+      <path d="M 0 -593 L 0 -582" transform="rotate(60)"/>
+      <path d="M 0 -593 L 0 -582" transform="rotate(66)"/>
+    </g>
+  </defs>
+  <g transform="translate(627 627)">
+    <circle r="600" fill="#171b20"/>
+    <circle r="592" fill="url(#tire)"/>
+    <circle r="580" fill="none" stroke="#737981" stroke-width="2" opacity="0.13"/>
+    <circle r="489" fill="none" stroke="#171c22" stroke-width="7"/>
+    <circle r="480" fill="none" stroke="#5e646c" stroke-width="3" opacity="0.4"/>
+    <g>
+      <use xlink:href="#tread-sector" transform="rotate(0)"/>
+      <use xlink:href="#tread-sector" transform="rotate(72)"/>
+      <use xlink:href="#tread-sector" transform="rotate(144)"/>
+      <use xlink:href="#tread-sector" transform="rotate(216)"/>
+      <use xlink:href="#tread-sector" transform="rotate(288)"/>
+    </g>
+    <circle r="476" fill="#12171d"/>
+    <circle r="466" fill="#343a42"/>
+    <circle r="375" fill="url(#rotor)" stroke="#131a21" stroke-width="8"/>
+    <circle r="352" fill="none" stroke="#959ba2" stroke-width="2" opacity="0.35"/>
+    <circle r="327" fill="none" stroke="#4d555e" stroke-width="2" opacity="0.4"/>
+    <g>
+      <use xlink:href="#rotor-drills" transform="rotate(36)"/>
+      <use xlink:href="#rotor-drills" transform="rotate(108)"/>
+      <use xlink:href="#rotor-drills" transform="rotate(180)"/>
+      <use xlink:href="#rotor-drills" transform="rotate(252)"/>
+      <use xlink:href="#rotor-drills" transform="rotate(324)"/>
+    </g>
+    <circle r="465" fill="url(#machined)" mask="url(#face-openings)"/>
+    <g fill="none" stroke="#1b222a" stroke-width="6" stroke-linejoin="round">
+      <use xlink:href="#opening" transform="rotate(36)"/>
+      <use xlink:href="#opening" transform="rotate(108)"/>
+      <use xlink:href="#opening" transform="rotate(180)"/>
+      <use xlink:href="#opening" transform="rotate(252)"/>
+      <use xlink:href="#opening" transform="rotate(324)"/>
+    </g>
+    <g>
+      <use xlink:href="#inset-spoke" transform="rotate(0)"/>
+      <use xlink:href="#inset-spoke" transform="rotate(72)"/>
+      <use xlink:href="#inset-spoke" transform="rotate(144)"/>
+      <use xlink:href="#inset-spoke" transform="rotate(216)"/>
+      <use xlink:href="#inset-spoke" transform="rotate(288)"/>
+    </g>
+    <circle r="64" fill="#a2a8b0" stroke="#303740" stroke-width="7"/>
+    <circle r="55" fill="url(#cap)"/>
+    <circle r="47" fill="none" stroke="#9ca3ac" stroke-width="2" opacity="0.4"/>
+  </g>
+</svg>

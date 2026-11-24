@@ -17,6 +17,8 @@ public class Background : MonoBehaviour
         public float offsetX;
         [Tooltip("Vertical distance of the element's pivot from the camera's starting center, in world units.")]
         public float offsetY;
+        [Tooltip("Multiplier of the element's original Transform scale. 1 keeps its size; 2 doubles it.")]
+        [Min(0.01f)] public float scale;
         [Tooltip("Repeat the image horizontally to cover the camera view in both directions.")]
         public bool repeatable;
     }
@@ -27,6 +29,7 @@ public class Background : MonoBehaviour
     {
         public Transform element;
         public Vector3 originalPosition;
+        public Vector3 originalScale;
         public Vector3 centeredPosition;
         public float width;
         public float horizontalBoundsOffset;
@@ -54,6 +57,8 @@ public class Background : MonoBehaviour
             if (element == null || element.transform == transform || !element.transform.IsChildOf(transform)) continue;
 
             Vector3 originalPosition = element.transform.position;
+            Vector3 originalScale = element.transform.localScale;
+            element.transform.localScale = originalScale * GetLayerScale(layers[i]);
             Bounds bounds = GetSpriteBounds(element);
             // Align the element's pivot with the camera, keeping its authored depth.
             Vector3 centeredPosition = new Vector3(cameraOrigin.x, cameraOrigin.y, originalPosition.z);
@@ -61,6 +66,7 @@ public class Background : MonoBehaviour
             {
                 element = element.transform,
                 originalPosition = originalPosition,
+                originalScale = originalScale,
                 centeredPosition = centeredPosition,
                 width = bounds.size.x,
                 horizontalBoundsOffset = Mathf.Abs(bounds.center.x - originalPosition.x)
@@ -100,6 +106,14 @@ public class Background : MonoBehaviour
             RuntimeLayer runtime = runtimeLayers[i];
             if (runtime == null || runtime.element == null) continue;
             Layer layer = layers[i];
+            Vector3 scale = runtime.originalScale * GetLayerScale(layer);
+            if (runtime.element.localScale != scale)
+            {
+                runtime.element.localScale = scale;
+                Bounds bounds = GetSpriteBounds(runtime.element.gameObject);
+                runtime.width = bounds.size.x;
+                runtime.horizontalBoundsOffset = Mathf.Abs(bounds.center.x - runtime.element.position.x);
+            }
             float factor = Mathf.Clamp01(layer.parallaxFactor);
             Vector3 position = runtime.centeredPosition;
             position.x += layer.offsetX + movement.x * factor;
@@ -122,6 +136,7 @@ public class Background : MonoBehaviour
             for (int copy = 0; copy < runtime.copies.Count; copy++)
             {
                 int column = copy < sideCount ? copy - sideCount : copy - sideCount + 1;
+                runtime.copies[copy].transform.localScale = scale;
                 runtime.copies[copy].transform.position = position + Vector3.right * (column * runtime.width);
             }
         }
@@ -137,6 +152,9 @@ public class Background : MonoBehaviour
         Vector3 right = viewCamera.ViewportToWorldPoint(new Vector3(1f, 0.5f, depth));
         return Mathf.Abs(right.x - left.x);
     }
+
+    // Existing serialized layers have no scale field, so zero means the original size.
+    private static float GetLayerScale(Layer layer) => layer.scale > 0f ? layer.scale : 1f;
 
     private static Bounds GetSpriteBounds(GameObject element)
     {
@@ -185,12 +203,30 @@ public class Background : MonoBehaviour
         foreach (RuntimeLayer layer in runtimeLayers)
         {
             if (layer == null) continue;
-            if (layer.element != null) layer.element.position = layer.originalPosition;
+            if (layer.element != null)
+            {
+                layer.element.position = layer.originalPosition;
+                layer.element.localScale = layer.originalScale;
+            }
             foreach (GameObject copy in layer.copies) RemoveCopy(copy);
         }
         runtimeLayers = Array.Empty<RuntimeLayer>();
         initialized = false;
     }
+
+#if UNITY_EDITOR
+    // Restore authored transforms before the workshop saves its Level working copy.
+    public void RestoreForAuthoringSave()
+    {
+        foreach (RuntimeLayer layer in runtimeLayers)
+        {
+            if (layer == null) continue;
+            foreach (GameObject copy in layer.copies) if (copy != null) DestroyImmediate(copy);
+            layer.copies.Clear();
+        }
+        ClearLayers();
+    }
+#endif
 
     private void OnValidate()
     {
@@ -199,6 +235,7 @@ public class Background : MonoBehaviour
         {
             Layer layer = layers[i];
             layer.parallaxFactor = Mathf.Clamp01(layer.parallaxFactor);
+            layer.scale = GetLayerScale(layer);
             layers[i] = layer;
         }
     }

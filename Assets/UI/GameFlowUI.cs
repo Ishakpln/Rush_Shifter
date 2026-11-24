@@ -17,7 +17,7 @@ public class GameFlowUI : MonoBehaviour
 
     [Header("Garage and configuration vehicle preview")]
     [SerializeField] private Sprite vehicleShadow;
-    [Tooltip("Keeps this vehicle's preview size and tire baseline. Other previews follow their authored chassis sprite sizes and scales.")]
+    [Tooltip("Sets the shared menu display size and tire baseline. Every preview uses its own sprite's Pixels Per Unit for relative sizing.")]
     [SerializeField] private Vehicle previewReferenceVehicle;
 
     [Header("UI artwork")]
@@ -56,23 +56,15 @@ public class GameFlowUI : MonoBehaviour
             if (referenceSprite == null) referenceSprite = Image.sprite;
             float referenceAspect = referenceSprite.rect.width / referenceSprite.rect.height;
             float referenceWidth = Mathf.Min(Frame.rect.width, Frame.rect.height * referenceAspect);
-            float width = referenceWidth * AuthoredSpriteWidth(prototype) / AuthoredSpriteWidth(reference != null ? reference : prototype);
-            Vector2 size = new Vector2(width, width * Image.sprite.rect.height / Image.sprite.rect.width);
+            // Use one shared world-to-UI conversion, preserving each preview
+            // sprite's authored dimensions and Pixels Per Unit.
+            float displayScale = referenceWidth * referenceSprite.pixelsPerUnit / referenceSprite.rect.width;
+            Vector2 size = Image.sprite.rect.size / Image.sprite.pixelsPerUnit * displayScale;
             Vector2 baseline = new Vector2(0f, -0.5f * referenceWidth / referenceAspect);
             if (Content.sizeDelta != size) Content.sizeDelta = size;
             if (Content.anchoredPosition != baseline) Content.anchoredPosition = baseline;
         }
 
-        private static float AuthoredSpriteWidth(Vehicle vehicle)
-        {
-            SpriteRenderer chassis = vehicle.Body != null ? vehicle.Body.GetComponent<SpriteRenderer>() : null;
-            if (chassis != null && chassis.sprite != null)
-            {
-                float width = chassis.drawMode == SpriteDrawMode.Simple ? chassis.sprite.bounds.size.x : chassis.size.x;
-                return Mathf.Max(0.001f, width * Mathf.Abs(chassis.transform.lossyScale.x));
-            }
-            return vehicle.PreviewSprite != null ? Mathf.Max(0.001f, vehicle.PreviewSprite.bounds.size.x) : 1f;
-        }
     }
 
     private static readonly Color TrayColor = new Color(0.075f, 0.09f, 0.10f, 0.72f);
@@ -363,6 +355,19 @@ public class GameFlowUI : MonoBehaviour
         if (!bindings.TryGetValue(prefab, out Dictionary<Enum, KeyCode> profile))
         {
             profile = new Dictionary<Enum, KeyCode>();
+            // Migrate the original Shift transformation default to Tab once;
+            // later player rebindings remain editable and persistent.
+            if (Prototype(index) is FutureCar)
+            {
+                string transformKey = BindingPreferenceKey(index, FutureCar.FlightAction.Transform);
+                string migrationKey = transformKey + ".TabDefault";
+                if (!PlayerPrefs.HasKey(migrationKey))
+                {
+                    if (PlayerPrefs.GetInt(transformKey, (int)KeyCode.Tab) == (int)KeyCode.LeftShift)
+                        PlayerPrefs.SetInt(transformKey, (int)KeyCode.Tab);
+                    PlayerPrefs.SetInt(migrationKey, 1);
+                }
+            }
             foreach (Vehicle.ActionDefinition definition in Prototype(index).AvailableActions)
             {
                 int saved = PlayerPrefs.GetInt(BindingPreferenceKey(index, definition.Id), (int)definition.DefaultKey);

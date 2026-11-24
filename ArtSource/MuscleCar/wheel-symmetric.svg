@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1254" height="1254" viewBox="0 0 1254 1254">
+  <title>Symmetric classic muscle car wheel</title>
+  <desc>Transparent side-view sprite with a thick black tire and a polished five-spoke rim.
+    Exact center: (627,627). Circular outer silhouette, radius 600.
+    Five identical sectors at 72-degree intervals, each symmetric about its radial axis.
+    All lighting is concentric or repeated with a sector. No calipers, valve stem or logo.</desc>
+  <defs>
+    <radialGradient id="tire" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="600">
+      <stop offset="0" stop-color="#181a1e"/>
+      <stop offset="0.73" stop-color="#181a1e"/>
+      <stop offset="0.79" stop-color="#25272b"/>
+      <stop offset="0.88" stop-color="#303237"/>
+      <stop offset="0.96" stop-color="#23252a"/>
+      <stop offset="1" stop-color="#14161a"/>
+    </radialGradient>
+    <radialGradient id="chrome" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="426">
+      <stop offset="0" stop-color="#7c8189"/>
+      <stop offset="0.82" stop-color="#7c8189"/>
+      <stop offset="0.85" stop-color="#e1e4e7"/>
+      <stop offset="0.885" stop-color="#b0b5bd"/>
+      <stop offset="0.92" stop-color="#777d85"/>
+      <stop offset="0.955" stop-color="#c5c9cf"/>
+      <stop offset="0.98" stop-color="#edf0f2"/>
+      <stop offset="1" stop-color="#7e848c"/>
+    </radialGradient>
+    <radialGradient id="face" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="352">
+      <stop offset="0" stop-color="#9ba0a8"/>
+      <stop offset="0.3" stop-color="#bfc3c9"/>
+      <stop offset="0.68" stop-color="#a4a9b1"/>
+      <stop offset="0.91" stop-color="#b6bbc2"/>
+      <stop offset="1" stop-color="#d1d5da"/>
+    </radialGradient>
+    <radialGradient id="pocket" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="350">
+      <stop offset="0" stop-color="#0f1115"/>
+      <stop offset="0.42" stop-color="#14161a"/>
+      <stop offset="0.85" stop-color="#25282d"/>
+      <stop offset="1" stop-color="#17191e"/>
+    </radialGradient>
+    <radialGradient id="cap" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="103">
+      <stop offset="0" stop-color="#3b3e44"/>
+      <stop offset="0.7" stop-color="#282b30"/>
+      <stop offset="1" stop-color="#191c21"/>
+    </radialGradient>
+    <g id="tread-mark" fill="none" stroke="#101216" stroke-width="6" stroke-linecap="round">
+      <path d="M 0 -584 L 0 -565"/>
+    </g>
+    <g id="tread-sector">
+      <use xlink:href="#tread-mark" transform="rotate(-31.5)"/>
+      <use xlink:href="#tread-mark" transform="rotate(-22.5)"/>
+      <use xlink:href="#tread-mark" transform="rotate(-13.5)"/>
+      <use xlink:href="#tread-mark" transform="rotate(-4.5)"/>
+      <use xlink:href="#tread-mark" transform="rotate(4.5)"/>
+      <use xlink:href="#tread-mark" transform="rotate(13.5)"/>
+      <use xlink:href="#tread-mark" transform="rotate(22.5)"/>
+      <use xlink:href="#tread-mark" transform="rotate(31.5)"/>
+    </g>
+    <g id="pocket-sector" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Both halves of the recess are exact mirrored curves. -->
+      <path d="M -52 -136 Q 0 -110 52 -136
+        L 142 -282 Q 154 -309 126 -322
+        Q 0 -367 -126 -322 Q -154 -309 -142 -282 Z"
+        fill="url(#pocket)" stroke="#4d525a" stroke-width="6"/>
+      <path d="M -47 -146 Q 0 -124 47 -146 L 128 -282
+        Q 137 -301 117 -309 Q 0 -350 -117 -309
+        Q -137 -301 -128 -282 Z"
+        fill="none" stroke="#111318" stroke-width="6"/>
+      <!-- The shallow vent follows the same radial symmetry as the spokes. -->
+      <path d="M -74 -275 Q 0 -303 74 -275 L 88 -302
+        Q 0 -336 -88 -302 Z"
+        fill="#3d424a" stroke="#15181d" stroke-width="5"/>
+      <path d="M -69 -285 Q 0 -311 69 -285"
+        fill="none" stroke="#666c76" stroke-width="3" opacity="0.45"/>
+      <path d="M -60 -143 L -145 -281 Q -160 -311 -130 -330"
+        fill="none" stroke="#e1e4e8" stroke-width="3.5" opacity="0.5"/>
+      <path d="M 60 -143 L 145 -281 Q 160 -311 130 -330"
+        fill="none" stroke="#e1e4e8" stroke-width="3.5" opacity="0.5"/>
+      <g transform="translate(0 -160)">
+        <circle r="23" fill="#0f1115" stroke="#353941" stroke-width="3"/>
+        <path d="M 0 -14 L 12.124355653 -7 L 12.124355653 7
+          L 0 14 L -12.124355653 7 L -12.124355653 -7 Z"
+          fill="#b8bdc5" stroke="#5a6069" stroke-width="3"/>
+        <circle r="7" fill="#d9dde2"/>
+      </g>
+    </g>
+  </defs>
+  <g transform="translate(627 627)">
+    <circle r="600" fill="#0e1014"/>
+    <circle r="590" fill="url(#tire)"/>
+    <circle r="573" fill="none" stroke="#626873" stroke-width="2.5" opacity="0.16"/>
+    <circle r="549" fill="none" stroke="#555b65" stroke-width="3" opacity="0.12"/>
+    <circle r="467" fill="none" stroke="#7f858f" stroke-width="3" opacity="0.13"/>
+    <circle r="452" fill="none" stroke="#0d0f13" stroke-width="8"/>
+    <g>
+      <use xlink:href="#tread-sector" transform="rotate(0)"/>
+      <use xlink:href="#tread-sector" transform="rotate(72)"/>
+      <use xlink:href="#tread-sector" transform="rotate(144)"/>
+      <use xlink:href="#tread-sector" transform="rotate(216)"/>
+      <use xlink:href="#tread-sector" transform="rotate(288)"/>
+    </g>
+    <circle r="437" fill="#101216"/>
+    <circle r="426" fill="url(#chrome)"/>
+    <circle r="416" fill="none" stroke="#eef0f3" stroke-width="3.5" opacity="0.65"/>
+    <circle r="394" fill="none" stroke="#555c65" stroke-width="4" opacity="0.5"/>
+    <circle r="367" fill="#16191e"/>
+    <circle r="357" fill="#737a84"/>
+    <circle r="351" fill="url(#face)"/>
+    <circle r="346" fill="none" stroke="#e4e7eb" stroke-width="2.5" opacity="0.65"/>
+    <g>
+      <use xlink:href="#pocket-sector" transform="rotate(36)"/>
+      <use xlink:href="#pocket-sector" transform="rotate(108)"/>
+      <use xlink:href="#pocket-sector" transform="rotate(180)"/>
+      <use xlink:href="#pocket-sector" transform="rotate(252)"/>
+      <use xlink:href="#pocket-sector" transform="rotate(324)"/>
+    </g>
+    <circle r="110" fill="#14171c"/>
+    <circle r="102" fill="#bdc2c9" stroke="#747b85" stroke-width="3"/>
+    <circle r="91" fill="none" stroke="#eceff1" stroke-width="3" opacity="0.8"/>
+    <circle r="82" fill="url(#cap)" stroke="#15181c" stroke-width="5"/>
+    <circle r="72" fill="none" stroke="#777e88" stroke-width="2" opacity="0.4"/>
+  </g>
+</svg>

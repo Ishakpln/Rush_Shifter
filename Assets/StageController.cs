@@ -10,6 +10,7 @@ public class StageController : MonoBehaviour
     [SerializeField, Min(0)] private int startingVehicleIndex;
 
     private LevelSceneManager sceneManager;
+    private TerrainWorkshop workshop;
     private Vehicle currentVehicle;
     private int currentVehicleIndex = -1;
     private GameObject[] runSlots = Array.Empty<GameObject>();
@@ -22,9 +23,14 @@ public class StageController : MonoBehaviour
 
     public bool Initialize(LevelSceneManager manager)
     {
+        workshop = null;
         sceneManager = manager;
         return sceneManager != null;
     }
+
+    public void Initialize(TerrainWorkshop owner) { sceneManager = null; workshop = owner; }
+    private bool CanDrive => sceneManager != null ? sceneManager.isActiveAndEnabled && sceneManager.IsRunning
+        : workshop != null && workshop.isActiveAndEnabled && workshop.Ready;
 
     public void SetLoadout(GameObject[] slots, IReadOnlyDictionary<Enum, KeyCode>[] bindings)
     {
@@ -57,7 +63,7 @@ public class StageController : MonoBehaviour
 
     private void Update()
     {
-        if (sceneManager == null || !sceneManager.IsRunning)
+        if (!CanDrive || (workshop != null && workshop.EditingFields))
             return;
 
         for (int i = 0; i < Mathf.Min(runSlots.Length, 9); i++)
@@ -73,7 +79,7 @@ public class StageController : MonoBehaviour
 
     public bool SelectVehicle(int index)
     {
-        if (sceneManager == null || !sceneManager.isActiveAndEnabled || !sceneManager.IsRunning)
+        if (!CanDrive)
             return false;
 
         if (currentVehicle != null && index == currentVehicleIndex)
@@ -90,7 +96,8 @@ public class StageController : MonoBehaviour
             return false;
         }
 
-        GameObject replacementObject = Instantiate(prefab, sceneManager.SpawnPosition, prefab.transform.rotation);
+        Vector3 spawn = sceneManager != null ? sceneManager.SpawnPosition : workshop.SpawnPosition;
+        GameObject replacementObject = Instantiate(prefab, spawn, prefab.transform.rotation);
         Vehicle replacement = replacementObject.GetComponent<Vehicle>();
         replacement.SetInputBindings(slotBindings != null && index < slotBindings.Length ? slotBindings[index] : null);
         Vehicle previous = currentVehicle;
@@ -112,7 +119,8 @@ public class StageController : MonoBehaviour
 
         currentVehicle = replacement;
         currentVehicleIndex = index;
-        sceneManager.SetActiveVehicle(replacement, previous == null);
+        if (sceneManager != null) sceneManager.SetActiveVehicle(replacement, previous == null);
+        else workshop.SetActiveVehicle(replacement, previous == null);
 
         if (previous != null)
         {

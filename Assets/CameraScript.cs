@@ -26,6 +26,21 @@ public class CameraScript : MonoBehaviour
     [Tooltip("Space to keep between the chassis and the top or bottom of the view.")]
     [SerializeField, Min(0f)] private float verticalScreenPadding = 0.75f;
 
+    [Header("Speed Zoom")]
+    [Tooltip("Start zooming out above this speed in world units per second, including vertical movement.")]
+    [SerializeField, Min(0f)] private float zoomStartSpeed = 10f;
+    [Tooltip("Reach the maximum zoom size at this speed.")]
+    [SerializeField, Min(0.01f)] private float zoomFullSpeed = 50f;
+    [Tooltip("Maximum orthographic size for both speed and height zoom. The Camera's initial size is the normal view.")]
+    [SerializeField, Min(0.01f)] private float maxZoomSize = 9f;
+    [SerializeField, Min(0.01f)] private float zoomSmoothTime = 0.8f;
+
+    [Header("Height Zoom")]
+    [Tooltip("Space below the terrain when framing the car and ground together. Zoom remains limited by Max Zoom Size.")]
+    [SerializeField, Min(0f)] private float groundScreenPadding = 1.5f;
+    [Tooltip("How gradually ground framing and height zoom react to cliffs and sudden terrain height changes.")]
+    [SerializeField, Min(0.01f)] private float groundHeightSmoothTime = 0.6f;
+
     private Vector3 followVelocity;
     private Vector3 previousCarPosition;
     private Rigidbody2D carBody;
@@ -40,11 +55,19 @@ public class CameraScript : MonoBehaviour
     private float verticalSpeedChange;
     private float fallLookAhead;
     private float fallLookAheadVelocity;
+    private float normalZoomSize;
+    private float zoomVelocity;
+    private readonly System.Collections.Generic.List<RaycastHit2D> groundHits = new System.Collections.Generic.List<RaycastHit2D>();
+    private float groundY;
+    private float measuredGroundY;
+    private float groundHeightVelocity;
+    private bool hasGround;
 
     private void Awake()
     {
         cameraDepth = transform.position.z;
         followCamera = GetComponent<Camera>();
+        normalZoomSize = followCamera.orthographicSize;
     }
 
     private void Start()
@@ -65,6 +88,13 @@ public class CameraScript : MonoBehaviour
         float measuredVerticalSpeed = carBody != null ? carBody.linearVelocity.y : carMovement.y / deltaTime;
         verticalSpeed = Mathf.SmoothDamp(
             verticalSpeed, measuredVerticalSpeed, ref verticalSpeedChange, verticalSmoothTime);
+        float measuredMovementSpeed = carBody != null
+            ? carBody.linearVelocity.magnitude : ((Vector2)carMovement).magnitude / deltaTime;
+        UpdateGround();
+        if (hasGround)
+            groundY = Mathf.SmoothDamp(groundY, measuredGroundY, ref groundHeightVelocity,
+                Mathf.Max(0.01f, groundHeightSmoothTime), Mathf.Infinity, deltaTime);
+        UpdateSpeedZoom(measuredMovementSpeed, deltaTime);
 
         float lookAheadLimit = maxLookAhead;
         if (followCamera.orthographic)
@@ -112,6 +142,11 @@ public class CameraScript : MonoBehaviour
         verticalSpeedChange = 0f;
         fallLookAhead = 0f;
         fallLookAheadVelocity = 0f;
+        zoomVelocity = 0f;
+        hasGround = false;
+        groundHeightVelocity = 0f;
+        if (followCamera != null && followCamera.orthographic)
+            followCamera.orthographicSize = normalZoomSize;
         if (car != null)
         {
             carBody = car.GetComponent<Rigidbody2D>();
@@ -119,29 +154,77 @@ public class CameraScript : MonoBehaviour
             horizontalSpeed = carBody != null ? carBody.linearVelocity.x : 0f;
             verticalSpeed = carBody != null ? carBody.linearVelocity.y : 0f;
             previousCarPosition = car.position;
+            UpdateGround();
             transform.position = GetTargetPosition();
         }
     }
 
     private Vector3 GetTargetPosition()
     {
-        return new Vector3(car.position.x + offset.x + lookAhead,
-            car.position.y + offset.y + fallLookAhead, cameraDepth);
+        float targetY = car.position.y + offset.y + fallLookAhead;
+        if (hasGround && followCamera.orthographic)
+            targetY = Mathf.Min(targetY, groundY + followCamera.orthographicSize - groundScreenPadding);
+        if (followCamera.orthographic)
+        {
+            GetCarFramingRange(out float lowestCameraY, out float highestCameraY);
+            targetY = Mathf.Clamp(targetY, lowestCameraY, highestCameraY);
+        }
+        return new Vector3(car.position.x + offset.x + lookAhead, targetY, cameraDepth);
+    }
+
+    private void UpdateGround()
+    {
+        // Only level terrain counts: ignore the vehicle, enemies and Finish triggers.
+        var filter = new ContactFilter2D { useTriggers = false };
+        Physics2D.Raycast(car.position, Vector2.down, filter, groundHits, Mathf.Infinity);
+        foreach (RaycastHit2D hit in groundHits)
+        {
+            if (hit.distance <= 0f || hit.collider.GetComponentInParent<TerrainData>() == null) continue;
+            measuredGroundY = hit.point.y;
+            if (!hasGround) groundY = measuredGroundY;
+            hasGround = true;
+            return;
+        }
+        // Keep the last terrain height while crossing a gap instead of zooming in suddenly.
+    }
+
+    private void UpdateSpeedZoom(float speed, float deltaTime)
+    {
+        if (!followCamera.orthographic || deltaTime <= 0f) return;
+        float startSpeed = Mathf.Max(0f, zoomStartSpeed);
+        float fullSpeed = Mathf.Max(startSpeed + 0.01f, zoomFullSpeed);
+        float amount = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(startSpeed, fullSpeed, speed));
+        float largestSize = Mathf.Max(normalZoomSize, maxZoomSize);
+        float desiredSize = Mathf.Lerp(normalZoomSize, largestSize, amount);
+        if (hasGround && car != null)
+        {
+            float top = carCollider != null ? carCollider.bounds.max.y : car.position.y;
+            float heightSize = (top - groundY + verticalScreenPadding + groundScreenPadding) * 0.5f;
+            desiredSize = Mathf.Clamp(Mathf.Max(desiredSize, heightSize), normalZoomSize, largestSize);
+        }
+        followCamera.orthographicSize = Mathf.Clamp(Mathf.SmoothDamp(
+            followCamera.orthographicSize, desiredSize, ref zoomVelocity,
+            Mathf.Max(0.01f, zoomSmoothTime), Mathf.Infinity, deltaTime), normalZoomSize, largestSize);
+    }
+
+    private void GetCarFramingRange(out float lowestCameraY, out float highestCameraY)
+    {
+        float bottom = carCollider != null ? carCollider.bounds.min.y : car.position.y;
+        float top = carCollider != null ? carCollider.bounds.max.y : car.position.y;
+        float usableHalfHeight = Mathf.Max(0.01f, followCamera.orthographicSize - verticalScreenPadding);
+        lowestCameraY = top - usableHalfHeight;
+        highestCameraY = bottom + usableHalfHeight;
+        if (lowestCameraY > highestCameraY)
+            lowestCameraY = highestCameraY = (bottom + top) * 0.5f;
     }
 
     private void KeepCarVisibleVertically(ref Vector3 cameraPosition)
     {
-        if (!followCamera.orthographic)
-            return;
-
-        float bottom = carCollider != null ? carCollider.bounds.min.y : car.position.y;
-        float top = carCollider != null ? carCollider.bounds.max.y : car.position.y;
-        float usableHalfHeight = Mathf.Max(0.01f, followCamera.orthographicSize - verticalScreenPadding);
-        float lowestCameraY = top - usableHalfHeight;
-        float highestCameraY = bottom + usableHalfHeight;
-        float safeY = lowestCameraY <= highestCameraY
-            ? Mathf.Clamp(cameraPosition.y, lowestCameraY, highestCameraY)
-            : (bottom + top) * 0.5f;
+        if (!followCamera.orthographic) return;
+        // Ground framing only affects the smoothed target. This final safety
+        // correction is reserved for keeping the car itself inside the screen.
+        GetCarFramingRange(out float lowestCameraY, out float highestCameraY);
+        float safeY = Mathf.Clamp(cameraPosition.y, lowestCameraY, highestCameraY);
         if (safeY != cameraPosition.y)
             followVelocity.y = 0f;
         cameraPosition.y = safeY;

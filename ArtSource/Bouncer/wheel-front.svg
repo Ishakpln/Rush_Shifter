@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1254" height="1254" viewBox="0 0 1254 1254">
+  <title>Bouncer front truck wheel</title>
+  <desc>Transparent orthographic side-view game sprite. Center (627,627), outer radius 600.
+    Six equally spaced vents at 60 degrees; ten lug nuts at 36 degrees.
+    The vent sizes match the approved six-hole preview. Exact reflection symmetry.
+    80 equally spaced tread marks. All shine is concentric or repeated per sector.
+    No lettering, logos, valve stem, brake caliper, cast shadow or perspective distortion.</desc>
+  <defs>
+<radialGradient id="tire" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="600">
+  <stop offset="0" stop-color="#1c1f23"/>
+  <stop offset="0.6" stop-color="#1c1f23"/>
+  <stop offset="0.66" stop-color="#272b30"/>
+  <stop offset="0.78" stop-color="#30353a"/>
+  <stop offset="0.88" stop-color="#2b3035"/>
+  <stop offset="0.96" stop-color="#24282d"/>
+  <stop offset="1" stop-color="#15181d"/>
+</radialGradient>
+<radialGradient id="rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="357">
+  <stop offset="0" stop-color="#8b959e"/>
+  <stop offset="0.83" stop-color="#8b959e"/>
+  <stop offset="0.88" stop-color="#d8dfe4"/>
+  <stop offset="0.91" stop-color="#f0f3f5"/>
+  <stop offset="0.945" stop-color="#9ca6ae"/>
+  <stop offset="0.975" stop-color="#dce2e7"/>
+  <stop offset="1" stop-color="#717c85"/>
+</radialGradient>
+<radialGradient id="front-face" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="304">
+  <stop offset="0" stop-color="#a4adb5"/>
+  <stop offset="0.3" stop-color="#c8d0d6"/>
+  <stop offset="0.64" stop-color="#c0c8ce"/>
+  <stop offset="0.83" stop-color="#a5afb8"/>
+  <stop offset="0.96" stop-color="#d0d8dd"/>
+  <stop offset="1" stop-color="#8c97a0"/>
+</radialGradient>
+<radialGradient id="front-dome" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="224">
+  <stop offset="0" stop-color="#d4dbe0"/>
+  <stop offset="0.4" stop-color="#c8d1d8"/>
+  <stop offset="0.78" stop-color="#b3bfc7"/>
+  <stop offset="1" stop-color="#a1adb6"/>
+</radialGradient>
+<radialGradient id="rear-bowl" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="314">
+  <stop offset="0" stop-color="#a5b1bb"/>
+  <stop offset="0.55" stop-color="#bfcad2"/>
+  <stop offset="0.7" stop-color="#a6b4be"/>
+  <stop offset="0.82" stop-color="#818f99"/>
+  <stop offset="0.92" stop-color="#66737c"/>
+  <stop offset="1" stop-color="#b7c3cb"/>
+</radialGradient>
+<radialGradient id="rear-face" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="247">
+  <stop offset="0" stop-color="#aebac3"/>
+  <stop offset="0.6" stop-color="#bcc6ce"/>
+  <stop offset="0.85" stop-color="#a1afb9"/>
+  <stop offset="1" stop-color="#8896a1"/>
+</radialGradient>
+<radialGradient id="center-cap" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="86">
+  <stop offset="0" stop-color="#b4bfc8"/>
+  <stop offset="0.68" stop-color="#a6b3be"/>
+  <stop offset="0.85" stop-color="#7a8996"/>
+  <stop offset="1" stop-color="#ced6dd"/>
+</radialGradient>
+<radialGradient id="black-hub" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="139">
+  <stop offset="0" stop-color="#26323c"/>
+  <stop offset="0.55" stop-color="#303e49"/>
+  <stop offset="0.88" stop-color="#23313c"/>
+  <stop offset="1" stop-color="#45545f"/>
+</radialGradient>
+<g id="tread-sector" stroke-linecap="round">
+      <path id="tread" d="M 0 -586 L 0 -566" stroke="#12161a" stroke-width="6"/>
+      <use xlink:href="#tread" transform="rotate(4.5)"/>
+      <use xlink:href="#tread" transform="rotate(9)"/>
+      <use xlink:href="#tread" transform="rotate(13.5)"/>
+      <use xlink:href="#tread" transform="rotate(18)"/>
+      <use xlink:href="#tread" transform="rotate(22.5)"/>
+      <use xlink:href="#tread" transform="rotate(27)"/>
+      <use xlink:href="#tread" transform="rotate(31.5)"/>
+    </g>
+
+    <g id="front-vent">
+      <ellipse cx="0" cy="-307" rx="49.5" ry="23.1" fill="#131c22" stroke="#e0e6e9" stroke-width="3"/>
+      <ellipse cx="0" cy="-307" rx="45.5" ry="19.1" fill="#1c272f"/>
+    </g>
+    <g id="front-lug" transform="translate(0 -151)">
+      <circle r="28" fill="#76828d" stroke="#dde4e8" stroke-width="3"/>
+      <circle r="22" fill="#182128"/>
+      <path d="M 0 -17 L 14.722431864 -8.5 L 14.722431864 8.5 L 0 17 L -14.722431864 8.5 L -14.722431864 -8.5 Z"
+            fill="#c0cad2" stroke="#77858f" stroke-width="2.5"/>
+      <circle r="10" fill="#e2e7eb"/>
+    </g>
+  </defs>
+  <g transform="translate(627 627)">
+
+    <circle r="600" fill="#101318"/>
+    <circle r="592" fill="url(#tire)"/>
+    <circle r="586" fill="none" stroke="#59626a" stroke-width="3" opacity="0.30"/>
+    <circle r="560" fill="none" stroke="#59636d" stroke-width="3" opacity="0.20"/>
+    <circle r="551" fill="none" stroke="#12171c" stroke-width="3" opacity="0.6"/>
+    <circle r="537" fill="none" stroke="#78848e" stroke-width="2" opacity="0.10"/>
+    <circle r="403" fill="none" stroke="#737e89" stroke-width="3" opacity="0.12"/>
+    <circle r="391" fill="none" stroke="#14191f" stroke-width="5"/>
+    <circle r="379" fill="none" stroke="#5b6671" stroke-width="3" opacity="0.22"/>
+
+<use xlink:href="#tread-sector" transform="rotate(0)"/>
+<use xlink:href="#tread-sector" transform="rotate(36)"/>
+<use xlink:href="#tread-sector" transform="rotate(72)"/>
+<use xlink:href="#tread-sector" transform="rotate(108)"/>
+<use xlink:href="#tread-sector" transform="rotate(144)"/>
+<use xlink:href="#tread-sector" transform="rotate(180)"/>
+<use xlink:href="#tread-sector" transform="rotate(216)"/>
+<use xlink:href="#tread-sector" transform="rotate(252)"/>
+<use xlink:href="#tread-sector" transform="rotate(288)"/>
+<use xlink:href="#tread-sector" transform="rotate(324)"/>
+    <circle r="367" fill="#10171d"/>
+    <circle r="357" fill="url(#rim)"/>
+    <circle r="350" fill="none" stroke="#ecf0f3" stroke-width="3" opacity="0.8"/>
+    <circle r="335" fill="none" stroke="#6d7984" stroke-width="4"/>
+
+    <circle r="328" fill="#7e8a94"/>
+    <circle r="322" fill="url(#front-face)"/>
+<use xlink:href="#front-vent" transform="rotate(0)"/>
+<use xlink:href="#front-vent" transform="rotate(60)"/>
+<use xlink:href="#front-vent" transform="rotate(120)"/>
+<use xlink:href="#front-vent" transform="rotate(180)"/>
+<use xlink:href="#front-vent" transform="rotate(240)"/>
+<use xlink:href="#front-vent" transform="rotate(300)"/>
+    <circle r="282" fill="none" stroke="#7e8d99" stroke-width="4"/>
+    <circle r="273" fill="none" stroke="#e1e6ea" stroke-width="3" opacity="0.65"/>
+    <circle r="235" fill="#8997a3"/>
+    <circle r="228" fill="#dde3e7"/>
+    <circle r="221" fill="url(#front-dome)"/>
+    <circle r="213" fill="none" stroke="#e0e6eb" stroke-width="2" opacity="0.65"/>
+<use xlink:href="#front-lug" transform="rotate(0)"/>
+<use xlink:href="#front-lug" transform="rotate(36)"/>
+<use xlink:href="#front-lug" transform="rotate(72)"/>
+<use xlink:href="#front-lug" transform="rotate(108)"/>
+<use xlink:href="#front-lug" transform="rotate(144)"/>
+<use xlink:href="#front-lug" transform="rotate(180)"/>
+<use xlink:href="#front-lug" transform="rotate(216)"/>
+<use xlink:href="#front-lug" transform="rotate(252)"/>
+<use xlink:href="#front-lug" transform="rotate(288)"/>
+<use xlink:href="#front-lug" transform="rotate(324)"/>
+    <circle r="103" fill="#7b8995" stroke="#dbe1e6" stroke-width="4"/>
+    <circle r="94" fill="#e3e8ed"/>
+    <circle r="85" fill="url(#center-cap)" stroke="#5f707f" stroke-width="3"/>
+    <circle r="72" fill="#8f9eaa" stroke="#d0d9e0" stroke-width="3"/>
+    <circle r="62" fill="#8999a5"/>
+    <circle r="54" fill="none" stroke="#b4c0ca" stroke-width="2" opacity="0.65"/>
+
+  </g>
+</svg>

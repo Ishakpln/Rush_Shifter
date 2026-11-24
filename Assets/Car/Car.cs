@@ -20,16 +20,57 @@ public class Car : Vehicle
 
     [SerializeField] private bool[] activeMotors = new bool[0];
     
-    [SerializeField] private float maxMotorSpeed;
     [SerializeField] private float maxMotorTorque;
-    [SerializeField, Min(0f)] private float motorAcceleration = 100f;
+    [SerializeField, Min(0f)] private float maxMotorSpeed = 1200f;
+    [SerializeField, Min(0f)] private float maxReverseMotorSpeed = 400f;
 
+    [Header("Brakes")]
+    [Tooltip("Brake torque applied to every wheel, including undriven wheels.")]
+    [SerializeField, Min(0f)] private float brakeTorque = 1000f;
+    [Tooltip("Above this chassis speed, opposite input brakes first. At or below it, engage the requested direction immediately, regardless of wheelspin (metres/second).")]
+    [SerializeField, Min(0.01f)] private float directionChangeSpeed = 1f;
+    [Tooltip("Resistance on driven wheels when neither control is held. Zero disables engine braking.")]
+    [SerializeField, Min(0f)] private float engineBrakeTorque = 30f;
+
+    [Header("ABS")]
+    [SerializeField] private bool absEnabled = true;
+    [Tooltip("Braking slip ratio that triggers pressure release. Applies in forward and reverse.")]
+    [SerializeField, Range(0.05f, 0.8f)] private float absSlipLimit = 0.2f;
+    [Tooltip("ABS stays off below this vehicle/ground speed in metres per second, including while reversing.")]
+    [SerializeField, Min(0f)] private float absMinimumSpeed = 1f;
+    [SerializeField, Min(0.1f)] private float absReleaseSpeed = 25f;
+    [SerializeField, Min(0.1f)] private float absRecoverySpeed = 5f;
+
+    [Header("Chassis")]
     [SerializeField] private Rigidbody2D body;
     [SerializeField] private float maxBodyTorque;
     [SerializeField, Range(0f, 1f)] private float centerOfMassLowering;
 
+    [Header("Aerodynamics")]
+    [Tooltip("Resistance opposite actual movement. Drag force = coefficient x speed squared. Zero disables drag.")]
+    [SerializeField, Min(0f)] private float aerodynamicDragCoefficient = 0.02f;
+
     public override Rigidbody2D Body => body;
+    public bool IsBraking { get; private set; }
+    public bool ABSActive { get; private set; }
+    public bool IsThrottling => isActiveAndEnabled && ControlsEnabled && isGas != isBrake && !IsBraking;
     protected bool IsGrounded { get; private set; }
+
+    // Special vehicles can disengage the drivetrain without changing ordinary cars.
+    protected virtual bool WheelDriveEnabled => true;
+    protected virtual bool AllowGroundedBodyTorque => false;
+    protected float BodyTorqueLimit => Mathf.Abs(maxBodyTorque);
+
+    // Read-only telemetry for audio/UI. This does not change the motor or rigidbodies.
+    public float MotorSpeedFraction
+    {
+        get
+        {
+            float speed = DrivenWheelSpeed();
+            float limit = speed > 0f ? maxReverseMotorSpeed : maxMotorSpeed;
+            return limit > 0f ? Mathf.Clamp01(Mathf.Abs(speed) / limit) : 0f;
+        }
+    }
 
     private bool isGas;
     private bool isBrake;
@@ -38,6 +79,8 @@ public class Car : Vehicle
     private Vector2 defaultCenterOfMass;
     private float lowestChassisPoint;
     private float appliedCenterOfMassLowering = -1f;
+    private float[] brakePressures;
+    private readonly List<ContactPoint2D> brakeContacts = new List<ContactPoint2D>(8);
 
     protected virtual void OnValidate()
     {
@@ -85,8 +128,23 @@ public class Car : Vehicle
     {
         ApplyCenterOfMass();
 
-        bool hasThrottle = ControlsEnabled && (isGas || isBrake);
-        float targetSpeed = isGas ? -maxMotorSpeed : maxMotorSpeed;
+        bool gas = ControlsEnabled && isGas;
+        bool brake = ControlsEnabled && isBrake;
+        int direction = gas == brake ? 0 : gas ? 1 : -1;
+        float forwardSpeed = body != null ? Vector2.Dot(body.linearVelocity, body.transform.right) : 0f;
+        // Near a stop, reverse motor torque handles remaining forward wheelspin
+        // directly. Waiting for the tires to stop would delay changing direction.
+        IsBraking = WheelDriveEnabled && (gas && brake || direction != 0 && forwardSpeed * direction < -directionChangeSpeed);
+        float targetSpeed = direction > 0 ? -maxMotorSpeed : direction < 0 ? maxReverseMotorSpeed : 0f;
+        bool hasThrottle = WheelDriveEnabled && direction != 0 && !IsBraking;
+        bool engineBraking = WheelDriveEnabled && ControlsEnabled && !gas && !brake && engineBrakeTorque > 0f;
+        ABSActive = false;
+        int wheelCount = wheels != null ? wheels.Length : 0;
+        if (brakePressures == null || brakePressures.Length != wheelCount)
+        {
+            brakePressures = new float[wheelCount];
+            for (int i = 0; i < wheelCount; i++) brakePressures[i] = 1f;
+        }
         bool hasWheels = false;
         bool allWheelsAirborne = true;
         thisismotorfuck = 0f;
@@ -108,24 +166,114 @@ public class Car : Vehicle
                 thisismotorfuck = wheel.jointSpeed;
             hasWheels = true;
 
-            if (hasThrottle && activeMotors != null && i < activeMotors.Length && activeMotors[i])
+            if (IsBraking)
+                ApplyBrake(wheel, i, brakeTorque, forwardSpeed);
+            else if (hasThrottle && IsDriven(i))
+            {
+                brakePressures[i] = 1f;
                 ApplyMotor(wheel, targetSpeed);
+            }
+            else if (engineBraking && IsDriven(i))
+                ApplyBrake(wheel, i, engineBrakeTorque, forwardSpeed);
             else
+            {
+                brakePressures[i] = 1f;
                 wheel.useMotor = false;
+            }
 
             // Undriven wheels still count when checking whether the whole car is airborne.
             if (wheel.connectedBody.IsTouchingLayers())
                 allWheelsAirborne = false;
         }
 
-        if (hasThrottle && hasWheels && allWheelsAirborne && body != null)
-            ApplyBodyTorque(isGas ? maxBodyTorque : -maxBodyTorque);
+        if ((gas || brake) && hasWheels && (allWheelsAirborne || AllowGroundedBodyTorque) && body != null)
+            ApplyBodyTorque(gas ? maxBodyTorque : -maxBodyTorque);
 
         IsGrounded = hasWheels && !allWheelsAirborne;
+        ApplyAerodynamicDrag();
         ApplyAdditionalForces();
     }
 
+    private void ApplyAerodynamicDrag()
+    {
+        if (body == null) return;
+
+        Vector2 velocity = body.linearVelocity;
+        body.AddForce(-velocity * velocity.magnitude * Mathf.Max(0f, aerodynamicDragCoefficient));
+    }
+
     protected virtual void ApplyAdditionalForces() { }
+
+    private bool IsDriven(int index) => activeMotors != null && index < activeMotors.Length && activeMotors[index];
+
+    private float DrivenWheelSpeed()
+    {
+        float speed = 0f;
+        int count = 0;
+        for (int i = 0; wheels != null && i < wheels.Length; i++)
+            if (IsDriven(i) && wheels[i] != null && wheels[i].isActiveAndEnabled && wheels[i].connectedBody != null)
+            {
+                speed += wheels[i].jointSpeed;
+                count++;
+            }
+        return count > 0 ? speed / count : 0f;
+    }
+
+    private void ApplyBrake(WheelJoint2D joint, int index, float torque, float forwardSpeed)
+    {
+        bool release = false;
+        bool monitoredContact = false;
+        float minimumSpeed = Mathf.Max(absMinimumSpeed, directionChangeSpeed);
+        if (absEnabled && torque > 0f && body != null && Mathf.Abs(forwardSpeed) > minimumSpeed)
+            release = ShouldReleaseBrake(joint, minimumSpeed, out monitoredContact);
+
+        // Low-speed manoeuvres, wheelspin at a standstill and airborne braking
+        // get full requested torque immediately, without lingering ABS pressure loss.
+        if (!monitoredContact)
+            brakePressures[index] = 1f;
+        else
+            brakePressures[index] = Mathf.MoveTowards(brakePressures[index], release ? 0f : 1f,
+                (release ? absReleaseSpeed : absRecoverySpeed) * Time.fixedDeltaTime);
+        ABSActive |= monitoredContact && (release || brakePressures[index] < 0.999f);
+
+        JointMotor2D motor = joint.motor;
+        motor.motorSpeed = 0f;
+        motor.maxMotorTorque = Mathf.Max(0f, torque) * brakePressures[index];
+        joint.motor = motor;
+        joint.useMotor = motor.maxMotorTorque > 0f;
+    }
+
+    private bool ShouldReleaseBrake(WheelJoint2D joint, float minimumSpeed, out bool monitoredContact)
+    {
+        monitoredContact = false;
+        Rigidbody2D wheelBody = joint.connectedBody;
+        CircleCollider2D circle = wheelBody.GetComponent<CircleCollider2D>();
+        if (circle == null) return false;
+
+        circle.GetContacts(brakeContacts);
+        Vector2 up = Physics2D.gravity.sqrMagnitude > 0f ? -Physics2D.gravity.normalized : Vector2.up;
+        float tireSpeed = -wheelBody.angularVelocity * Mathf.Deg2Rad * WheelRadius(wheelBody);
+        bool release = false;
+        foreach (ContactPoint2D contact in brakeContacts)
+        {
+            Collider2D other = contact.collider == circle ? contact.otherCollider : contact.collider;
+            if (other == null || other.isTrigger || other.transform.IsChildOf(transform)) continue;
+            Vector2 normal = contact.normal;
+            if (Vector2.Dot(normal, (Vector2)circle.bounds.center - contact.point) < 0f) normal = -normal;
+            if (Vector2.Dot(normal, up) <= 0.05f) continue;
+            Vector2 tangent = new Vector2(normal.y, -normal.x);
+            Vector2 groundVelocity = other.attachedRigidbody != null ? other.attachedRigidbody.GetPointVelocity(contact.point) : Vector2.zero;
+            float roadSpeed = Vector2.Dot(wheelBody.linearVelocity - groundVelocity, tangent);
+            if (Mathf.Abs(roadSpeed) <= minimumSpeed) continue;
+
+            monitoredContact = true;
+            // Multiplying by road direction makes a locked tire's slip positive
+            // in reverse too; a faster-spinning tire does not trigger braking ABS.
+            float slip = (Mathf.Abs(roadSpeed) - tireSpeed * Mathf.Sign(roadSpeed)) / Mathf.Abs(roadSpeed);
+            if (slip > absSlipLimit) release = true;
+        }
+        return release;
+    }
 
     public override void CopyMotionFrom(Vehicle source)
     {
@@ -180,11 +328,10 @@ public class Car : Vehicle
     private void ApplyMotor(WheelJoint2D wheel, float targetSpeed)
     {
         JointMotor2D motor = wheel.motor;
-        // Start from actual rotation so reapplying throttle preserves coasting momentum.
-        // Overspeed from a swap or coasting must not exceed this car's motor limit.
-        motor.motorSpeed = ClampMotorSpeed(Mathf.MoveTowards(
-            wheel.jointSpeed, targetSpeed, motorAcceleration * Time.fixedDeltaTime));
-        motor.maxMotorTorque = maxMotorTorque;
+        // This is a target, not an angular-velocity assignment. Torque, inertia
+        // and tire load determine how quickly the wheel actually accelerates.
+        motor.motorSpeed = ClampMotorSpeed(targetSpeed);
+        motor.maxMotorTorque = Mathf.Max(0f, maxMotorTorque);
 
         wheel.motor = motor;
         wheel.useMotor = true;
@@ -192,11 +339,10 @@ public class Car : Vehicle
 
     private float ClampMotorSpeed(float speed)
     {
-        float limit = Mathf.Abs(maxMotorSpeed);
-        return Mathf.Clamp(speed, -limit, limit);
+        return Mathf.Clamp(speed, -maxMotorSpeed, maxReverseMotorSpeed);
     }
 
-    private void ApplyBodyTorque(float bodyTorque = 0f)
+    protected virtual void ApplyBodyTorque(float bodyTorque = 0f)
     {
         body.AddTorque(bodyTorque);
     }

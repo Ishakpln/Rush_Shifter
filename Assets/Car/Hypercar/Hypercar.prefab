@@ -170,9 +170,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Wheel
   tireGrip: {fileID: 6200000, guid: 31167c98c6946244fa4238cc435daa0e, type: 2}
-  grassFriction: 0.02
-  snowFriction: 0.01
-  asphaltFriction: 2
+  grassFriction: 0.5
+  snowFriction: 0.3
+  asphaltFriction: 2.6
+  currentSurface: -1
+  currentFriction: 0
+  tractionForce: 0
+  maxTractionForce: 0
 --- !u!1 &3136237541868244065
 GameObject:
   m_ObjectHideFlags: 0
@@ -315,7 +319,7 @@ WheelJoint2D:
   m_ConnectedAnchor: {x: -0.00000011920929, y: -0.00000023841858}
   m_Suspension:
     m_DampingRatio: 0.9
-    m_Frequency: 15
+    m_Frequency: 25
     m_Angle: 90
   m_UseMotor: 0
   m_Motor:
@@ -340,7 +344,7 @@ WheelJoint2D:
   m_ConnectedAnchor: {x: 0.00000071525574, y: -0.0000002682209}
   m_Suspension:
     m_DampingRatio: 0.9
-    m_Frequency: 15
+    m_Frequency: 25
     m_Angle: 90
   m_UseMotor: 0
   m_Motor:
@@ -566,9 +570,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Wheel
   tireGrip: {fileID: 6200000, guid: 31167c98c6946244fa4238cc435daa0e, type: 2}
-  grassFriction: 0.02
-  snowFriction: 0.01
-  asphaltFriction: 2
+  grassFriction: 0.5
+  snowFriction: 0.3
+  asphaltFriction: 2.5
+  currentSurface: -1
+  currentFriction: 0
+  tractionForce: 0
+  maxTractionForce: 0
 --- !u!1 &7339325098057873812
 GameObject:
   m_ObjectHideFlags: 0
@@ -579,6 +587,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1859145056693516452}
   - component: {fileID: 243998671999223582}
+  - component: {fileID: 1612973098625898934}
+  - component: {fileID: 1957060416766085530}
   m_Layer: 0
   m_Name: Hypercar
   m_TagString: Untagged
@@ -623,11 +633,145 @@ MonoBehaviour:
   - {fileID: 8492011147939583698}
   - {fileID: 2417711555413079059}
   activeMotors: 0100
-  maxMotorSpeed: 10000
-  maxMotorTorque: 2000
-  motorAcceleration: 4000
+  maxMotorTorque: 300
+  maxMotorSpeed: 7000
+  maxReverseMotorSpeed: 2000
+  brakeTorque: 1000
+  directionChangeSpeed: 10
+  engineBrakeTorque: 30
+  absEnabled: 1
+  absSlipLimit: 0.2
+  absMinimumSpeed: 1
+  absReleaseSpeed: 25
+  absRecoverySpeed: 5
   body: {fileID: 5796562661999494805}
   maxBodyTorque: 200
   centerOfMassLowering: 1
+  aerodynamicDragCoefficient: 0.1
   thisismotorfuck: 0
   downforce: 1
+--- !u!82 &1612973098625898934
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7339325098057873812}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1957060416766085530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7339325098057873812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 419ff5fe28ed3c04e82752e624874cf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EngineSound
+  samples:
+  - {fileID: 8300000, guid: c1debe9e833f4d3ebfe404cfabaed6cc, type: 3}
+  - {fileID: 8300000, guid: 6b9922f6ac38488d842a03f1f62586dc, type: 3}
+  - {fileID: 8300000, guid: f20f378b64614d2f9af0b0e7d02e8e92, type: 3}
+  - {fileID: 8300000, guid: a8b047b10ef149d98c350e7855a1a96a, type: 3}
+  - {fileID: 8300000, guid: 389f7baf72bd490c8e5636f6461ab632, type: 3}
+  - {fileID: 8300000, guid: dfbaa57d93aa4de59c2498030b94f7d6, type: 3}
+  - {fileID: 8300000, guid: a8cc75915bd440dd87ced1368bc7c8ce, type: 3}
+  - {fileID: 8300000, guid: 9ea2b783eaee4ada9169f47f5d5a4f52, type: 3}
+  - {fileID: 8300000, guid: fffe0eef8d63466b98b2e82235bbda25, type: 3}
+  - {fileID: 8300000, guid: df993d58b25f4a91882b1dcef6927c96, type: 3}
+  - {fileID: 8300000, guid: 28a9b5b25dde4eb18765eb87b19ecb51, type: 3}
+  sampleCycles: 0c000000150000001e0000002700000030000000310000003100000031000000310000003100000031000000
+  volume: 0.9
+  responseTime: 0.15
+  offThrottleCutoff: 1800

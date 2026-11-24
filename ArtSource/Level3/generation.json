@@ -1,0 +1,27 @@
+[
+  {
+    "asset": "sky",
+    "mode": "built-in image_gen; Python finishing explicitly approved by user",
+    "prompt": "Use case: precise-object-edit, horizontal outpainting for a Unity 2D hill-climb racing game parallax sprite. EDIT TARGET: attached Mountains2.png, original 1672x941. Create a modestly wider version, approximately 2090x941 (about 2.22:1 landscape). Preserve the existing bright blue sky, soft white cartoon clouds, snowy blue distant peaks, turquoise middle slopes and bottom pale lime gradient, style and exact horizon height/proportions. Extend the scene naturally left and right, NOT by stretching scenery, and retain the recognizable original landscape in the center. It is the farthest layer (parallax 1.00), so only a little extension. HORIZONTAL SEAMLESS TILE REQUIREMENT: the far left and right borders must meet continuously when this image is repeated side by side, matching every sky gradient color, mountain/hill height and slope, and bottom gradient at the wrap boundary. Leave clear blue sky at both side borders rather than cutting clouds at an edge. Plan the two borders together as one continuous landscape. Full opaque background. No frame, checkerboard, captions, text, watermarks, grid, multiple panels, or montage. Output one single wide tile only."
+  },
+  {
+    "asset": "mountains",
+    "mode": "built-in image_gen; Python finishing explicitly approved by user",
+    "prompt": "Use case: precise-object-edit, horizontal outpainting. Asset: one transparent Unity 2D parallax background sprite, far blue mountains at factor 0.98. EDIT TARGET Mountains.png, original 1672x941. Expand naturally on left and right to approximately 2508x941 (2.67:1), keeping the original visible artwork recognizable at the center, original colors, clean soft polygonal cartoon illustration, low blue/turquoise rolling mountain ridges with small distant forest silhouettes, a rocky blue-gray peak, cyan-to-pale-lime gradient base. Preserve original vertical placement: highest peak starts at about 41 percent down from TOP; all area ABOVE the ridgeline is truly transparent alpha. Preserve bottom edge filled to the bottom of canvas. Do not fill transparency with sky, black, white, checkerboard or another layer. Extend with new varied blue mountain scenery, NOT horizontal stretching. Plan both end borders together so they meet as a HORIZONTALLY SEAMLESS repeating tile: same exact ridge heights and slopes at far left/right, same colors and alpha along the two side edges, continuous bottom gradient; no terrain feature cut awkwardly at wrap. Keep artwork sharp, high resolution with at least original vertical detail. One very wide image only, no montage, frame, text, logo, watermark."
+  },
+  {
+    "asset": "hills",
+    "mode": "built-in image_gen; Python finishing explicitly approved by user",
+    "prompt": "Edit this TRANSPARENT green hills sprite. Horizontally extend it into a single 3:1 ultra-wide landscape image, 2816x944. Clean cartoon rolling green hills with small conifer groves and bushes, same style and colors. Continue naturally with more unique hills on both sides. Keep ALL artwork in the BOTTOM HALF of the canvas: upper 47% is transparent, treetops start around 47%, low hills 53-65%. The green-to-pale-lime ground gradient MUST fill the entire lower half down to the exact BOTTOM BORDER, with no transparent gap or floating strip below it. Upper half is real transparent alpha, not black or sky. Keep original landscape scale and slope height. No caption or frame. Only one panorama."
+  },
+  {
+    "asset": "foreground_left",
+    "mode": "built-in image_gen; Python finishing explicitly approved by user",
+    "prompt": "Extend this transparent grassy meadow sprite horizontally. Output ONE landscape panorama in 3:1 aspect ratio, 2816x944, NOT portrait. Preserve the small flowers and gently rolling bright lime-green meadow. Add varied new grass hills and small white daisies, yellow wildflowers, occasional tiny purple lupines in the same soft clean 2D cartoon style. All scenery occupies only the BOTTOM 38% of this image; the TOP 62% stays truly TRANSPARENT. Skyline must be around 62-72% from top; base gradient fills to the exact bottom edge. No tree trunks, forest, cliffs, sky, mountains, frame or words. Make broad low slopes, irregularly spaced subtle flower patches. This is a continuation to the LEFT of the reference meadow. Single ultra-wide transparent PNG only."
+  },
+  {
+    "asset": "foreground_right",
+    "mode": "built-in image_gen; Python finishing explicitly approved by user",
+    "prompt": "Edit and horizontally extend this transparent grassy meadow into ONE landscape panorama 2816x944, 3:1 aspect ratio. Continue to the RIGHT with new gentle grassy rises and shallow valleys, scattered small white daisy patches, yellow flowers and few small purple lupines, matching the original 2D cartoon style and lime greens. Preserve small natural flower scale. Keep all meadow artwork confined to the lowest 38% of the canvas: the top 62% must be genuinely transparent alpha. Preserve broad grass base filling to bottom edge, smoothly shaded green to pale lime. No sky, trees, tall purple forms, vertical pillars, text, borders, multiple panels, or portrait composition. Single very wide meadow layer only."
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "level": 1,
+    "sprite": "Assets\\Backgrounds\\Close\\Hill.png",
+    "originalSize": [
+      3840,
+      894
+    ],
+    "newSize": [
+      3840,
+      1894
+    ],
+    "addedPixels": 1000,
+    "addedWorldHeight": 12.0,
+    "originalPivot": [
+      0.5,
+      0.5
+    ],
+    "newPivot": [
+      0.5,
+      0.7639915522703273
+    ],
+    "originalPixelsPreserved": true,
+    "addedWrapMatches": true,
+    "joinMaxChannelDifference": 1,
+    "sourceSHA256": "3743cc4cfb830024c077660c27ed8d25aa64709fac0b42ceb62e88576391a089",
+    "outputSHA256": "d610122b6954e9bf05970a024f0a54deba8ad66d5701245311a8c1989125dca4"
+  },
+  {
+    "level": 2,
+    "sprite": "Assets\\Backgrounds\\Intermiediate\\city_ocean_parallax.png",
+    "originalSize": [
+      6688,
+      940
+    ],
+    "newSize": [
+      6688,
+      3340
+    ],
+    "addedPixels": 2400,
+    "addedWorldHeight": 13.200000000000001,
+    "originalPivot": [
+      0.5,
+      0.5
+    ],
+    "newPivot": [
+      0.5,
+      0.8592814371257484
+    ],
+    "originalPixelsPreserved": true,
+    "addedWrapMatches": true,
+    "joinMaxChannelDifference": 1,
+    "sourceSHA256": "d7c0795f1b63c8b73e466211aaab5f668ee6cf9338c01832959e560e6fe0057b",
+    "outputSHA256": "472ae7cf03c697070f95adee90eb3d2039cbdf5f2a90fd9cb70bcae7e595ee10"
+  },
+  {
+    "level": 3,
+    "sprite": "Assets\\Backgrounds\\Level3\\Meadow-seamless.png",
+    "originalSize": [
+      6688,
+      941
+    ],
+    "newSize": [
+      6688,
+      2541
+    ],
+    "addedPixels": 1600,
+    "addedWorldHeight": 16.0,
+    "originalPivot": [
+      0.5,
+      0.5
+    ],
+    "newPivot": [
+      0.5,
+      0.8148366784730421
+    ],
+    "originalPixelsPreserved": true,
+    "addedWrapMatches": true,
+    "joinMaxChannelDifference": 0,
+    "sourceSHA256": "ec517b3e4c6788c0d69cd1aaf4adc3f7cb23c033768e11c7eca90db599810ed6",
+    "outputSHA256": "7ad8eebb6af9bd0ca6e360f4fe6b4d5113b9ce6fe9c4d03af164042c701f86ef"
+  }
+]

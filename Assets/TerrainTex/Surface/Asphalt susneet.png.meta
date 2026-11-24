@@ -1,0 +1,520 @@
+fileFormatVersion: 2
+guid: 5314d1f20cd9dc34d9e49a26da2131e3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1141614425960254161
+    second: asphalt_sunset_0
+  - first:
+      213: 8609900509964497600
+    second: asphalt_sunset_1
+  - first:
+      213: 5212946746156578435
+    second: asphalt_sunset_2
+  - first:
+      213: -8901157847125514392
+    second: asphalt_sunset_3
+  - first:
+      213: 300063245362261129
+    second: asphalt_sunset_4
+  - first:
+      213: 656311818358699248
+    second: asphalt_sunset_5
+  - first:
+      213: 9118984141910272619
+    second: asphalt_sunset_6
+  - first:
+      213: -3353728378483705154
+    second: asphalt_sunset_7
+  - first:
+      213: -5593643669642492841
+    second: asphalt_sunset_8
+  - first:
+      213: -439384138556379265
+    second: asphalt_sunset_9
+  - first:
+      213: -6426985297632264477
+    second: asphalt_sunset_10
+  - first:
+      213: 1260536389547498200
+    second: asphalt_sunset_11
+  - first:
+      213: -2353762801045585870
+    second: asphalt_sunset_12
+  - first:
+      213: -7338231862010560551
+    second: asphalt_sunset_13
+  - first:
+      213: 1305599623944543191
+    second: asphalt_sunset_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.55858314}
+  spritePixelsToUnits: 140
+  spriteBorder: {x: 37, y: 0, z: 44, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: asphalt_sunset_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 41
+        width: 2048
+        height: 701
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f257d266abb2820f0800000000000000
+      internalID: -1141614425960254161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_1
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 591
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c273e785e28c7770800000000000000
+      internalID: 8609900509964497600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_2
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 583
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 386f0bd327b185840800000000000000
+      internalID: 5212946746156578435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_3
+      rect:
+        serializedVersion: 2
+        x: 1782
+        y: 577
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8672760391cb87480800000000000000
+      internalID: -8901157847125514392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_4
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 465
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ce7fd8ee90a2400800000000000000
+      internalID: 300063245362261129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_5
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 255
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f4392b1f10bb1900800000000000000
+      internalID: 656311818358699248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_6
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 255
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6a6bfa33c32d8e70800000000000000
+      internalID: 9118984141910272619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_7
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 239
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebaf45ffec92571d0800000000000000
+      internalID: -3353728378483705154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_8
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 223
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 754c8d608b26f52b0800000000000000
+      internalID: -5593643669642492841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_9
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 223
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7fe765347ef6e9f0800000000000000
+      internalID: -439384138556379265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_10
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 223
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ee78f56ce2cec6a0800000000000000
+      internalID: -6426985297632264477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_11
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 223
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8da9e6dea235e7110800000000000000
+      internalID: 1260536389547498200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_12
+      rect:
+        serializedVersion: 2
+        x: 1702
+        y: 223
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23046260431c55fd0800000000000000
+      internalID: -2353762801045585870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_13
+      rect:
+        serializedVersion: 2
+        x: 1892
+        y: 229
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9df3869400d592a90800000000000000
+      internalID: -7338231862010560551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asphalt_sunset_14
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 209
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7db191cc0fb6e1210800000000000000
+      internalID: 1305599623944543191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 1537655665
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      asphalt_sunset_0: -1141614425960254161
+      asphalt_sunset_1: 8609900509964497600
+      asphalt_sunset_10: -6426985297632264477
+      asphalt_sunset_11: 1260536389547498200
+      asphalt_sunset_12: -2353762801045585870
+      asphalt_sunset_13: -7338231862010560551
+      asphalt_sunset_14: 1305599623944543191
+      asphalt_sunset_2: 5212946746156578435
+      asphalt_sunset_3: -8901157847125514392
+      asphalt_sunset_4: 300063245362261129
+      asphalt_sunset_5: 656311818358699248
+      asphalt_sunset_6: 9118984141910272619
+      asphalt_sunset_7: -3353728378483705154
+      asphalt_sunset_8: -5593643669642492841
+      asphalt_sunset_9: -439384138556379265
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
