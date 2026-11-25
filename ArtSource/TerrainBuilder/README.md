@@ -56,6 +56,19 @@ shortcuts are suspended. R resets the current vehicle at the selected chunk.
 discarded by Unity.** You can keep editing after saving and click Finish again.
 Saving is a Unity Editor feature; the workshop is not a standalone map editor.
 
+To tune backgrounds during Play, select the working Level's **Backgrounds** object.
+Arrange **Layers** from closest to farthest: index 0 uses world Z 101, index 1
+uses Z 102, and so on. Repeat copies use the same Z as their original layer.
+Parallax Factor stays independently adjustable for each layer.
+Edit the **Background > Layers** list in the Inspector: Offset X/Y, Scale,
+Parallax Factor and Repeatable update live. You can also move or scale a layer's
+original sprite object in the Scene view; movement is captured into its offsets,
+and direct scaling updates its base Transform scale. Edit original layer objects,
+rather than the automatically generated `(Repeat)` copies. Click **Finish Terrain**
+before stopping Play. The saved Level keeps these settings and base transforms,
+without runtime repeat copies or camera-travel displacement. Saving retains the
+current parallax origin so the live background does not jump after each save.
+
 Before entering Play mode, assign **Source Level** on the Terrain Workshop object
 to continue an existing complete Level prefab. Legacy single-shape terrain is
 converted on the working copy, leaving the source asset untouched until you
@@ -75,6 +88,9 @@ are excluded from collision. Road-only companion profiles under
 without modifying the original art profile.
 
 Chunks are inactive outside Play mode, including when a saved prefab is opened.
+Assigning the gameplay/workshop camera and player automatically re-enables
+streaming during Play, even if it was disabled for prefab inspection. In Edit
+mode, assigning targets leaves the component's enabled state unchanged.
 During Play, streaming enables the camera area, the player's horizontal area,
 and a speed-dependent buffer in both travel directions. Ground below a flying
 vehicle stays active. The selected workshop chunk is also kept available.

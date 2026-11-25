@@ -193,7 +193,7 @@ public static class TerrainChunkBuilder
     private static TerrainChunk CreateChunk(TerrainData terrain, List<RoadPoint> nodes, TerrainData.BuildSettings settings, SpriteShape profile = null)
     {
         if (nodes.Count < 2) throw new InvalidOperationException("A chunk needs at least two road points.");
-        var go = new GameObject("Chunk " + nodes[0].position.x.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture));
+        var go = new GameObject(settings.surface + " " + nodes[0].position.x.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture));
         go.SetActive(false);
         Undo.RegisterCreatedObjectUndo(go, "Build Terrain Chunk");
         go.transform.SetParent(terrain.transform, false); go.transform.localPosition = nodes[0].position;

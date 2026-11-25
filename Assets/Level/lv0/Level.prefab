@@ -3616,9 +3616,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 2094711304
   m_SortingLayer: 0
-  m_SortingOrder: -103
+  m_SortingOrder: 101
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: eb8cd6804403b2541acce1702a595808, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3707,9 +3707,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 2094711304
   m_SortingLayer: 0
-  m_SortingOrder: -102
+  m_SortingOrder: 102
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 91532958cc7c61f4681d8c2c0115b291, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3936,9 +3936,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 2094711304
   m_SortingLayer: 0
-  m_SortingOrder: -100
+  m_SortingOrder: 103
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 273fb3dfed842a04688632e1d89faf05, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4052,12 +4052,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Background
   layers:
-  - element: {fileID: 5819246632383049588}
-    parallaxFactor: 0.998
-    offsetX: 0
-    offsetY: 0
-    scale: 1
-    repeatable: 0
   - element: {fileID: 7634387704666809403}
     parallaxFactor: 0.88
     offsetX: -100
@@ -4070,6 +4064,12 @@ MonoBehaviour:
     offsetY: -0.4
     scale: 1
     repeatable: 1
+  - element: {fileID: 5819246632383049588}
+    parallaxFactor: 0.998
+    offsetX: 0
+    offsetY: 0
+    scale: 1
+    repeatable: 0
 --- !u!1 &9027395965095448219
 GameObject:
   m_ObjectHideFlags: 0

@@ -48,6 +48,9 @@ public sealed class TerrainStreaming : MonoBehaviour
         view = camera; player = target;
         playerBody = target != null ? target.GetComponent<Rigidbody2D>() : null;
         CacheLevelBodies();
+        // Prefab editing may leave this component disabled. Assigning gameplay
+        // targets must resume its frame updates, not just refresh the spawn once.
+        if (Application.IsPlaying(gameObject) && !enabled) enabled = true;
         Refresh();
     }
 

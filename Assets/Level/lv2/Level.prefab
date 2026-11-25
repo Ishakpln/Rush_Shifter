@@ -300,9 +300,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 2094711304
   m_SortingLayer: 0
-  m_SortingOrder: -102
+  m_SortingOrder: 102
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 0dfed5d360444b6c94be99eac9188f1f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -363,10 +363,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Background
   layers:
-  - element: {fileID: 4072306224103635868}
-    parallaxFactor: 0.999
-    offsetX: 0
-    offsetY: 0
+  - element: {fileID: 7439798846900816538}
+    parallaxFactor: 0.7
+    offsetX: -10
+    offsetY: -0.4
     scale: 1
     repeatable: 1
   - element: {fileID: 3723415812020491703}
@@ -381,10 +381,10 @@ MonoBehaviour:
     offsetY: 0.3
     scale: 1
     repeatable: 1
-  - element: {fileID: 7439798846900816538}
-    parallaxFactor: 0.7
-    offsetX: -10
-    offsetY: -0.4
+  - element: {fileID: 4072306224103635868}
+    parallaxFactor: 0.999
+    offsetX: 0
+    offsetY: 0
     scale: 1
     repeatable: 1
 --- !u!1 &3525286928610744314
@@ -495,9 +495,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 2094711304
   m_SortingLayer: 0
-  m_SortingOrder: -101
+  m_SortingOrder: 103
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 711e00cee7e8407a920b5a0c11db0616, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -586,9 +586,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 2094711304
   m_SortingLayer: 0
-  m_SortingOrder: -103
+  m_SortingOrder: 101
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: f7dadc9249074596b53146135dc22523, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1459,9 +1459,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 2094711304
   m_SortingLayer: 0
-  m_SortingOrder: -100
+  m_SortingOrder: 104
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 59f9ec85054544ec8a264793e39fd0e1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

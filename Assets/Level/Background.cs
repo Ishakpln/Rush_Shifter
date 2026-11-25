@@ -6,6 +6,9 @@ using UnityEngine;
 [DefaultExecutionOrder(100)]
 public class Background : MonoBehaviour
 {
+    private const string BackgroundSortingLayer = "Background";
+    private const int FirstSortingOrder = 101;
+
     [Serializable]
     public struct Layer
     {
@@ -23,6 +26,7 @@ public class Background : MonoBehaviour
         public bool repeatable;
     }
 
+    [Tooltip("Closest image first (index 0). Uses the Background sorting layer, with orders starting at 101. Higher orders draw closer; put the farthest image last.")]
     [SerializeField] private List<Layer> layers = new List<Layer>();
 
     private sealed class RuntimeLayer
@@ -33,6 +37,12 @@ public class Background : MonoBehaviour
         public Vector3 centeredPosition;
         public float width;
         public float horizontalBoundsOffset;
+        public bool boundsDirty;
+#if UNITY_EDITOR
+        public bool hasAppliedTransform;
+        public Vector3 appliedPosition, appliedScale;
+        public float appliedScaleFactor;
+#endif
         public readonly List<GameObject> copies = new List<GameObject>();
     }
 
@@ -40,16 +50,18 @@ public class Background : MonoBehaviour
     private Camera viewCamera;
     private Vector3 cameraOrigin;
     private RuntimeLayer[] runtimeLayers = Array.Empty<RuntimeLayer>();
+    private readonly List<GameObject> retiredCopies = new List<GameObject>();
     private bool initialized;
 
-    public void Initialize(Transform followCamera)
+    public void Initialize(Transform followCamera, bool preserveOrigin = false)
     {
+        bool keepOrigin = preserveOrigin && cameraTransform != null && cameraTransform == followCamera;
         ClearLayers();
         cameraTransform = followCamera;
         if (cameraTransform == null) return;
 
         viewCamera = cameraTransform.GetComponent<Camera>();
-        cameraOrigin = cameraTransform.position;
+        if (!keepOrigin) cameraOrigin = cameraTransform.position;
         runtimeLayers = new RuntimeLayer[layers.Count];
         for (int i = 0; i < layers.Count; i++)
         {
@@ -57,10 +69,16 @@ public class Background : MonoBehaviour
             if (element == null || element.transform == transform || !element.transform.IsChildOf(transform)) continue;
 
             Vector3 originalPosition = element.transform.position;
+            int order = FirstSortingOrder + layers.Count - 1 - i;
+            foreach (SpriteRenderer renderer in element.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                renderer.sortingLayerName = BackgroundSortingLayer;
+                renderer.sortingOrder = order;
+            }
             Vector3 originalScale = element.transform.localScale;
             element.transform.localScale = originalScale * GetLayerScale(layers[i]);
             Bounds bounds = GetSpriteBounds(element);
-            // Align the element's pivot with the camera, keeping its authored depth.
+            // Align the pivot with the starting camera, preserving the authored Z position.
             Vector3 centeredPosition = new Vector3(cameraOrigin.x, cameraOrigin.y, originalPosition.z);
             runtimeLayers[i] = new RuntimeLayer
             {
@@ -87,12 +105,17 @@ public class Background : MonoBehaviour
         if (!initialized || cameraTransform == null)
         {
             Transform target = cameraTransform != null ? cameraTransform : Camera.main != null ? Camera.main.transform : null;
-            Initialize(target);
+            Initialize(target, true);
             if (!initialized) return;
         }
 
-        if (runtimeLayers.Length != layers.Count)
-            Initialize(cameraTransform);
+        bool bindingsChanged = runtimeLayers.Length != layers.Count;
+        if (!bindingsChanged)
+            for (int i = 0; i < layers.Count; i++)
+                if ((runtimeLayers[i] != null ? runtimeLayers[i].element : null) !=
+                    (layers[i].element != null && layers[i].element.transform != transform && layers[i].element.transform.IsChildOf(transform)
+                        ? layers[i].element.transform : null)) { bindingsChanged = true; break; }
+        if (bindingsChanged) Initialize(cameraTransform, true);
 
         // Runs after CameraScript.LateUpdate, using its final smoothed position.
         UpdateLayers();
@@ -100,6 +123,10 @@ public class Background : MonoBehaviour
 
     private void UpdateLayers()
     {
+#if UNITY_EDITOR
+        CaptureAuthoringChanges();
+#endif
+        retiredCopies.RemoveAll(copy => copy == null);
         Vector3 movement = cameraTransform.position - cameraOrigin;
         for (int i = 0; i < runtimeLayers.Length; i++)
         {
@@ -107,12 +134,13 @@ public class Background : MonoBehaviour
             if (runtime == null || runtime.element == null) continue;
             Layer layer = layers[i];
             Vector3 scale = runtime.originalScale * GetLayerScale(layer);
-            if (runtime.element.localScale != scale)
+            if (runtime.boundsDirty || runtime.element.localScale != scale)
             {
                 runtime.element.localScale = scale;
                 Bounds bounds = GetSpriteBounds(runtime.element.gameObject);
                 runtime.width = bounds.size.x;
                 runtime.horizontalBoundsOffset = Mathf.Abs(bounds.center.x - runtime.element.position.x);
+                runtime.boundsDirty = false;
             }
             float factor = Mathf.Clamp01(layer.parallaxFactor);
             Vector3 position = runtime.centeredPosition;
@@ -132,6 +160,12 @@ public class Background : MonoBehaviour
                 position.x += tile * runtime.width;
             }
             runtime.element.position = position;
+#if UNITY_EDITOR
+            runtime.appliedPosition = runtime.element.position;
+            runtime.appliedScale = runtime.element.localScale;
+            runtime.appliedScaleFactor = GetLayerScale(layer);
+            runtime.hasAppliedTransform = true;
+#endif
             SetCopyCount(runtime, sideCount * 2);
             for (int copy = 0; copy < runtime.copies.Count; copy++)
             {
@@ -190,6 +224,7 @@ public class Background : MonoBehaviour
     {
         if (copy == null) return;
         copy.SetActive(false);
+        retiredCopies.Add(copy);
         Destroy(copy);
     }
 
@@ -200,6 +235,9 @@ public class Background : MonoBehaviour
 
     private void ClearLayers()
     {
+#if UNITY_EDITOR
+        CaptureAuthoringChanges();
+#endif
         foreach (RuntimeLayer layer in runtimeLayers)
         {
             if (layer == null) continue;
@@ -215,6 +253,31 @@ public class Background : MonoBehaviour
     }
 
 #if UNITY_EDITOR
+    // Convert Scene-view/Inspector Transform edits into persistent layer settings,
+    // without mistaking the movement applied by parallax for an authored change.
+    private void CaptureAuthoringChanges()
+    {
+        foreach (RuntimeLayer runtime in runtimeLayers)
+        {
+            if (runtime == null || runtime.element == null || !runtime.hasAppliedTransform) continue;
+            int index = layers.FindIndex(layer => layer.element != null && layer.element.transform == runtime.element);
+            if (index < 0) continue;
+            Layer layer = layers[index];
+            Vector3 delta = runtime.element.position - runtime.appliedPosition;
+            layer.offsetX += delta.x;
+            layer.offsetY += delta.y;
+            if (runtime.element.localScale != runtime.appliedScale)
+            {
+                runtime.originalScale = runtime.element.localScale / runtime.appliedScaleFactor;
+                runtime.boundsDirty = true;
+            }
+            layers[index] = layer;
+            // Saving or reinitializing can capture again before the next update.
+            runtime.appliedPosition = runtime.element.position;
+            runtime.appliedScale = runtime.element.localScale;
+        }
+    }
+
     // Restore authored transforms before the workshop saves its Level working copy.
     public void RestoreForAuthoringSave()
     {
@@ -224,6 +287,10 @@ public class Background : MonoBehaviour
             foreach (GameObject copy in layer.copies) if (copy != null) DestroyImmediate(copy);
             layer.copies.Clear();
         }
+        // Copies removed this frame may still be waiting for deferred Destroy.
+        // They must not be copied into the saved prefab, even when inactive.
+        foreach (GameObject copy in retiredCopies) if (copy != null) DestroyImmediate(copy);
+        retiredCopies.Clear();
         ClearLayers();
     }
 #endif

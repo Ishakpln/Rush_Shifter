@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [DisallowMultipleComponent]
 public class StageController : MonoBehaviour
@@ -9,12 +10,21 @@ public class StageController : MonoBehaviour
     [SerializeField] private GameObject[] vehicles = new GameObject[0];
     [SerializeField, Min(0)] private int startingVehicleIndex;
 
+    [Header("Vehicle Transformation")]
+    [FormerlySerializedAs("paperTransformation")]
+    [SerializeField] private bool animateTransformations = true;
+    [Tooltip("An effect prefab with a VehicleTransition component. Leave empty to use the built-in default.")]
+    [SerializeField] private VehicleTransition transitionPrefab;
+    [SerializeField, Range(0.2f, 8f)] private float transformationDuration = 3.5f;
+
     private LevelSceneManager sceneManager;
     private TerrainWorkshop workshop;
     private Vehicle currentVehicle;
     private int currentVehicleIndex = -1;
     private GameObject[] runSlots = Array.Empty<GameObject>();
     private IReadOnlyDictionary<Enum, KeyCode>[] slotBindings;
+    private VehicleTransition activeTransition;
+    private Coroutine transitionRoutine;
 
     public Vehicle CurrentVehicle => currentVehicle;
     public int CurrentVehicleIndex => currentVehicleIndex;
@@ -51,6 +61,7 @@ public class StageController : MonoBehaviour
 
     public void ClearVehicle()
     {
+        CancelTransition();
         if (currentVehicle != null)
         {
             currentVehicle.ControlsEnabled = false;
@@ -79,7 +90,7 @@ public class StageController : MonoBehaviour
 
     public bool SelectVehicle(int index)
     {
-        if (!CanDrive)
+        if (!CanDrive || activeTransition != null)
             return false;
 
         if (currentVehicle != null && index == currentVehicleIndex)
@@ -117,12 +128,33 @@ public class StageController : MonoBehaviour
         if (previous != null)
             replacement.CopyMotionFrom(previous);
 
+        if (previous != null && animateTransformations)
+        {
+            VehicleTransition effectPrefab = transitionPrefab;
+            if (effectPrefab == null)
+            {
+                GameObject defaultEffect = Resources.Load<GameObject>("VehicleTransitions/Default");
+                if (defaultEffect != null) effectPrefab = defaultEffect.GetComponent<VehicleTransition>();
+            }
+            if (effectPrefab != null)
+            {
+                activeTransition = Instantiate(effectPrefab);
+                if (!activeTransition.Begin(previous, replacement)) activeTransition = null;
+            }
+        }
+
         currentVehicle = replacement;
         currentVehicleIndex = index;
         if (sceneManager != null) sceneManager.SetActiveVehicle(replacement, previous == null);
         else workshop.SetActiveVehicle(replacement, previous == null);
 
-        if (previous != null)
+        if (activeTransition != null)
+        {
+            replacement.ControlsEnabled = false;
+            transitionRoutine = StartCoroutine(AnimateTransition());
+        }
+
+        if (previous != null && activeTransition == null)
         {
             // Stop collisions immediately; Destroy completes at the end of the frame.
             previous.gameObject.SetActive(false);
@@ -131,4 +163,22 @@ public class StageController : MonoBehaviour
 
         return true;
     }
+
+    private System.Collections.IEnumerator AnimateTransition()
+    {
+        yield return activeTransition.Play(transformationDuration);
+        activeTransition = null;
+        transitionRoutine = null;
+        if (currentVehicle != null) currentVehicle.ControlsEnabled = CanDrive;
+    }
+
+    private void CancelTransition()
+    {
+        if (transitionRoutine != null) StopCoroutine(transitionRoutine);
+        transitionRoutine = null;
+        if (activeTransition != null) activeTransition.Cancel();
+        activeTransition = null;
+    }
+
+    private void OnDisable() => CancelTransition();
 }

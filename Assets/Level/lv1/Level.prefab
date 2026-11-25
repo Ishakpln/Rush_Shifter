@@ -810,8 +810,28 @@ MonoBehaviour:
     type: 2
   startPos: {fileID: 1406468587090863238}
   finish: {fileID: 54126808925972084}
+  chunks: []
+  chunkProfile: {fileID: 0}
+  chunkMaterial: {fileID: 0}
+  chunkPhysicsMaterial: {fileID: 0}
   colliderPointSpacing: 0.1
   colliderVerticalOffset: 0
+  terrainBuilder:
+    surface: 0
+    startPoint: {x: 0, y: 0}
+    length: 100
+    pointSpacing: 1.25
+    hillHeight: 5
+    hillWidth: 35
+    bumpHeight: 0.8
+    bumpWidth: 6
+    elevationChange: 0
+    flatEndLength: 5
+    groundDepth: 30
+    seed: 12345
+    moveLevelMarkers: 1
+    startClearance: 2
+  buildHistory: []
 --- !u!68 &1494569355911414308
 EdgeCollider2D:
   m_ObjectHideFlags: 0
@@ -7773,9 +7793,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 2094711304
   m_SortingLayer: 0
-  m_SortingOrder: -101
+  m_SortingOrder: 101
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: ceee8bf331c5f4547b863626c207391f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7864,9 +7884,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 2094711304
   m_SortingLayer: 0
-  m_SortingOrder: -100
+  m_SortingOrder: 102
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 18509009ed07dce44bf5c4d3a9e383d5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7925,7 +7945,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 991b7ca1fe1645da89839acfdf83e41f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Level
   terrainData: {fileID: 2394104507857571509}
   backgrounds: {fileID: 9001000000000000005}
@@ -7980,18 +8000,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Background
   layers:
-  - element: {fileID: 7706620544947886911}
-    parallaxFactor: 1
-    offsetX: 0
-    offsetY: -0.63
-    scale: 1
-    repeatable: 0
   - element: {fileID: 8205860173032035456}
     parallaxFactor: 0.98
     offsetX: 0
     offsetY: -3.17
     scale: 1
     repeatable: 1
+  - element: {fileID: 7706620544947886911}
+    parallaxFactor: 1
+    offsetX: 0
+    offsetY: -0.63
+    scale: 1
+    repeatable: 0
 --- !u!1 &9102000000000000100
 GameObject:
   m_ObjectHideFlags: 0
@@ -8034,11 +8054,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725e4b5f1abb4b7481c1a054585b69d1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefab: {fileID: 8151789626635743172, guid: 816f60d947a9235469bce56dff492aed, type: 3}
   player: {fileID: 0}
-  triggerDistance: 10
+  triggerDistance: 50
 --- !u!1 &9102000000000000110
 GameObject:
   m_ObjectHideFlags: 0
@@ -8081,11 +8101,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725e4b5f1abb4b7481c1a054585b69d1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefab: {fileID: 8151789626635743172, guid: 816f60d947a9235469bce56dff492aed, type: 3}
   player: {fileID: 0}
-  triggerDistance: 10
+  triggerDistance: 50
 --- !u!1 &9102000000000000120
 GameObject:
   m_ObjectHideFlags: 0
@@ -8128,8 +8148,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725e4b5f1abb4b7481c1a054585b69d1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefab: {fileID: 8151789626635743172, guid: 816f60d947a9235469bce56dff492aed, type: 3}
   player: {fileID: 0}
-  triggerDistance: 10
+  triggerDistance: 50

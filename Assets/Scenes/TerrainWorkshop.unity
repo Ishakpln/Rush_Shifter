@@ -163,7 +163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc7b32b9f65145b692ff565f98d0cefc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainWorkshop
-  sourceLevel: {fileID: 0}
+  sourceLevel: {fileID: 5656925028654242475, guid: 6a3976a07d39da84b9eab49271be2c42, type: 3}
   sourceTerrain: {fileID: 0}
   profile: {fileID: 11400000, guid: a510525f9c0b0044988aef9bd1054a49, type: 2}
   terrainMaterial: {fileID: 0}
@@ -383,7 +383,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000
+  m_ApplyToSortingLayers: 0000000008c2da7c
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0

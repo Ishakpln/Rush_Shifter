@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: RoadSurface
   m_EditorClassIdentifier: 
   m_Angles:
-  - m_Start: -89.99
-    m_End: 89.99
+  - m_Start: -89.98999
+    m_End: 91
     m_Order: 0
     m_Sprites:
     - {fileID: 21300000, guid: e197f907aad54b7cbfe5dc59ea9b1d4f, type: 3}

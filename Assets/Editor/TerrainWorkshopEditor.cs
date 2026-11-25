@@ -40,7 +40,8 @@ public static class TerrainWorkshopBridge
                 workshop.Report($"Aligned surface profiles; updated {changed} road points. Vertices and collider geometry preserved."); break;
             case TerrainWorkshop.Command.FinishTerrain:
                 Save(workshop.WorkingLevel, workshop.SavePath, workshop);
-                if (workshop.WorkingLevel.Backgrounds != null) workshop.WorkingLevel.Backgrounds.Initialize(workshop.ViewCamera.transform);
+                if (workshop.WorkingLevel.Backgrounds != null && workshop.WorkingLevel.Backgrounds.isActiveAndEnabled)
+                    workshop.WorkingLevel.Backgrounds.Initialize(workshop.ViewCamera.transform, true);
                 workshop.Report("Saved " + workshop.SavePath + ". You can stop Play mode or keep editing."); break;
         }
     }

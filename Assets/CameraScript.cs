@@ -46,6 +46,7 @@ public class CameraScript : MonoBehaviour
     private Rigidbody2D carBody;
     private Camera followCamera;
     private Collider2D carCollider;
+    private SpriteRenderer carSprite;
     private float cameraDepth;
     private float horizontalSpeed;
     private float speedChange;
@@ -62,6 +63,7 @@ public class CameraScript : MonoBehaviour
     private float measuredGroundY;
     private float groundHeightVelocity;
     private bool hasGround;
+    private bool recoveringTransitionFraming;
 
     private void Awake()
     {
@@ -82,13 +84,14 @@ public class CameraScript : MonoBehaviour
 
         float deltaTime = Time.deltaTime;
         Vector3 carMovement = car.position - previousCarPosition;
-        float measuredSpeed = carBody != null ? carBody.linearVelocity.x : carMovement.x / deltaTime;
+        bool livePhysics = carBody != null && carBody.simulated;
+        float measuredSpeed = livePhysics ? carBody.linearVelocity.x : carMovement.x / deltaTime;
         horizontalSpeed = Mathf.SmoothDamp(
             horizontalSpeed, measuredSpeed, ref speedChange, velocitySmoothTime);
-        float measuredVerticalSpeed = carBody != null ? carBody.linearVelocity.y : carMovement.y / deltaTime;
+        float measuredVerticalSpeed = livePhysics ? carBody.linearVelocity.y : carMovement.y / deltaTime;
         verticalSpeed = Mathf.SmoothDamp(
             verticalSpeed, measuredVerticalSpeed, ref verticalSpeedChange, verticalSmoothTime);
-        float measuredMovementSpeed = carBody != null
+        float measuredMovementSpeed = livePhysics
             ? carBody.linearVelocity.magnitude : ((Vector2)carMovement).magnitude / deltaTime;
         UpdateGround();
         if (hasGround)
@@ -126,6 +129,7 @@ public class CameraScript : MonoBehaviour
         car = target;
         carBody = car != null ? car.GetComponent<Rigidbody2D>() : null;
         carCollider = car != null ? car.GetComponent<Collider2D>() : null;
+        carSprite = car != null ? car.GetComponent<SpriteRenderer>() : null;
         if (car != null)
             previousCarPosition = car.position;
         // Swaps keep the existing camera position, speed, and damping state.
@@ -145,12 +149,14 @@ public class CameraScript : MonoBehaviour
         zoomVelocity = 0f;
         hasGround = false;
         groundHeightVelocity = 0f;
+        recoveringTransitionFraming = false;
         if (followCamera != null && followCamera.orthographic)
             followCamera.orthographicSize = normalZoomSize;
         if (car != null)
         {
             carBody = car.GetComponent<Rigidbody2D>();
             carCollider = car.GetComponent<Collider2D>();
+            carSprite = car.GetComponent<SpriteRenderer>();
             horizontalSpeed = carBody != null ? carBody.linearVelocity.x : 0f;
             verticalSpeed = carBody != null ? carBody.linearVelocity.y : 0f;
             previousCarPosition = car.position;
@@ -198,7 +204,7 @@ public class CameraScript : MonoBehaviour
         float desiredSize = Mathf.Lerp(normalZoomSize, largestSize, amount);
         if (hasGround && car != null)
         {
-            float top = carCollider != null ? carCollider.bounds.max.y : car.position.y;
+            float top = GetCarBounds().max.y;
             float heightSize = (top - groundY + verticalScreenPadding + groundScreenPadding) * 0.5f;
             desiredSize = Mathf.Clamp(Mathf.Max(desiredSize, heightSize), normalZoomSize, largestSize);
         }
@@ -209,8 +215,9 @@ public class CameraScript : MonoBehaviour
 
     private void GetCarFramingRange(out float lowestCameraY, out float highestCameraY)
     {
-        float bottom = carCollider != null ? carCollider.bounds.min.y : car.position.y;
-        float top = carCollider != null ? carCollider.bounds.max.y : car.position.y;
+        Bounds bounds = GetCarBounds();
+        float bottom = bounds.min.y;
+        float top = bounds.max.y;
         float usableHalfHeight = Mathf.Max(0.01f, followCamera.orthographicSize - verticalScreenPadding);
         lowestCameraY = top - usableHalfHeight;
         highestCameraY = bottom + usableHalfHeight;
@@ -221,12 +228,32 @@ public class CameraScript : MonoBehaviour
     private void KeepCarVisibleVertically(ref Vector3 cameraPosition)
     {
         if (!followCamera.orthographic) return;
+        if (carBody != null && !carBody.simulated)
+        {
+            recoveringTransitionFraming = true;
+            return;
+        }
         // Ground framing only affects the smoothed target. This final safety
         // correction is reserved for keeping the car itself inside the screen.
         GetCarFramingRange(out float lowestCameraY, out float highestCameraY);
         float safeY = Mathf.Clamp(cameraPosition.y, lowestCameraY, highestCameraY);
+        // A short transformation may finish before the camera catches up. Keep
+        // following the smoothed target until the hard safety clamp is unnecessary.
+        if (recoveringTransitionFraming && Mathf.Abs(safeY - cameraPosition.y) > 0.01f) return;
+        recoveringTransitionFraming = false;
         if (safeY != cameraPosition.y)
             followVelocity.y = 0f;
         cameraPosition.y = safeY;
+    }
+
+    private Bounds GetCarBounds()
+    {
+        // A suspended rigidbody may have empty collider bounds during a transition.
+        // Sprite bounds remain valid while the assembled vehicle's renderers are hidden.
+        if (carCollider != null && carCollider.isActiveAndEnabled && (carBody == null || carBody.simulated))
+            return carCollider.bounds;
+        if (carSprite != null && carSprite.sprite != null)
+            return carSprite.bounds;
+        return new Bounds(car.position, Vector3.zero);
     }
 }

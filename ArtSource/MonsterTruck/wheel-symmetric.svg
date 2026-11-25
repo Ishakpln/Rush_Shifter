@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="1254" height="1254" viewBox="0 0 1254 1254">
+  <title>Symmetric monster truck wheel</title>
+  <desc>Orthographic transparent game sprite. Center (627,627), radius 600.
+  Sixteen raised tread teeth, twenty beadlock fasteners, ten hub lugs.
+  Exact 22.5-degree tooth repetition; deep gaps in the outer silhouette.
+  Reflection symmetric in both axes. Flat facets, subtle concentric shade,
+  restrained Bouncer-style highlights. No text, grain or directional reflection.</desc>
+  <defs>
+    <radialGradient id="tire" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="600"><stop offset="0" stop-color="#24282d"/><stop offset="0.43" stop-color="#24282d"/><stop offset="0.62" stop-color="#2b3035"/><stop offset="0.82" stop-color="#30353a"/><stop offset="0.95" stop-color="#292e33"/><stop offset="1" stop-color="#1b2025"/></radialGradient>
+<radialGradient id="orange" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="240"><stop offset="0" stop-color="#d76c23"/><stop offset="0.79" stop-color="#d76c23"/><stop offset="0.88" stop-color="#e3812e"/><stop offset="0.97" stop-color="#e9913d"/><stop offset="1" stop-color="#c35f1d"/></radialGradient>
+<radialGradient id="hub" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="72"><stop offset="0" stop-color="#35434e"/><stop offset="0.75" stop-color="#35434e"/><stop offset="1" stop-color="#293640"/></radialGradient>
+    <clipPath id="tire-limit"><circle r="600"/></clipPath>
+    <g id="tread" stroke-linejoin="round">
+      <path d="M -77 -526 L -75 -575 Q -74 -585 -62 -587 Q 0 -600 62 -587
+        Q 74 -585 75 -575 L 77 -526 Q 77 -516 65 -511 Q 0 -497 -65 -511
+        Q -77 -516 -77 -526 Z" fill="#373d43" stroke="#12191f" stroke-width="8"/>
+      <path d="M -65 -570 Q -64 -578 -55 -580 Q 0 -591 55 -580
+        Q 64 -578 65 -570 L 63 -558 Q 0 -571 -63 -558 Z" fill="#4b535c"/>
+      <path d="M -63 -552 L -65 -530 M 63 -552 L 65 -530"
+        fill="none" stroke="#65717b" stroke-width="3" opacity=".23"/>
+      <path d="M -60 -519 Q 0 -505 60 -519" fill="none" stroke="#262d34" stroke-width="5"/>
+    </g>
+    <g id="beadlock-bolt" transform="translate(0 -218)">
+      <circle r="10" fill="#653b25"/>
+      <circle r="7" fill="#aab6c0" stroke="#4f606e" stroke-width="1.5"/>
+      <circle r="3.5" fill="#d7dfe5"/>
+    </g>
+    <g id="lug" transform="translate(0 -111)">
+      <circle r="13" fill="#111c24" stroke="#60717e" stroke-width="2"/>
+      <path d="M 0 -8 L 6.9282 -4 L 6.9282 4 L 0 8 L -6.9282 4 L -6.9282 -4 Z"
+        fill="#a9b7c1" stroke="#778995" stroke-width="1.5"/>
+      <circle r="3.5" fill="#d3dde4"/>
+    </g>
+  </defs>
+  <g transform="translate(627 627)">
+    <circle r="551" fill="#10161b"/>
+    <circle r="543" fill="url(#tire)"/>
+    <g clip-path="url(#tire-limit)"><use xlink:href="#tread" transform="rotate(0)"/>
+<use xlink:href="#tread" transform="rotate(22.5)"/>
+<use xlink:href="#tread" transform="rotate(45)"/>
+<use xlink:href="#tread" transform="rotate(67.5)"/>
+<use xlink:href="#tread" transform="rotate(90)"/>
+<use xlink:href="#tread" transform="rotate(112.5)"/>
+<use xlink:href="#tread" transform="rotate(135)"/>
+<use xlink:href="#tread" transform="rotate(157.5)"/>
+<use xlink:href="#tread" transform="rotate(180)"/>
+<use xlink:href="#tread" transform="rotate(202.5)"/>
+<use xlink:href="#tread" transform="rotate(225)"/>
+<use xlink:href="#tread" transform="rotate(247.5)"/>
+<use xlink:href="#tread" transform="rotate(270)"/>
+<use xlink:href="#tread" transform="rotate(292.5)"/>
+<use xlink:href="#tread" transform="rotate(315)"/>
+<use xlink:href="#tread" transform="rotate(337.5)"/></g>
+    <circle r="482" fill="none" stroke="#161d23" stroke-width="5"/>
+    <circle r="471" fill="none" stroke="#626e78" stroke-width="3" opacity=".19"/>
+    <circle r="455" fill="none" stroke="#141b21" stroke-width="3" opacity=".55"/>
+    <circle r="290" fill="none" stroke="#121a20" stroke-width="7"/>
+    <circle r="279" fill="none" stroke="#65737e" stroke-width="3" opacity=".22"/>
+    <circle r="251" fill="#131d24" stroke="#0d151b" stroke-width="7"/>
+    <circle r="240" fill="url(#orange)"/>
+    <circle r="235" fill="none" stroke="#f3aa58" stroke-width="3" opacity=".65"/>
+    <circle r="200" fill="#b2541b"/>
+    <circle r="193" fill="#141e26" stroke="#ed923d" stroke-width="3"/>
+    <use xlink:href="#beadlock-bolt" transform="rotate(0)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(18)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(36)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(54)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(72)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(90)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(108)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(126)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(144)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(162)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(180)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(198)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(216)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(234)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(252)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(270)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(288)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(306)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(324)"/>
+<use xlink:href="#beadlock-bolt" transform="rotate(342)"/>
+    <circle r="178" fill="#1d2932" stroke="#3d4c58" stroke-width="3"/>
+    <circle r="161" fill="#24323d"/>
+    <circle r="148" fill="none" stroke="#141f28" stroke-width="4"/>
+    <circle r="135" fill="none" stroke="#4c5e6c" stroke-width="2" opacity=".5"/>
+    <use xlink:href="#lug" transform="rotate(0)"/>
+<use xlink:href="#lug" transform="rotate(36)"/>
+<use xlink:href="#lug" transform="rotate(72)"/>
+<use xlink:href="#lug" transform="rotate(108)"/>
+<use xlink:href="#lug" transform="rotate(144)"/>
+<use xlink:href="#lug" transform="rotate(180)"/>
+<use xlink:href="#lug" transform="rotate(216)"/>
+<use xlink:href="#lug" transform="rotate(252)"/>
+<use xlink:href="#lug" transform="rotate(288)"/>
+<use xlink:href="#lug" transform="rotate(324)"/>
+    <circle r="82" fill="#182630" stroke="#566b7a" stroke-width="3"/>
+    <circle r="72" fill="url(#hub)" stroke="#10202a" stroke-width="4"/>
+    <circle r="59" fill="none" stroke="#708493" stroke-width="2" opacity=".55"/>
+    <circle r="47" fill="#293b49" stroke="#1c2b36" stroke-width="4"/>
+  </g>
+</svg>

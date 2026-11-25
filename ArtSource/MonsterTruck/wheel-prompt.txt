@@ -1,0 +1,12 @@
+Current source: wheel-symmetric.svg (hand-authored vector geometry).
+Rebuild: python ArtSource/MonsterTruck/build_wheel.py
+Output: Assets/Vehicle/Monster Truck/Wheel.png
+
+Replaces the previous image-generated design at the user's request.
+Uses the existing Bouncer/Hypercar wheel workflow: repeated SVG geometry,
+restrained concentric highlights, flat facets, no grain or textured reflections.
+Sixteen raised outer tread teeth, twenty orange beadlock fasteners, ten hub lugs.
+The tire silhouette has deep gaps like the Hill Car, within the same outer radius.
+Exact horizontal/vertical raster reflection symmetry after antialiasing finish.
+No lettering or asymmetric lighting. Transparent background and centered pivot.
+Existing Unity import metadata and sprite references are preserved.
