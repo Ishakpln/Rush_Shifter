@@ -4900,6 +4900,34 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7403875225378647261, guid: 34838cdf8145f9548a2ed519b8ee6b6e, type: 3}
+      propertyPath: foamColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7403875225378647261, guid: 34838cdf8145f9548a2ed519b8ee6b6e, type: 3}
+      propertyPath: foamColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7403875225378647261, guid: 34838cdf8145f9548a2ed519b8ee6b6e, type: 3}
+      propertyPath: foamColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7403875225378647261, guid: 34838cdf8145f9548a2ed519b8ee6b6e, type: 3}
+      propertyPath: splashDroplets
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 7403875225378647261, guid: 34838cdf8145f9548a2ed519b8ee6b6e, type: 3}
+      propertyPath: surfaceColor.b
+      value: 0.72955966
+      objectReference: {fileID: 0}
+    - target: {fileID: 7403875225378647261, guid: 34838cdf8145f9548a2ed519b8ee6b6e, type: 3}
+      propertyPath: surfaceColor.g
+      value: 0.50813895
+      objectReference: {fileID: 0}
+    - target: {fileID: 7403875225378647261, guid: 34838cdf8145f9548a2ed519b8ee6b6e, type: 3}
+      propertyPath: surfaceColor.r
+      value: 0.0435899
+      objectReference: {fileID: 0}
     - target: {fileID: 7762089090376222653, guid: 34838cdf8145f9548a2ed519b8ee6b6e, type: 3}
       propertyPath: m_Name
       value: DynamicWater
