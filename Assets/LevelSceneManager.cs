@@ -100,7 +100,7 @@ public class LevelSceneManager : MonoBehaviour
         ClearLevel();
 
         // Clone the whole level, including its backgrounds, terrain, and live markers.
-        // Keep its authored position because surface sections use world-space coordinates.
+        // Keep the level's authored position.
         levelInstance = Instantiate(CurrentLevel);
         start = levelInstance.Terrain.StartPosition;
         finish = levelInstance.Terrain.Finish;
@@ -138,9 +138,11 @@ public class LevelSceneManager : MonoBehaviour
 
     public void HandleFinishTrigger(Collider2D other, Vehicle source)
     {
-        if (!IsRunning || source == null || source != vehicle || other == null || other != finish || !other.isTrigger)
+        if (!IsRunning || source == null || (source != vehicle && (stageController == null || !stageController.IsTransitionSource(source))) ||
+            other == null || other != finish || !other.isTrigger)
             return;
         IsRunning = false;
+        if (stageController != null) stageController.FinishTransformation();
         IsCompleted = true;
         EarnedStars = CurrentLevel.GetStars(ElapsedTime);
         vehicle.ControlsEnabled = false;

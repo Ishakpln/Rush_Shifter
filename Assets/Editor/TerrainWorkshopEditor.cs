@@ -28,8 +28,9 @@ public static class TerrainWorkshopBridge
                 workshop.SelectChunk(workshop.Terrain.Chunks.Count - 1);
                 workshop.Report("Chunk added. Drive across it, or choose Test From Selected Chunk."); break;
             case TerrainWorkshop.Command.DeleteChunk:
-                TerrainChunkBuilder.DeleteChunk(workshop.Terrain, workshop.SelectedIndex);
-                workshop.SelectChunk(Mathf.Max(0, workshop.SelectedIndex - 1));
+                int deletedIndex = workshop.SelectedIndex;
+                TerrainChunkBuilder.DeleteChunk(workshop.Terrain, deletedIndex);
+                workshop.SelectChunk(Mathf.Max(0, deletedIndex - 1));
                 workshop.Report("Chunk deleted. Other chunks kept their positions."); break;
             case TerrainWorkshop.Command.RebuildChunk:
                 TerrainChunkBuilder.RebuildChunk(workshop.Terrain, workshop.SelectedIndex);
@@ -149,7 +150,11 @@ public static class TerrainWorkshopBridge
             clone.SetActive(true);
             if (PrefabUtility.IsPartOfPrefabInstance(clone)) PrefabUtility.UnpackPrefabInstance(clone, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             foreach (var chunk in clone.GetComponentsInChildren<TerrainChunk>(true)) chunk.gameObject.SetActive(false);
-            foreach (var terrain in clone.GetComponentsInChildren<TerrainData>(true)) terrain.BuildHistory.Clear();
+            foreach (var terrain in clone.GetComponentsInChildren<TerrainData>(true))
+            {
+                terrain.BuildHistory.Clear();
+                terrain.ClearChunkPreviews();
+            }
             var saved = PrefabUtility.SaveAsPrefabAsset(clone, path, out bool success);
             if (!success || saved == null) throw new IOException("Unity could not save the level prefab at " + path);
             AssetDatabase.SaveAssets();

@@ -1,0 +1,23 @@
+{
+  "AsphaltSkid": {
+    "seconds": 4.3529,
+    "rms": 0.09,
+    "peak": 0.3341,
+    "seam_jump": 0.005127,
+    "ordinary_sample_difference_rms": 0.014443
+  },
+  "GrassRoll": {
+    "seconds": 14.0192,
+    "rms": 0.05537,
+    "peak": 0.85,
+    "seam_jump": 0.012848,
+    "ordinary_sample_difference_rms": 0.041516
+  },
+  "SnowRoll": {
+    "seconds": 10.3269,
+    "rms": 0.09,
+    "peak": 0.77418,
+    "seam_jump": 0.004395,
+    "ordinary_sample_difference_rms": 0.04138
+  }
+}

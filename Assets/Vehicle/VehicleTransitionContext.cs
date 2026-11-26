@@ -6,10 +6,14 @@ public sealed class VehicleTransitionContext
 {
     public Vehicle Source { get; }
     public Vehicle Target { get; }
+    public bool KeepSourcePhysics { get; set; }
+    public bool TargetRejected { get; private set; }
     private readonly VehicleState sourceState, targetState;
     private readonly float[] targetSpin;
     private bool suspended, complete;
     private bool sourceVisible, targetVisible;
+    private float sourceAudioGain = 1f, targetAudioGain;
+    private readonly CircleCollider2D[] sourceWheels, targetWheels;
 
     public VehicleTransitionContext(Vehicle source, Vehicle target)
     {
@@ -18,12 +22,15 @@ public sealed class VehicleTransitionContext
         sourceState = new VehicleState(source);
         targetState = new VehicleState(target);
         targetSpin = targetState.bodies.Select(b => b.angularVelocity - target.Body.angularVelocity).ToArray();
+        sourceWheels = source.GetComponentsInChildren<Wheel>(true).Select(w => w.GetComponent<CircleCollider2D>()).ToArray();
+        targetWheels = target.GetComponentsInChildren<Wheel>(true).Select(w => w.GetComponent<CircleCollider2D>()).ToArray();
+        targetState.SetAudioGain(0f);
     }
 
     internal void Suspend()
     {
         suspended = true;
-        sourceState.Suspend();
+        sourceState.Suspend(!KeepSourcePhysics);
         targetState.Suspend();
         Hold();
     }
@@ -34,8 +41,16 @@ public sealed class VehicleTransitionContext
     internal void Hold()
     {
         if (!suspended || complete) return;
-        sourceState.Hold(sourceVisible);
-        targetState.Hold(targetVisible);
+        sourceState.Hold(sourceVisible, !KeepSourcePhysics, sourceAudioGain);
+        targetState.Hold(targetVisible, true, targetAudioGain);
+    }
+
+    internal void SetAudioFade(float outgoing, float incoming)
+    {
+        sourceAudioGain = Mathf.Clamp01(outgoing);
+        targetAudioGain = Mathf.Clamp01(incoming);
+        sourceState.SetAudioGain(sourceAudioGain);
+        targetState.SetAudioGain(targetAudioGain);
     }
 
     /// <summary>Move the whole incoming vehicle and transfer a temporary body's motion.</summary>
@@ -51,6 +66,47 @@ public sealed class VehicleTransitionContext
             body.angularVelocity = carrier.angularVelocity + targetSpin[i];
         }
         Physics2D.SyncTransforms();
+    }
+
+    public void CopySourceMotionToTarget()
+    {
+        if (Source == null || Target == null) return;
+        Rigidbody2D origin = Source.Body;
+        Vector2 targetCenter = Target.Body.worldCenterOfMass;
+        for (int i = 0; i < targetState.bodies.Length; i++)
+        {
+            Rigidbody2D body = targetState.bodies[i];
+            if (body == null) continue;
+            body.linearVelocity = origin.GetPointVelocity(origin.worldCenterOfMass + body.worldCenterOfMass - targetCenter);
+            body.angularVelocity = origin.angularVelocity + targetSpin[i];
+        }
+        Target.Body.linearVelocity = origin.linearVelocity;
+        float surfaceSpin = 0f;
+        int count = 0;
+        foreach (var wheel in sourceWheels)
+        {
+            if (wheel == null || wheel.attachedRigidbody == null) continue;
+            surfaceSpin += (wheel.attachedRigidbody.angularVelocity - origin.angularVelocity) * WheelRadius(wheel);
+            count++;
+        }
+        if (count == 0) return;
+        surfaceSpin /= count;
+        foreach (var wheel in targetWheels)
+            if (wheel != null && wheel.attachedRigidbody != null)
+                wheel.attachedRigidbody.angularVelocity = origin.angularVelocity + surfaceSpin / WheelRadius(wheel);
+    }
+
+    private static float WheelRadius(CircleCollider2D wheel) => Mathf.Max(0.0001f,
+        wheel.radius * Mathf.Max(Mathf.Abs(wheel.transform.lossyScale.x), Mathf.Abs(wheel.transform.lossyScale.y)));
+
+    internal void RejectTarget()
+    {
+        if (complete) return;
+        complete = true;
+        TargetRejected = true;
+        sourceState.Restore();
+        targetState.Restore();
+        if (Target != null) { Target.gameObject.SetActive(false); Object.Destroy(Target.gameObject); }
     }
 
     internal void Complete()
@@ -75,31 +131,60 @@ public sealed class VehicleTransitionContext
         private readonly bool[] visible;
         private readonly AudioSource[] audio;
         private readonly bool[] muted;
+        private readonly EngineSound[] engines;
+        private readonly bool[] engineMuted;
+        private readonly float[] engineGains;
+        private readonly bool[] engineSources;
         private readonly bool controlsEnabled;
+        private readonly bool wasTransforming;
+        private readonly WheelJoint2D[] motors;
+        private readonly bool[] motorEnabled;
 
         public VehicleState(Vehicle owner)
         {
             vehicle = owner;
             controlsEnabled = owner.ControlsEnabled;
+            wasTransforming = owner.IsTransforming;
+            motors = owner.GetComponentsInChildren<WheelJoint2D>(true);
+            motorEnabled = motors.Select(m => m.useMotor).ToArray();
             bodies = owner.GetComponentsInChildren<Rigidbody2D>(true);
             simulated = bodies.Select(b => b.simulated).ToArray();
             sprites = owner.GetComponentsInChildren<SpriteRenderer>(true);
             visible = sprites.Select(s => s.enabled).ToArray();
             audio = owner.GetComponentsInChildren<AudioSource>(true);
             muted = audio.Select(a => a.mute).ToArray();
+            engines = owner.GetComponentsInChildren<EngineSound>(true);
+            engineMuted = engines.Select(e => e.TransitionMuted).ToArray();
+            engineGains = engines.Select(e => e.TransitionVolumeMultiplier).ToArray();
+            engineSources = audio.Select(a => engines.Any(e => e.GetComponent<AudioSource>() == a)).ToArray();
         }
 
-        public void Suspend()
+        public void Suspend(bool suspendPhysics = true)
         {
-            foreach (var body in bodies) if (body != null) body.simulated = false;
+            if (vehicle != null) { vehicle.ControlsEnabled = false; vehicle.IsTransforming = true; }
+            foreach (var motor in motors) if (motor != null) motor.useMotor = false;
+            if (suspendPhysics)
+                foreach (var body in bodies) if (body != null) body.simulated = false;
         }
 
-        public void Hold(bool show)
+        public void Hold(bool show, bool suspendPhysics, float audioGain)
         {
             if (vehicle != null) vehicle.ControlsEnabled = false;
-            Suspend();
+            Suspend(suspendPhysics);
             Show(show);
-            foreach (var source in audio) if (source != null) source.mute = true;
+            SetAudioGain(audioGain);
+        }
+
+        public void SetAudioGain(float gain)
+        {
+            for (int i = 0; i < audio.Length; i++)
+                if (audio[i] != null) audio[i].mute = muted[i] || !engineSources[i] || gain <= 0f;
+            for (int i = 0; i < engines.Length; i++)
+            {
+                if (engines[i] == null) continue;
+                engines[i].TransitionVolumeMultiplier = engineGains[i] * gain;
+                engines[i].TransitionMuted = engineMuted[i] || gain <= 0f;
+            }
         }
 
         public void Show(bool show)
@@ -112,7 +197,13 @@ public sealed class VehicleTransitionContext
             for (int i = 0; i < bodies.Length; i++) if (bodies[i] != null) bodies[i].simulated = simulated[i];
             Show(true);
             for (int i = 0; i < audio.Length; i++) if (audio[i] != null) audio[i].mute = muted[i];
-            if (vehicle != null) vehicle.ControlsEnabled = controlsEnabled;
+            for (int i = 0; i < engines.Length; i++) if (engines[i] != null)
+            {
+                engines[i].TransitionVolumeMultiplier = engineGains[i];
+                engines[i].TransitionMuted = engineMuted[i];
+            }
+            for (int i = 0; i < motors.Length; i++) if (motors[i] != null) motors[i].useMotor = motorEnabled[i];
+            if (vehicle != null) { vehicle.ControlsEnabled = controlsEnabled; vehicle.IsTransforming = wasTransforming; }
         }
     }
 }

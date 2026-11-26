@@ -6,6 +6,7 @@ using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 [DisallowMultipleComponent]
+[RequireComponent(typeof(BackgroundMusic))]
 public class GameFlowUI : MonoBehaviour
 {
     public enum Screen { Garage, Levels, Configuration, Gameplay, Results }
@@ -101,6 +102,9 @@ public class GameFlowUI : MonoBehaviour
     private int selectedVehicleIndex, selectedLevelIndex = -1, levelPage, editingVehicleIndex = -1;
     private Enum waitingForAction;
     private int waitingFrame;
+    private BackgroundMusic backgroundMusic;
+
+    private void Awake() => backgroundMusic = GetComponent<BackgroundMusic>();
 
     public Screen CurrentScreen { get; private set; }
     public int SelectedVehicleIndex => selectedVehicleIndex;
@@ -487,6 +491,9 @@ public class GameFlowUI : MonoBehaviour
         CloseControls();
         infoWindow.SetActive(false);
         CurrentScreen = screen;
+        if (backgroundMusic == null) backgroundMusic = GetComponent<BackgroundMusic>();
+        if (backgroundMusic != null)
+            backgroundMusic.SetGarage(screen == Screen.Garage || screen == Screen.Levels || screen == Screen.Configuration);
         foreach (KeyValuePair<Screen, GameObject> panel in panels) panel.Value.SetActive(panel.Key == screen);
         RefreshPreview();
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);

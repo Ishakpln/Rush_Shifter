@@ -127,6 +127,7 @@ public class FutureCar : Car
 
     protected override void FixedUpdate()
     {
+        if (IsTransforming) return;
         TransformationProgress = Mathf.MoveTowards(TransformationProgress, IsFlying ? 1f : 0f,
             Time.fixedDeltaTime / Mathf.Max(0.01f, transformationDuration));
         if (IsFlying) LimitFlightPitch();

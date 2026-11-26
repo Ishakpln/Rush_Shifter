@@ -34,7 +34,7 @@ shortcuts are suspended. R resets the current vehicle at the selected chunk.
 - **Rebuild Selected Chunk** changes its hills, bumps, seed and surface while
   keeping its assigned profile, both endpoints and their slopes. Length and Elevation Change remain
   determined by those endpoints, so later terrain stays connected.
-- **Delete Selected Chunk** removes that chunk and its surface interval. Deleting
+- **Delete Selected Chunk** removes that chunk, including its surface type. Deleting
   an interior chunk leaves an intentional gap; later chunks keep their positions.
 - **Repair Surface Rendering (All Chunks)** fixes older chunks whose edge sprites
   restart at each smooth control point and form spikes. It marks aligned handles
@@ -87,7 +87,21 @@ are excluded from collision. Road-only companion profiles under
 `Assets/Level/ChunkProfiles` keep grass from drawing down internal chunk sides
 without modifying the original art profile.
 
-Chunks are inactive outside Play mode, including when a saved prefab is opened.
+In the Terrain Data Inspector, expand **Chunks** to see every registered chunk.
+Each row has a visibility checkbox and a **Select** button. Outside Play mode,
+at most two previews can be visible: enabling a third hides whichever was enabled
+first. Disabling and enabling a chunk again puts it last in that order.
+**Hide All Previews** disables them all. These controls also work in Prefab Mode.
+Selecting a chunk shows it and chooses it for Rebuild/Delete. You can also use
+the named **Current Chunk** dropdown or **Previous / Next**. **Frame in Scene**
+centers the Scene view on the selected chunk. **Use Selected Chunk Settings**
+copies that chunk's settings and artwork into the settings fields before editing.
+The Inspector and workshop share their current chunk selection during Play.
+
+Finish Terrain saves chunks inactive and clears editor previews. Otherwise,
+editor preview choices are saved with the scene/prefab. Visibility checkboxes
+are read-only during Play, when gameplay streaming determines the active ground;
+the two-preview limit applies only outside Play mode.
 Assigning the gameplay/workshop camera and player automatically re-enables
 streaming during Play, even if it was disabled for prefab inspection. In Edit
 mode, assigning targets leaves the component's enabled state unchanged.
@@ -124,11 +138,11 @@ spawner markers, not the cars spawned during testing.
 ## Existing terrain in the Inspector
 
 On a legacy Terrain Data component, **Convert Existing Road To Chunks** preserves
-the road curve, splits long Beziers, keeps its world-X surface data and markers,
+the road curve and markers, splits long Beziers, assigns the selected Surface,
 and replaces the single renderer/collider with child chunks. Conversion supports
 Undo/Redo. Save your scene or prefab afterwards. The chunked Terrain Data
 Inspector offers Add, Rebuild Current and Delete Current Chunk; the workshop
-provides the live test view while the Editor keeps all chunks hidden.
+provides the live test view; the Inspector allows up to two editor previews.
 
 The original single-shape tools below remain available for unconverted levels.
 
@@ -137,25 +151,25 @@ child opened in Prefab Mode. The object also needs a Sprite Shape Controller;
 assign its Sprite Shape profile to choose the road and fill artwork.
 
 1. Expand **Terrain Builder > Section Settings**.
-2. Choose a start point, section length and **Surface**, then click **Build New Terrain**.
+2. Choose a start point and section length, then click **Build New Terrain**.
    This replaces the spline with a new filled, closed track.
-3. Change the surface, length, hills, bumps, elevation change or seed, then click
+3. Change the length, hills, bumps, elevation change or seed, then click
    **Extend Terrain**. Repeat for additional sections with different settings.
 4. Save the scene or prefab. Each build supports a single Undo/Redo operation.
 
 **Delete Last Section** rolls back the most recent build or extension, restoring
-the exact previous spline, collider, surface intervals and moved markers. Click
+the exact previous spline, collider and moved markers. Click
 again to remove another step. The history is saved in the scene/prefab and works
 after reopening Unity. Deletion also supports Undo/Redo. Builds made before this
 feature have no saved history; that existing terrain is the initial baseline.
 
-The selected Surface (Grass, Snow, Asphalt or None) covers the entire new section.
-The builder records its interval in world X coordinates; you can inspect or edit
-these under **Surface Intervals (World X)** in Terrain Builder. Build New replaces
-the interval list; Extend preserves the old intervals outside its new span and
-splits overlapping intervals so they cannot hide the new surface. A shared boundary
-belongs to the interval on its right. None uses the existing no-surface fallback.
-Use terrain transforms that keep the road progressing consistently along world X.
+Surface types (Grass, Snow, Asphalt or None) are stored on each TerrainChunk.
+The chunk builder assigns the selected Surface when adding or rebuilding a chunk;
+tires read the chunk attached to their contacted collider. None or a missing chunk
+means no configured surface. There is no surface lookup by X coordinate.
+For a single SpriteShape layout, **Convert Existing Road To Chunks** assigns the
+currently selected Surface to all resulting chunks. Use the chunk builder to
+create sections with different surface types.
 
 All dimensions use the Terrain object's local units. Start Point applies to
 Build New; Extend continues from the right endpoint and matches its slope.

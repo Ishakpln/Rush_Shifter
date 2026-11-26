@@ -31,7 +31,6 @@ public sealed class TerrainWorkshop : MonoBehaviour
     [SerializeField] private StageController stage;
     [SerializeField] private string savePath = "Assets/Level/Workshop/Level.prefab";
     [SerializeField, HideInInspector] private Level workingLevel;
-    [SerializeField, HideInInspector] private int selectedChunk;
     [SerializeField, HideInInspector] private List<PhysicsPose> physicsPoses = new List<PhysicsPose>();
     private Vector2 scroll;
     private bool editingFields;
@@ -50,9 +49,9 @@ public sealed class TerrainWorkshop : MonoBehaviour
     public Camera ViewCamera => followCamera != null ? followCamera.GetComponent<Camera>() : Camera.main;
     public StageController Stage => stage;
     public string SavePath => savePath;
-    public int SelectedIndex => selectedChunk;
+    public int SelectedIndex => Terrain != null ? Terrain.SelectedChunkIndex : 0;
     public IReadOnlyList<PhysicsPose> PhysicsPoses => physicsPoses;
-    public TerrainChunk CurrentChunk => Terrain != null && selectedChunk >= 0 && selectedChunk < Terrain.Chunks.Count ? Terrain.Chunks[selectedChunk] : null;
+    public TerrainChunk CurrentChunk => Terrain != null ? Terrain.SelectedChunk : null;
     public Vector3 SpawnPosition => CurrentChunk != null ? CurrentChunk.RoadStart + Terrain.transform.TransformVector(new Vector3(1f, Terrain.BuilderSettings.startClearance + Terrain.ColliderVerticalOffset, 0f))
         : Terrain != null && Terrain.StartPosition != null ? Terrain.StartPosition.position : Vector3.up * 3f;
 
@@ -72,7 +71,7 @@ public sealed class TerrainWorkshop : MonoBehaviour
         if (workingLevel.Backgrounds != null) workingLevel.Backgrounds.Initialize(followCamera.transform);
     }
 
-    public void SetWorkingLevel(Level level) { workingLevel = level; selectedChunk = Mathf.Max(0, level.Terrain.Chunks.Count - 1); fields.Clear(); }
+    public void SetWorkingLevel(Level level) { workingLevel = level; level.Terrain.SelectChunk(level.Terrain.Chunks.Count - 1); fields.Clear(); }
     public void CapturePhysicsPoses(Level level)
     {
         physicsPoses.Clear();
@@ -86,8 +85,15 @@ public sealed class TerrainWorkshop : MonoBehaviour
     public void SelectChunk(int index)
     {
         ReleaseInput();
-        selectedChunk = Terrain == null ? 0 : Mathf.Clamp(index, 0, Terrain.Chunks.Count - 1);
-        if (Terrain != null && Terrain.TryGetComponent<TerrainStreaming>(out var stream)) stream.Preview(CurrentChunk);
+        if (Terrain != null) Terrain.SelectChunk(index);
+        fields.Clear();
+    }
+
+    public void UseSelectedChunkSettings()
+    {
+        if (CurrentChunk == null) return;
+        JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(CurrentChunk.Settings), Terrain.BuilderSettings);
+        Terrain.ChunkProfile = CurrentChunk.SourceProfile;
         fields.Clear();
     }
     public void Report(string message, bool error = false) { status = message; statusIsError = error; }
@@ -175,18 +181,17 @@ public sealed class TerrainWorkshop : MonoBehaviour
         s.startClearance = Number("Start Clearance", s.startClearance);
         if (GUILayout.Button("Add Chunk at Track End")) Execute(Command.AddChunk);
         GUILayout.Space(8);
-        GUILayout.Label(Terrain.Chunks.Count == 0 ? "No chunks" : $"Selected chunk {selectedChunk + 1} / {Terrain.Chunks.Count}");
+        GUILayout.Label(Terrain.Chunks.Count == 0 ? "No chunks" : $"Selected chunk {SelectedIndex + 1} / {Terrain.Chunks.Count}");
         GUILayout.BeginHorizontal();
-        if (GUILayout.Button("Previous")) SelectChunk(selectedChunk - 1);
-        if (GUILayout.Button("Next")) SelectChunk(selectedChunk + 1);
+        if (GUILayout.Button("Previous")) SelectChunk(SelectedIndex - 1);
+        if (GUILayout.Button("Next")) SelectChunk(SelectedIndex + 1);
         GUILayout.EndHorizontal();
         if (CurrentChunk != null)
         {
             GUILayout.Label($"X: {CurrentChunk.MinX:0.##} to {CurrentChunk.MaxX:0.##}");
             GUILayout.Label("Chunk Profile: " + (CurrentChunk.SourceProfile != null ? CurrentChunk.SourceProfile.name : "None"));
             GUILayout.Label("Rebuild keeps its endpoints. Deleting a middle chunk leaves a gap.");
-            if (GUILayout.Button("Use Selected Chunk Settings"))
-            { JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(CurrentChunk.Settings), s); Terrain.ChunkProfile = CurrentChunk.SourceProfile; fields.Clear(); }
+            if (GUILayout.Button("Use Selected Chunk Settings")) UseSelectedChunkSettings();
             if (GUILayout.Button("Rebuild Selected Chunk")) Execute(Command.RebuildChunk);
             if (GUILayout.Button("Repair Surface Rendering (All Chunks)")) Execute(Command.RepairSurfaceRendering);
             if (GUILayout.Button("Delete Selected Chunk")) Execute(Command.DeleteChunk);

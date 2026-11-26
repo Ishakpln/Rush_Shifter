@@ -25,6 +25,7 @@ public class StageController : MonoBehaviour
     private IReadOnlyDictionary<Enum, KeyCode>[] slotBindings;
     private VehicleTransition activeTransition;
     private Coroutine transitionRoutine;
+    private int transitionSourceIndex = -1;
 
     public Vehicle CurrentVehicle => currentVehicle;
     public int CurrentVehicleIndex => currentVehicleIndex;
@@ -139,7 +140,12 @@ public class StageController : MonoBehaviour
             if (effectPrefab != null)
             {
                 activeTransition = Instantiate(effectPrefab);
-                if (!activeTransition.Begin(previous, replacement)) activeTransition = null;
+                if (!activeTransition.Begin(previous, replacement))
+                {
+                    activeTransition = null;
+                    return false;
+                }
+                transitionSourceIndex = currentVehicleIndex;
             }
         }
 
@@ -166,7 +172,10 @@ public class StageController : MonoBehaviour
 
     private System.Collections.IEnumerator AnimateTransition()
     {
-        yield return activeTransition.Play(transformationDuration);
+        VehicleTransition effect = activeTransition;
+        yield return effect.Play(transformationDuration);
+        if (activeTransition != effect) yield break;
+        RestoreRejectedTarget(effect);
         activeTransition = null;
         transitionRoutine = null;
         if (currentVehicle != null) currentVehicle.ControlsEnabled = CanDrive;
@@ -176,9 +185,25 @@ public class StageController : MonoBehaviour
     {
         if (transitionRoutine != null) StopCoroutine(transitionRoutine);
         transitionRoutine = null;
-        if (activeTransition != null) activeTransition.Cancel();
+        if (activeTransition != null)
+        {
+            activeTransition.Cancel();
+            RestoreRejectedTarget(activeTransition);
+        }
         activeTransition = null;
     }
+
+    private void RestoreRejectedTarget(VehicleTransition effect)
+    {
+        if (!effect.TargetRejected || effect.SourceVehicle == null) return;
+        currentVehicle = effect.SourceVehicle;
+        currentVehicleIndex = transitionSourceIndex;
+        if (sceneManager != null) sceneManager.SetActiveVehicle(currentVehicle, false);
+        else if (workshop != null) workshop.SetActiveVehicle(currentVehicle, false);
+    }
+
+    internal bool IsTransitionSource(Vehicle source) => activeTransition != null && activeTransition.SourceVehicle == source;
+    internal void FinishTransformation() => CancelTransition();
 
     private void OnDisable() => CancelTransition();
 }

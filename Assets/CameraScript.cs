@@ -44,6 +44,7 @@ public class CameraScript : MonoBehaviour
     private Vector3 followVelocity;
     private Vector3 previousCarPosition;
     private Rigidbody2D carBody;
+    private Vehicle carVehicle;
     private Camera followCamera;
     private Collider2D carCollider;
     private SpriteRenderer carSprite;
@@ -82,15 +83,17 @@ public class CameraScript : MonoBehaviour
         if (car == null || Time.deltaTime <= 0f)
             return;
 
-        float deltaTime = Time.deltaTime;
+        float motionDeltaTime = Time.deltaTime;
+        bool transforming = carVehicle != null && carVehicle.IsTransforming;
+        float deltaTime = transforming ? Time.unscaledDeltaTime : motionDeltaTime;
         Vector3 carMovement = car.position - previousCarPosition;
-        bool livePhysics = carBody != null && carBody.simulated;
+        bool livePhysics = carBody != null && (carBody.simulated || transforming);
         float measuredSpeed = livePhysics ? carBody.linearVelocity.x : carMovement.x / deltaTime;
         horizontalSpeed = Mathf.SmoothDamp(
-            horizontalSpeed, measuredSpeed, ref speedChange, velocitySmoothTime);
+            horizontalSpeed, measuredSpeed, ref speedChange, velocitySmoothTime, Mathf.Infinity, deltaTime);
         float measuredVerticalSpeed = livePhysics ? carBody.linearVelocity.y : carMovement.y / deltaTime;
         verticalSpeed = Mathf.SmoothDamp(
-            verticalSpeed, measuredVerticalSpeed, ref verticalSpeedChange, verticalSmoothTime);
+            verticalSpeed, measuredVerticalSpeed, ref verticalSpeedChange, verticalSmoothTime, Mathf.Infinity, deltaTime);
         float measuredMovementSpeed = livePhysics
             ? carBody.linearVelocity.magnitude : ((Vector2)carMovement).magnitude / deltaTime;
         UpdateGround();
@@ -104,20 +107,20 @@ public class CameraScript : MonoBehaviour
             lookAheadLimit = Mathf.Min(lookAheadLimit, followCamera.orthographicSize * followCamera.aspect * 0.4f);
 
         float desiredLookAhead = Mathf.Clamp(horizontalSpeed * lookAheadTime, -lookAheadLimit, lookAheadLimit);
-        lookAhead = Mathf.SmoothDamp(lookAhead, desiredLookAhead, ref lookAheadVelocity, lookAheadSmoothTime);
+        lookAhead = Mathf.SmoothDamp(lookAhead, desiredLookAhead, ref lookAheadVelocity, lookAheadSmoothTime, Mathf.Infinity, deltaTime);
         float desiredFallLookAhead = Mathf.Clamp(verticalSpeed * fallingLookAheadTime, -maxFallLookAhead, 0f);
         fallLookAhead = Mathf.SmoothDamp(
-            fallLookAhead, desiredFallLookAhead, ref fallLookAheadVelocity, verticalSmoothTime);
+            fallLookAhead, desiredFallLookAhead, ref fallLookAheadVelocity, verticalSmoothTime, Mathf.Infinity, deltaTime);
 
         // Match travel speed gradually throughout the drive. This closes steady-speed
         // lag without switching into a separate catch-up phase after acceleration.
         Vector3 carriedPosition = transform.position;
-        carriedPosition.x += horizontalSpeed * deltaTime;
-        carriedPosition.y += verticalSpeed * deltaTime;
+        carriedPosition.x += horizontalSpeed * motionDeltaTime;
+        carriedPosition.y += verticalSpeed * motionDeltaTime;
         Vector3 target = GetTargetPosition();
         Vector3 nextPosition = new Vector3(
-            Mathf.SmoothDamp(carriedPosition.x, target.x, ref followVelocity.x, smoothTime),
-            Mathf.SmoothDamp(carriedPosition.y, target.y, ref followVelocity.y, verticalSmoothTime),
+            Mathf.SmoothDamp(carriedPosition.x, target.x, ref followVelocity.x, smoothTime, Mathf.Infinity, deltaTime),
+            Mathf.SmoothDamp(carriedPosition.y, target.y, ref followVelocity.y, verticalSmoothTime, Mathf.Infinity, deltaTime),
             cameraDepth);
         KeepCarVisibleVertically(ref nextPosition);
         transform.position = nextPosition;
@@ -128,6 +131,7 @@ public class CameraScript : MonoBehaviour
     {
         car = target;
         carBody = car != null ? car.GetComponent<Rigidbody2D>() : null;
+        carVehicle = car != null ? car.GetComponentInParent<Vehicle>() : null;
         carCollider = car != null ? car.GetComponent<Collider2D>() : null;
         carSprite = car != null ? car.GetComponent<SpriteRenderer>() : null;
         if (car != null)
@@ -155,6 +159,7 @@ public class CameraScript : MonoBehaviour
         if (car != null)
         {
             carBody = car.GetComponent<Rigidbody2D>();
+            carVehicle = car.GetComponentInParent<Vehicle>();
             carCollider = car.GetComponent<Collider2D>();
             carSprite = car.GetComponent<SpriteRenderer>();
             horizontalSpeed = carBody != null ? carBody.linearVelocity.x : 0f;

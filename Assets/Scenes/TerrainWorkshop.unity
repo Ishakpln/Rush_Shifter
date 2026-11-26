@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 900002}
   - component: {fileID: 900003}
+  - component: {fileID: 900004}
   m_Layer: 0
   m_Name: Terrain Workshop
   m_TagString: Untagged
@@ -163,22 +164,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc7b32b9f65145b692ff565f98d0cefc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainWorkshop
-  sourceLevel: {fileID: 5656925028654242475, guid: 6a3976a07d39da84b9eab49271be2c42, type: 3}
+  sourceLevel: {fileID: 0}
   sourceTerrain: {fileID: 0}
   profile: {fileID: 11400000, guid: a510525f9c0b0044988aef9bd1054a49, type: 2}
   terrainMaterial: {fileID: 0}
   vehicles:
   - {fileID: 920743039678986919, guid: b8564e0062df9e44e8e588a2a4934481, type: 3}
   - {fileID: 7339325098057873812, guid: d8a21298959e94f47876f16bd11a5727, type: 3}
-  - {fileID: 3604544671858834555, guid: 2d756f22887aa5e43a9c193f10fc5c64, type: 3}
-  - {fileID: 3317582837132556807, guid: 715b610870a7e744d9ff8be8cc094801, type: 3}
-  - {fileID: 6386820411115193899, guid: 4e2b86fa8b83ed6489d6de23e6a3d93e, type: 3}
+  - {fileID: 5502645963251691439, guid: b9c98d5addc59e045afc924bc13e3d97, type: 3}
   followCamera: {fileID: 519420033}
   stage: {fileID: 0}
   savePath: Assets/Level/lv5/Level.prefab
   workingLevel: {fileID: 0}
   selectedChunk: 0
   physicsPoses: []
+--- !u!114 &900004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 738fb852048d464bba241b3e5ba96adc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BackgroundMusic
+  musicClip: {fileID: 8300000, guid: 60c7cd3beff31ef4aa38cec141468185, type: 3}
+  musicVolume: 0.35
+  switchDuration: 0.2
+  startInGarage: 0
+  garageReverbAmount: 0.75
+  garageReverbDecayTime: 1.25
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

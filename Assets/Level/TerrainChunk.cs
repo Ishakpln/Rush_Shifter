@@ -16,6 +16,7 @@ public sealed class TerrainChunk : MonoBehaviour
     public float MinX => Mathf.Min(RoadStart.x, RoadEnd.x);
     public float MaxX => Mathf.Max(RoadStart.x, RoadEnd.x);
     public TerrainData.BuildSettings Settings => settings;
+    public TerrainData.TerrainType SurfaceType => settings != null ? settings.surface : TerrainData.TerrainType.None;
     public SpriteShapeController Shape => GetComponent<SpriteShapeController>();
     public SpriteShape SourceProfile => sourceProfile != null ? sourceProfile : Shape != null ? Shape.spriteShape : null;
     public EdgeCollider2D RoadCollider => GetComponent<EdgeCollider2D>();

@@ -44,7 +44,6 @@ public static class TerrainChunkBuilder
         }
         List<RoadPoint> nodes = Generate(settings, start, slope, 0f);
         SplitLongSegments(nodes, 200f);
-        var surfaces = TerrainDataEditor.PlanSurfaces(terrain, nodes.Select(n => n.position).ToArray(), settings.surface, true);
         bool moveStart = terrain.Chunks.Count == 0;
         return Edit(terrain, "Add Terrain Chunk", () =>
         {
@@ -60,7 +59,6 @@ public static class TerrainChunkBuilder
                 terrain.RegisterChunk(last);
                 UpdateJoins(terrain, terrain.Chunks.Count - 1);
             }
-            Undo.RecordObject(terrain, "Assign Chunk Surfaces"); terrain.BuilderSurfaces = surfaces;
             PlaceMarkers(terrain, moveStart);
             return last;
         });
@@ -74,7 +72,6 @@ public static class TerrainChunkBuilder
         {
             var chunk = terrain.Chunks[index];
             Undo.RecordObject(terrain, "Delete Terrain Chunk");
-            terrain.BuilderSurfaces = RemoveSurfaces(terrain.BuilderSurfaces, chunk.MinX, chunk.MaxX);
             terrain.UnregisterChunk(chunk);
             Undo.DestroyObjectImmediate(chunk.gameObject);
             UpdateJoins(terrain, Mathf.Min(index, terrain.Chunks.Count - 1));
@@ -96,7 +93,6 @@ public static class TerrainChunkBuilder
         settings.length = end.x - start.x; settings.elevationChange = end.y - start.y;
         TerrainDataEditor.ValidateBuildSettings(settings);
         var nodes = Generate(settings, start, EndSlope(old, true), EndSlope(old, false));
-        var surfaces = TerrainDataEditor.PlanSurfaces(terrain, nodes.Select(n => n.position).ToArray(), settings.surface, true);
         return Edit(terrain, "Rebuild Terrain Chunk", () =>
         {
             TerrainChunk replacement = CreateChunk(terrain, nodes, settings, profile);
@@ -105,7 +101,8 @@ public static class TerrainChunkBuilder
             serialized.Update();
             serialized.FindProperty("chunks").GetArrayElementAtIndex(index).objectReferenceValue = replacement;
             serialized.ApplyModifiedProperties();
-            Undo.RecordObject(terrain, "Rebuild Terrain Chunk"); terrain.BuilderSurfaces = surfaces;
+            Undo.RecordObject(terrain, "Rebuild Terrain Chunk");
+            terrain.ReplaceChunkPreview(old, replacement);
             Undo.DestroyObjectImmediate(old.gameObject);
             UpdateJoins(terrain, index); PlaceMarkers(terrain, index == 0);
             return replacement;
@@ -324,23 +321,6 @@ public static class TerrainChunkBuilder
         }
     }
 
-    private static TerrainData.surfaceData[] RemoveSurfaces(TerrainData.surfaceData[] old, float left, float right)
-    {
-        var result = new List<TerrainData.surfaceData>();
-        if (old == null) return result.ToArray();
-        foreach (var item in old)
-        {
-            float a = Mathf.Min(item.start, item.end), b = Mathf.Max(item.start, item.end);
-            if (b <= left || a >= right) result.Add(item);
-            else
-            {
-                if (a < left) result.Add(new TerrainData.surfaceData { start = a, end = left, type = item.type });
-                if (b > right) result.Add(new TerrainData.surfaceData { start = right, end = b, type = item.type });
-            }
-        }
-        return result.ToArray();
-    }
-
     internal static void PlaceMarkers(TerrainData terrain, bool moveStart)
     {
         if (!terrain.BuilderSettings.moveLevelMarkers || terrain.Chunks.Count == 0) return;
@@ -370,6 +350,7 @@ public static class TerrainChunkBuilder
         {
             T result = action();
             Dirty(terrain);
+            terrain.RefreshEditorChunkPreviews();
             if (!terrain.TryGetComponent<TerrainStreaming>(out var stream)) stream = Undo.AddComponent<TerrainStreaming>(terrain.gameObject);
             if (stream.isActiveAndEnabled) stream.Refresh();
             if (!Application.IsPlaying(terrain.gameObject)) EditorSceneManager.MarkSceneDirty(terrain.gameObject.scene);
@@ -414,7 +395,6 @@ public static class TerrainChunkBuilder
                 var settings = Copy(terrain.BuilderSettings); settings.length = section[section.Count - 1].position.x - section[0].position.x;
                 settings.elevationChange = section[section.Count - 1].position.y - section[0].position.y;
                 settings.flatEndLength = Mathf.Min(settings.flatEndLength, settings.length * .25f);
-                settings.surface = terrain.TryGetSurface(terrain.transform.TransformPoint(section[0].position + Vector3.right * .001f), out var surface) ? surface : TerrainData.TerrainType.None;
                 TerrainChunk chunk = CreateChunk(terrain, section, settings);
                 Undo.RecordObject(terrain, "Register Converted Chunk");
                 terrain.RegisterChunk(chunk);

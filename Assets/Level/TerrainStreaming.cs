@@ -8,8 +8,6 @@ public sealed class TerrainStreaming : MonoBehaviour
 {
     [SerializeField, Min(10f)] private float buffer = 100f;
     [SerializeField, Min(0f)] private float speedLookAhead = 2f;
-    [Tooltip("Chunks stay inactive outside Play mode. Terrain data and markers remain available.")]
-    [SerializeField] private bool hideChunksInEditor = true;
     private TerrainData terrain;
     private Camera view;
     private Transform player;
@@ -84,8 +82,9 @@ public sealed class TerrainStreaming : MonoBehaviour
         bool playing = Application.IsPlaying(gameObject);
         if (!playing)
         {
-            foreach (var entry in entries)
-                if (entry.chunk != null && entry.chunk.gameObject.activeSelf == hideChunksInEditor) entry.chunk.gameObject.SetActive(!hideChunksInEditor);
+#if UNITY_EDITOR
+            terrain.RefreshEditorChunkPreviews();
+#endif
             active.Clear(); return;
         }
         if (playing && view == null) view = Camera.main;

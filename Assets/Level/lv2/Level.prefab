@@ -1374,10 +1374,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 350d22b245d0363469769d042ed70b12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainData
-  surfaceDatas:
-  - start: -2000
-    end: 20000
-    type: 2
   startPos: {fileID: 9001973502611682622}
   finish: {fileID: 5305936383519479020}
   colliderPointSpacing: 0.1

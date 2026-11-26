@@ -804,10 +804,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 350d22b245d0363469769d042ed70b12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainData
-  surfaceDatas:
-  - start: -27.12
-    end: 337.16
-    type: 2
   startPos: {fileID: 1406468587090863238}
   finish: {fileID: 54126808925972084}
   chunks: []

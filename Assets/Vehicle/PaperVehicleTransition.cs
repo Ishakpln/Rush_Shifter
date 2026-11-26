@@ -78,7 +78,7 @@ public sealed class PaperVehicleTransition : VehicleTransition
             float lift = grounded ? ExpandedLift() * (1f - fold) : 0f;
             sheet.position = transform.position + Vector3.up * lift;
             PositionTarget(lift);
-            elapsed += Time.deltaTime;
+            elapsed += AnimationDeltaTime;
             yield return null;
         }
         if (Context.Target != null) PositionTarget(grounded ? ExpandedLift() : 0f);

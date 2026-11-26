@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[ExecuteAlways]
 public class TerrainData : MonoBehaviour
 {
     public enum TerrainType
@@ -9,20 +10,10 @@ public class TerrainData : MonoBehaviour
         Asphalt = 2,
         None = -1
     }
-    [System.Serializable]
-    public struct surfaceData
-    {
-        public float start;
-        public float end;
-        public TerrainType type;
-    }
-    [Tooltip("Surface sections in world-space X coordinates. At a shared boundary, the next section begins.")]
-    [SerializeField] private surfaceData[] surfaceDatas;
     [SerializeField] private Transform startPos;
     [SerializeField] private Collider2D finish;
-    private surfaceData[] indexedSurfaces;
-    private bool surfacesOrdered;
     [SerializeField, HideInInspector] private System.Collections.Generic.List<TerrainChunk> chunks = new System.Collections.Generic.List<TerrainChunk>();
+    [SerializeField, HideInInspector] private int selectedChunk;
     [Header("Chunk Artwork")]
     [Tooltip("SpriteShape profile for the next added chunks. Existing chunks keep their own profiles.")]
     [SerializeField] private UnityEngine.U2D.SpriteShape chunkProfile;
@@ -73,6 +64,8 @@ public class TerrainData : MonoBehaviour
     public float ColliderVerticalOffset => colliderVerticalOffset;
     public BuildSettings BuilderSettings => terrainBuilder;
     public System.Collections.Generic.IReadOnlyList<TerrainChunk> Chunks => chunks;
+    public int SelectedChunkIndex => Mathf.Clamp(selectedChunk, 0, Mathf.Max(0, chunks.Count - 1));
+    public TerrainChunk SelectedChunk => chunks.Count > 0 ? chunks[SelectedChunkIndex] : null;
     public int ChunkRevision { get; private set; }
     public bool IsChunked => GetComponent<UnityEngine.U2D.SpriteShapeController>() == null;
     public UnityEngine.U2D.SpriteShape ChunkProfile { get => chunkProfile; set => chunkProfile = value; }
@@ -83,12 +76,72 @@ public class TerrainData : MonoBehaviour
     {
         if (chunk != null && !chunks.Contains(chunk)) { chunks.Add(chunk); NotifyChunksChanged(); }
     }
-    public void UnregisterChunk(TerrainChunk chunk) { chunks.Remove(chunk); NotifyChunksChanged(); }
+    public void UnregisterChunk(TerrainChunk chunk)
+    {
+        chunks.Remove(chunk);
+#if UNITY_EDITOR
+        editorPreviewChunks.Remove(chunk);
+#endif
+        NotifyChunksChanged();
+    }
     public void NotifyChunksChanged() { ChunkRevision++; }
-    private void OnValidate() { NotifyChunksChanged(); indexedSurfaces = null; }
+    private void OnValidate() { NotifyChunksChanged(); }
     public void SetMarkers(Transform start, Collider2D end) { startPos = start; finish = end; }
 
+    public void SelectChunk(int index)
+    {
+        selectedChunk = Mathf.Clamp(index, 0, Mathf.Max(0, chunks.Count - 1));
+        if (Application.IsPlaying(gameObject) && TryGetComponent<TerrainStreaming>(out var stream))
+            stream.Preview(SelectedChunk);
+    }
+
 #if UNITY_EDITOR
+    // Oldest preview is first. This is separate from gameplay streaming so
+    // editor visibility never unloads ground needed by a moving vehicle.
+    [SerializeField, HideInInspector] private System.Collections.Generic.List<TerrainChunk> editorPreviewChunks = new System.Collections.Generic.List<TerrainChunk>();
+
+    private void OnEnable() { RefreshEditorChunkPreviews(); }
+    private void Update() { if (!Application.IsPlaying(gameObject)) RefreshEditorChunkPreviews(); }
+
+    public bool IsChunkPreviewEnabled(TerrainChunk chunk) => chunk != null && editorPreviewChunks.Contains(chunk);
+
+    public void SetChunkPreviewEnabled(TerrainChunk chunk, bool visible)
+    {
+        if (Application.IsPlaying(gameObject) || chunk == null || !chunks.Contains(chunk)) return;
+        if (!visible) editorPreviewChunks.Remove(chunk);
+        else if (!editorPreviewChunks.Contains(chunk)) editorPreviewChunks.Add(chunk);
+        RefreshEditorChunkPreviews();
+    }
+
+    public void ClearChunkPreviews()
+    {
+        editorPreviewChunks.Clear();
+        RefreshEditorChunkPreviews();
+    }
+
+    public void ReplaceChunkPreview(TerrainChunk previous, TerrainChunk replacement)
+    {
+        int index = editorPreviewChunks.IndexOf(previous);
+        if (index >= 0) editorPreviewChunks[index] = replacement;
+    }
+
+    public void RefreshEditorChunkPreviews()
+    {
+        if (Application.IsPlaying(gameObject) || !IsChunked) return;
+        for (int i = editorPreviewChunks.Count - 1; i >= 0; i--)
+            if (editorPreviewChunks[i] == null || !chunks.Contains(editorPreviewChunks[i]) || editorPreviewChunks.IndexOf(editorPreviewChunks[i]) != i)
+                editorPreviewChunks.RemoveAt(i);
+        while (editorPreviewChunks.Count > 2) editorPreviewChunks.RemoveAt(0);
+
+        // Hide evicted chunks before waking the new one, keeping the maximum
+        // at two even during a toggle. Unlisted chunks stay dormant on load.
+        foreach (var chunk in chunks)
+            if (chunk != null && chunk.gameObject.activeSelf && !editorPreviewChunks.Contains(chunk))
+                chunk.gameObject.SetActive(false);
+        foreach (var chunk in editorPreviewChunks)
+            if (!chunk.gameObject.activeSelf) chunk.gameObject.SetActive(true);
+    }
+
     // Saved with the prefab so deleting a section also works after reopening Unity.
     // Editor-only: construction history is excluded from player builds.
     [System.Serializable]
@@ -96,7 +149,6 @@ public class TerrainData : MonoBehaviour
     {
         public string splineJson;
         public bool autoUpdateCollider;
-        public surfaceData[] surfaces;
         public EdgeState[] edges;
         public ColliderState[] polygons;
         public EdgeCollider2D createdEdge;
@@ -124,60 +176,5 @@ public class TerrainData : MonoBehaviour
 
     [SerializeField, HideInInspector] private System.Collections.Generic.List<BuildStep> buildHistory = new System.Collections.Generic.List<BuildStep>();
     public System.Collections.Generic.List<BuildStep> BuildHistory => buildHistory;
-    public surfaceData[] BuilderSurfaces { get => surfaceDatas; set { surfaceDatas = value; indexedSurfaces = null; } }
 #endif
-
-    public bool TryGetSurface(Vector2 worldPoint, out TerrainType surface)
-    {
-        surface = TerrainType.None;
-        if (surfaceDatas == null)
-            return false;
-
-        if (!ReferenceEquals(indexedSurfaces, surfaceDatas))
-        {
-            indexedSurfaces = surfaceDatas; surfacesOrdered = true;
-            float previousEnd = float.NegativeInfinity;
-            foreach (var section in surfaceDatas)
-            {
-                float a = Mathf.Min(section.start, section.end), b = Mathf.Max(section.start, section.end);
-                if (float.IsNaN(a) || float.IsNaN(b) || a < previousEnd) { surfacesOrdered = false; break; }
-                previousEnd = b;
-            }
-        }
-        if (surfacesOrdered)
-        {
-            // Generated intervals are ordered and disjoint. Long tracks should
-            // not scan every earlier section for every wheel contact each tick.
-            int low = 0, high = surfaceDatas.Length;
-            while (low < high)
-            {
-                int middle = (low + high) / 2;
-                if (Mathf.Min(surfaceDatas[middle].start, surfaceDatas[middle].end) <= worldPoint.x) low = middle + 1;
-                else high = middle;
-            }
-            int index = low - 1;
-            if (index < 0) return false;
-            var section = surfaceDatas[index];
-            float right = Mathf.Max(section.start, section.end);
-            if (worldPoint.x > right || (worldPoint.x == right && index != surfaceDatas.Length - 1)) return false;
-            surface = section.type; return surface != TerrainType.None;
-        }
-
-        // Preserve the original first-match behavior for manually overlapping or
-        // unsorted legacy intervals.
-        for (int i = 0; i < surfaceDatas.Length; i++)
-        {
-            surfaceData section = surfaceDatas[i];
-            float left = Mathf.Min(section.start, section.end);
-            float right = Mathf.Max(section.start, section.end);
-            bool atLastEnd = i == surfaceDatas.Length - 1 && worldPoint.x == right;
-            if (worldPoint.x >= left && (worldPoint.x < right || atLastEnd))
-            {
-                surface = section.type;
-                return surface != TerrainType.None;
-            }
-        }
-
-        return false;
-    }
 }

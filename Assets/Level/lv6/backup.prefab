@@ -25155,46 +25155,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 350d22b245d0363469769d042ed70b12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainData
-  surfaceDatas:
-  - start: 0
-    end: 150
-    type: 0
-  - start: 150
-    end: 250
-    type: 0
-  - start: 250
-    end: 350
-    type: 0
-  - start: 350
-    end: 450
-    type: 0
-  - start: 450
-    end: 550
-    type: 2
-  - start: 550
-    end: 650
-    type: 2
-  - start: 650
-    end: 750
-    type: 0
-  - start: 750
-    end: 850
-    type: 2
-  - start: 850
-    end: 950
-    type: 2
-  - start: 950
-    end: 1050
-    type: 0
-  - start: 1050
-    end: 1150
-    type: 1
-  - start: 1150
-    end: 1250
-    type: 0
-  - start: 1250
-    end: 1450
-    type: 2
   startPos: {fileID: 24191229562263472}
   finish: {fileID: 6930134044489663969}
   chunks:

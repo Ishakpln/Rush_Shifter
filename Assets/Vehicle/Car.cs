@@ -126,6 +126,7 @@ public class Car : Vehicle
 
     protected virtual void FixedUpdate()
     {
+        if (IsTransforming) return;
         ApplyCenterOfMass();
 
         bool gas = ControlsEnabled && isGas;

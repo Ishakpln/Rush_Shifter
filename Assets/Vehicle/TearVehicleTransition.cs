@@ -3,20 +3,46 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering;
 
-/// <summary>One captured picture splits, travels in rotating pieces and assembles above as another.</summary>
+/// <summary>One captured picture splits, travels in rotating pieces and assembles as another.</summary>
 public sealed class TearVehicleTransition : VehicleTransition
 {
     [SerializeField, Range(8, 48)] private int pieceCount = 24;
     [Tooltip("0 makes tidy rectangular cuts; 1 uses fully randomized cut angles. Does not affect paths, rotation or timing.")]
     [SerializeField, Range(0f, 1f)] private float slicingIrregularity = 1f;
     [SerializeField, Min(0f)] private float assemblyGap = 0.5f;
+    [Tooltip("1 gives evenly spaced departures. Higher values start sparsely and build to a faster migration rate.")]
+    [SerializeField, Range(1f, 4f)] private float migrationAcceleration = 2f;
+    [Tooltip("World units of forward assembly offset per unit of horizontal vehicle speed. Follows the direction of travel.")]
+    [SerializeField, Min(0f)] private float forwardOffsetCoefficient = 0.3f;
+    [SerializeField, Min(0f)] private float maxForwardOffset = 8f;
+    [Tooltip("Extra space around the new vehicle when checking terrain and other solid obstacles.")]
+    [SerializeField, Min(0f)] private float placementClearance = 0.1f;
+    [Tooltip("How far to search near a blocked destination. If no space exists, keep the original vehicle.")]
+    [SerializeField, Min(0f)] private float placementSearchDistance = 20f;
     [SerializeField, Min(0f)] private float pathSpread = 1.2f;
     [Tooltip("Maximum tilt in degrees while a piece travels. Lower values give gentler rotation; zero disables it.")]
     [SerializeField, Range(0f, 180f)] private float maxPieceRotation = 45f;
     [Tooltip("Use new cuts, paths and departure order for each transformation.")]
     [SerializeField] private bool randomizeEachTime = true;
     [SerializeField] private int seed = 1741;
+    [Tooltip("Optional lightning tether from each piece's final assembly position to its moving center.")]
+    [SerializeField] private ShiftAnimLightning lightningPrefab;
+    [Tooltip("One-shot sparks at each piece's departure and arrival. Sparks do not delay the vehicle handoff.")]
+    [SerializeField] private ShiftAnimSpark sparkPrefab;
+    [SerializeField] private AudioClip pieceDepartureSound;
+    [SerializeField] private AudioClip pieceArrivalSound;
+    [SerializeField, Range(0f, 1f)] private float pieceDepartureVolume = 0.22f;
+    [SerializeField, Range(0f, 1f)] private float pieceArrivalVolume = 0.28f;
+    [Header("After Transformation Lightning")]
+    [Tooltip("Real-time seconds for the lightning burst to fade away. Zero disables it.")]
+    [SerializeField, Min(0f)] private float afterLightningDuration = 0.65f;
+    [SerializeField, Range(0, 32)] private int afterLightningBolts = 14;
+    [Tooltip("Initial brightness multiplier, fading quickly along with the number of active bolts.")]
+    [SerializeField, Min(0f)] private float afterLightningIntensity = 2.5f;
+    [SerializeField, Min(0.01f)] private float afterLightningPeriod = 0.04f;
+    [SerializeField, Min(0.001f)] private float afterLightningWidth = 0.18f;
 
     private sealed class Piece
     {
@@ -25,6 +51,8 @@ public sealed class TearVehicleTransition : VehicleTransition
         public Vector3 start, end, controlA, controlB;
         public float spin, delay, travelDuration, tearDuration;
         public int firstVertex, vertexCount;
+        public ShiftAnimLightning lightning;
+        public bool departureSparkPlayed, arrivalSparkPlayed;
     }
 
     private VehicleSnapshot before, after;
@@ -34,27 +62,44 @@ public sealed class TearVehicleTransition : VehicleTransition
     private Vector3[] vertices;
     private Color[] colors;
     private Vector2[] coordinates;
-    private Vector3 destinationCenter;
+    private Vector3 destinationCenter, preferredDestinationCenter;
+    private VehicleTransitionPlacement placement;
+    private bool hasDestination;
     private Vector3 startingBodyPosition;
+    private Vector3 previousSourcePosition;
     private Quaternion bodyRotation;
     private Vector2 sizeRatio;
+    private float completionProgress;
+    private LightningGlowScope glow;
+    private readonly List<ShiftAnimSpark> sparks = new List<ShiftAnimSpark>();
+    private int effectsSortingLayerID, effectsSortingOrder;
 
     protected override void OnBegin()
     {
+        Context.KeepSourcePhysics = true;
         Shader shader = Resources.Load<Shader>("VehicleFragments");
         if (shader == null) throw new InvalidOperationException("VehicleFragments shader is missing.");
         before = VehicleSnapshot.Capture(Context.Source);
         after = VehicleSnapshot.Capture(Context.Target);
         bodyRotation = Context.Source.Body.transform.rotation;
         startingBodyPosition = Context.Target.Body.transform.position;
+        previousSourcePosition = Context.Source.Body.transform.position;
         Vector3 sourceCenter = Context.Source.Body.transform.position + bodyRotation * before.bounds.center;
         transform.SetPositionAndRotation(sourceCenter, bodyRotation);
 
-        // World up, even if the outgoing chassis is tilted. The two rectangles never overlap.
+        // Stationary cars assemble above. Speed moves the destination ahead, with a capped offset.
         Vector3 up = Quaternion.Inverse(bodyRotation) * Vector3.up;
+        Vector3 right = Quaternion.Inverse(bodyRotation) * Vector3.right;
         float sourceHeight = Mathf.Abs(up.x) * before.bounds.size.x + Mathf.Abs(up.y) * before.bounds.size.y;
         float targetHeight = Mathf.Abs(up.x) * after.bounds.size.x + Mathf.Abs(up.y) * after.bounds.size.y;
-        destinationCenter = up * ((sourceHeight + targetHeight) * 0.5f + assemblyGap);
+        float sourceWidth = Mathf.Abs(right.x) * before.bounds.size.x + Mathf.Abs(right.y) * before.bounds.size.y;
+        float targetWidth = Mathf.Abs(right.x) * after.bounds.size.x + Mathf.Abs(right.y) * after.bounds.size.y;
+        float forward = Mathf.Clamp(Context.Source.Body.linearVelocity.x * Mathf.Max(0f, forwardOffsetCoefficient),
+            -Mathf.Max(0f, maxForwardOffset), Mathf.Max(0f, maxForwardOffset));
+        float moving = Mathf.SmoothStep(0f, 1f, Mathf.Abs(forward) / Mathf.Max(0.01f, (sourceWidth + targetWidth) * 0.5f + assemblyGap));
+        preferredDestinationCenter = right * forward + up * (((sourceHeight + targetHeight) * 0.5f + assemblyGap) * (1f - moving));
+        placement = new VehicleTransitionPlacement(Context.Source, Context.Target, after.bounds);
+        if (!UpdateDestination()) throw new InvalidOperationException("No clear space for the selected vehicle near the transformation.");
         sizeRatio = new Vector2(after.bounds.size.x / before.bounds.size.x, after.bounds.size.y / before.bounds.size.y);
 
         material = new Material(shader) { name = "Vehicle fragments (runtime)" };
@@ -69,7 +114,23 @@ public sealed class TearVehicleTransition : VehicleTransition
         renderer.sortingLayerID = top.sortingLayerID;
         renderer.sortingOrder = top.sortingOrder + 1;
         renderer.sharedMaterial = material;
+        effectsSortingLayerID = renderer.sortingLayerID;
+        effectsSortingOrder = renderer.sortingOrder + 1;
         BuildPieces(up);
+        completionProgress = pieces.Max(piece => piece.delay + piece.tearDuration + piece.travelDuration);
+        if (lightningPrefab != null || sparkPrefab != null)
+        {
+            // Bloom needs an HDR camera and post-processing, only while this effect is active.
+            glow = LightningGlowScope.Acquire(Camera.main);
+        }
+        if (lightningPrefab != null)
+        {
+            foreach (Piece piece in pieces)
+            {
+                piece.lightning = Instantiate(lightningPrefab, transform);
+                piece.lightning.SetSorting(renderer.sortingLayerID, renderer.sortingOrder - 1);
+            }
+        }
         Draw(0f);
     }
 
@@ -133,7 +194,7 @@ public sealed class TearVehicleTransition : VehicleTransition
                 controlA = start + scatter + side * direction * bend + up * (destinationCenter.magnitude * (0.05f + (float)random.NextDouble() * 0.3f)),
                 controlB = end + side * direction * bend * (0.4f + (float)random.NextDouble()) + up * (destinationCenter.magnitude * ((float)random.NextDouble() * 0.3f - 0.08f)),
                 spin = direction * Mathf.Max(0f, maxPieceRotation) * (0.25f + (float)random.NextDouble() * 0.75f),
-                delay = departureRanks[pieces.Count] / (float)(polygons.Count - 1) * 0.55f,
+                delay = Mathf.Pow(departureRanks[pieces.Count] / (float)(polygons.Count - 1), 1f / Mathf.Max(1f, migrationAcceleration)) * 0.55f,
                 travelDuration = 0.22f + (float)random.NextDouble() * 0.1f,
                 tearDuration = 0.04f + (float)random.NextDouble() * 0.03f,
                 firstVertex = count, vertexCount = (polygon.Count - 2) * 3
@@ -159,19 +220,24 @@ public sealed class TearVehicleTransition : VehicleTransition
         mesh.triangles = Enumerable.Range(0, count).ToArray();
     }
 
+    protected override float AnimationDuration(float duration) => duration * completionProgress;
+
     protected override IEnumerator Animate(float duration)
     {
-        for (float elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
+        float arrivalTime = duration * completionProgress;
+        for (float elapsed = 0f; elapsed < arrivalTime; elapsed += AnimationDeltaTime)
         {
+            FollowSourceMotion();
+            if (!UpdateDestination()) { RejectTarget(); yield break; }
             float progress = elapsed / duration;
             Draw(progress);
-            PositionTarget(progress);
+            PositionTarget(elapsed / arrivalTime);
             yield return null;
         }
+        FollowSourceMotion();
+        if (!UpdateDestination()) { RejectTarget(); yield break; }
         Draw(1f);
         PositionTarget(1f);
-        // Hold the completed picture briefly before handing it over to real vehicle physics.
-        yield return null;
     }
 
     private void Draw(float progress)
@@ -187,6 +253,22 @@ public sealed class TearVehicleTransition : VehicleTransition
             Vector3 start = piece.start + (Vector3)piece.scatter;
             Vector3 center = localTime < piece.tearDuration ? piece.start + (Vector3)piece.scatter * tear
                 : Bezier(start, piece.controlA, piece.controlB, piece.end, t);
+            Vector3 worldCenter = transform.TransformPoint(center);
+            if (piece.lightning != null)
+                piece.lightning.SetEndpoints(transform.TransformPoint(piece.end), worldCenter,
+                    localTime > 0f);
+            if (localTime > 0f && !piece.departureSparkPlayed)
+            {
+                piece.departureSparkPlayed = true;
+                SpawnSpark(piece.start);
+                VehicleTransitionSound.Play(pieceDepartureSound, pieceDepartureVolume, UnityEngine.Random.Range(0.92f, 1.08f));
+            }
+            if (travel >= 1f && !piece.arrivalSparkPlayed)
+            {
+                piece.arrivalSparkPlayed = true;
+                SpawnSpark(piece.end);
+                VehicleTransitionSound.Play(pieceArrivalSound, pieceArrivalVolume, UnityEngine.Random.Range(0.94f, 1.06f));
+            }
             float rotation = piece.spin * Mathf.Sin(t * Mathf.PI);
             Quaternion turn = Quaternion.Euler(0f, 0f, rotation);
             Vector2 scale = Vector2.Lerp(Vector2.one, sizeRatio, t);
@@ -217,6 +299,42 @@ public sealed class TearVehicleTransition : VehicleTransition
         Vector3 desiredBodyPosition = Vector3.Lerp(startingBodyPosition, finalBodyPosition, Mathf.SmoothStep(0f, 1f, progress));
         root.position += desiredBodyPosition - Context.Target.Body.transform.position;
         Physics2D.SyncTransforms();
+        Context.CopySourceMotionToTarget();
+    }
+
+    private void FollowSourceMotion()
+    {
+        if (Context.Source == null) return;
+        Vector3 position = Context.Source.Body.transform.position;
+        Vector3 delta = position - previousSourcePosition;
+        transform.position += delta;
+        startingBodyPosition += delta;
+        previousSourcePosition = position;
+    }
+
+    private bool UpdateDestination()
+    {
+        // Keep a clear choice stable instead of jumping back after an obstacle moves away.
+        if (hasDestination && placement.Find(transform.TransformPoint(destinationCenter), bodyRotation, after.bounds.center,
+            placementClearance, 0f, Mathf.Max(0f, maxForwardOffset), transform.position.x, out _)) return true;
+        Vector3 preferred = transform.TransformPoint(preferredDestinationCenter);
+        if (!placement.Find(preferred, bodyRotation, after.bounds.center, placementClearance, placementSearchDistance,
+            Mathf.Max(0f, maxForwardOffset), transform.position.x, out Vector3 clear)) return false;
+        Vector3 destination = transform.InverseTransformPoint(clear);
+        Vector3 change = destination - destinationCenter;
+        destinationCenter = destination;
+        hasDestination = true;
+        // Keep every shard's curved path attached if terrain or a moving obstacle changes the available space.
+        foreach (Piece piece in pieces) { piece.end += change; piece.controlB += change; }
+        return true;
+    }
+
+    private void SpawnSpark(Vector3 localPosition)
+    {
+        if (sparkPrefab == null) return;
+        var spark = Instantiate(sparkPrefab, transform.TransformPoint(localPosition), Quaternion.identity, transform);
+        spark.SetSorting(effectsSortingLayerID, effectsSortingOrder);
+        sparks.Add(spark);
     }
 
     private static Vector3 Bezier(Vector3 a, Vector3 b, Vector3 c, Vector3 d, float t)
@@ -264,9 +382,22 @@ public sealed class TearVehicleTransition : VehicleTransition
 
     protected override void OnCleanup()
     {
+        if (placement != null && Context.Target != null && !Context.TargetRejected)
+        {
+            if (UpdateDestination()) PositionTarget(1f);
+            else RejectTarget();
+        }
+        glow?.Dispose();
         before?.Dispose();
         after?.Dispose();
         if (mesh != null) Destroy(mesh);
         if (material != null) Destroy(material);
+    }
+
+    protected override void OnCompleted()
+    {
+        Volume volume = GetComponent<Volume>();
+        VehicleLightningBurst.Play(Context.Target, after.bounds, lightningPrefab, volume != null ? volume.sharedProfile : null,
+            afterLightningDuration, afterLightningBolts, afterLightningIntensity, afterLightningPeriod, afterLightningWidth);
     }
 }

@@ -10,6 +10,30 @@ public class Wheel : MonoBehaviour
     [SerializeField, Min(0f)] private float snowFriction = 0.2f;
     [SerializeField, Min(0f)] private float asphaltFriction = 2f;
 
+    [Header("Surface Audio")]
+    [SerializeField] private AudioClip asphaltSkidSound;
+    [SerializeField] private AudioClip grassRollSound;
+    [SerializeField] private AudioClip snowRollSound;
+    [SerializeField, Range(0f, 1f)] private float asphaltSkidVolume = 0.9f;
+    [SerializeField, Range(0f, 1f)] private float grassRollVolume = 0.15f;
+    [SerializeField, Range(0f, 1f)] private float snowRollVolume = 0.15f;
+    [Tooltip("Grass/snow rolling volume multiplier while the tire is skidding.")]
+    [SerializeField, Min(1f)] private float skidVolumeMultiplier = 2f;
+    [Tooltip("Unresolved sliding speed at the tire contact, in world units per second, required for skid audio.")]
+    [SerializeField, Min(0.01f)] private float skidSlipSpeed = 1.5f;
+    [Tooltip("Sliding speed divided by wheel travel speed, required in addition to Skid Slip Speed.")]
+    [SerializeField, Range(0f, 1f)] private float skidSlipRatio = 0.18f;
+    [Tooltip("Below this tire/ground motion speed the rolling sound is silent. Reverse uses the same threshold.")]
+    [SerializeField, Min(0f)] private float minimumAudioSpeed = 0.25f;
+    [Tooltip("Motion speed at which rolling/skid audio reaches its configured volume.")]
+    [SerializeField, Min(0.01f)] private float fullAudioSpeed = 10f;
+    [Tooltip("Volume smoothing response in seconds, including near silence. Zero disables fading.")]
+    [SerializeField, Min(0f)] private float audioFadeTime = 0.2f;
+    [Tooltip("Full volume within this X/Y distance from the audio listener. Camera Z depth is ignored.")]
+    [SerializeField, Min(0f)] private float audioNearDistance = 10f;
+    [Tooltip("Silent beyond this X/Y distance from the audio listener.")]
+    [SerializeField, Min(0.01f)] private float audioFarDistance = 55f;
+
     [Header("Current Contact")]
     [Tooltip("Detected automatically during play. None means the wheel is not touching a configured terrain surface.")]
     [SerializeField] private TerrainData.TerrainType currentSurface = TerrainData.TerrainType.None;
@@ -19,12 +43,16 @@ public class Wheel : MonoBehaviour
     [SerializeField] private float tractionForce;
     [Tooltip("Maximum tire force: twice the assigned friction times this wheel's share of vehicle weight.")]
     [SerializeField] private float maxTractionForce;
+    [SerializeField] private float slipSpeed;
+    [SerializeField] private bool isSkidding;
 
     public bool HasSurfaceContact { get; private set; }
     public TerrainData.TerrainType CurrentSurface => currentSurface;
     public float CurrentFriction => currentFriction;
     public float TractionForce => tractionForce;
     public float MaxTractionForce => maxTractionForce;
+    public float SlipSpeed => slipSpeed;
+    public bool IsSkidding => isSkidding;
 
     private const float MaximumGripMultiplier = 2f;
     private readonly List<ContactPoint2D> contacts = new List<ContactPoint2D>(8);
@@ -35,12 +63,19 @@ public class Wheel : MonoBehaviour
     private PhysicsMaterial2D originalGrip;
     private PhysicsMaterial2D runtimeGrip;
     private float defaultFriction;
+    private Vehicle vehicle;
+    private float groundSpeed;
+    private AudioSource asphaltAudio;
+    private AudioSource grassAudio;
+    private AudioSource snowAudio;
+    private float asphaltFadeVelocity, grassFadeVelocity, snowFadeVelocity;
+    private static AudioListener audioListener;
 
     private void Awake()
     {
         wheelCollider = GetComponent<CircleCollider2D>();
         wheelBody = wheelCollider.attachedRigidbody;
-        Vehicle vehicle = GetComponentInParent<Vehicle>();
+        vehicle = GetComponentInParent<Vehicle>();
         EnemyCar enemy = vehicle == null ? GetComponentInParent<EnemyCar>() : null;
         Transform owner = vehicle != null ? vehicle.transform : enemy != null ? enemy.transform : null;
         vehicleBodies = owner != null ? owner.GetComponentsInChildren<Rigidbody2D>(true) : new[] { wheelBody };
@@ -55,6 +90,14 @@ public class Wheel : MonoBehaviour
         runtimeGrip.friction = 0f;
         runtimeGrip.frictionCombine = PhysicsMaterialCombine2D.Minimum;
         wheelCollider.sharedMaterial = runtimeGrip;
+
+        // Keep these off the chassis: EngineSound's audio filter generates its
+        // own PCM and must not process or overwrite the tire recordings.
+        GameObject audio = new GameObject("Tire surface audio");
+        audio.transform.SetParent(transform, false);
+        asphaltAudio = CreateAudio(audio);
+        grassAudio = CreateAudio(audio);
+        snowAudio = CreateAudio(audio);
     }
 
     private void OnEnable()
@@ -63,6 +106,8 @@ public class Wheel : MonoBehaviour
         currentSurface = TerrainData.TerrainType.None;
         tractionForce = 0f;
         maxTractionForce = 0f;
+        slipSpeed = groundSpeed = 0f;
+        isSkidding = false;
         if (wheelCollider != null)
             wheelCollider.sharedMaterial = runtimeGrip;
     }
@@ -72,6 +117,8 @@ public class Wheel : MonoBehaviour
         HasSurfaceContact = false;
         currentSurface = TerrainData.TerrainType.None;
         tractionForce = 0f;
+        slipSpeed = groundSpeed = 0f;
+        isSkidding = false;
         float friction = defaultFriction;
         float bestGroundNormal = 0.05f;
         float normalImpulse = 0f;
@@ -103,8 +150,7 @@ public class Wheel : MonoBehaviour
             HasSurfaceContact = false;
             currentSurface = TerrainData.TerrainType.None;
             friction = defaultFriction;
-            TerrainData terrain = ground.GetComponentInParent<TerrainData>();
-            if (terrain != null && terrain.TryGetSurface(contact.point, out TerrainData.TerrainType surface))
+            if (TryGetContactSurface(ground, out TerrainData.TerrainType surface))
             {
                 HasSurfaceContact = true;
                 currentSurface = surface;
@@ -119,8 +165,131 @@ public class Wheel : MonoBehaviour
 
         currentFriction = Mathf.Max(0f, friction);
         maxTractionForce = MaximumGripMultiplier * currentFriction * NormalWeightPerWheel();
-        if (bestContact >= 0 && currentFriction > 0f && wheelBody != null && wheelBody.bodyType == RigidbodyType2D.Dynamic)
-            ApplyTraction(contacts[bestContact], bestNormal, normalImpulse);
+        if (bestContact >= 0 && wheelBody != null)
+        {
+            ReadContactMotion(contacts[bestContact], bestNormal);
+            if (currentFriction > 0f && wheelBody.bodyType == RigidbodyType2D.Dynamic)
+                ApplyTraction(contacts[bestContact], bestNormal, normalImpulse);
+            isSkidding = HasSurfaceContact && slipSpeed >= skidSlipSpeed
+                && slipSpeed / Mathf.Max(groundSpeed, 1f) >= skidSlipRatio;
+        }
+    }
+
+    private static bool TryGetContactSurface(Collider2D ground, out TerrainData.TerrainType surface)
+    {
+        // The collider identifies the chunk even after moving it, or when two
+        // chunks share X coordinates at different heights. None stays explicit.
+        TerrainChunk chunk = ground.GetComponentInParent<TerrainChunk>();
+        surface = chunk != null ? chunk.SurfaceType : TerrainData.TerrainType.None;
+        return surface != TerrainData.TerrainType.None;
+    }
+
+    private void ReadContactMotion(ContactPoint2D contact, Vector2 normal)
+    {
+        Collider2D ground = contact.collider == wheelCollider ? contact.otherCollider : contact.collider;
+        Rigidbody2D groundBody = ground != null ? ground.attachedRigidbody : null;
+        Vector2 groundVelocity = groundBody != null ? groundBody.GetPointVelocity(contact.point) : Vector2.zero;
+        Vector2 tangent = new Vector2(-normal.y, normal.x);
+        slipSpeed = Mathf.Abs(Vector2.Dot(wheelBody.GetPointVelocity(contact.point) - groundVelocity, tangent));
+        groundSpeed = Mathf.Abs(Vector2.Dot(wheelBody.GetPointVelocity(wheelCollider.bounds.center) - groundVelocity, tangent));
+    }
+
+    private static AudioSource CreateAudio(GameObject host)
+    {
+        AudioSource source = host.AddComponent<AudioSource>();
+        source.playOnAwake = false;
+        source.loop = true;
+        source.volume = 0f;
+        // This is a 2D game. Apply X/Y distance gain ourselves so the camera's
+        // depth cannot push a nearby tire outside its audible range.
+        source.spatialBlend = 0f;
+        source.dopplerLevel = 0f;
+        source.bypassReverbZones = true;
+        return source;
+    }
+
+    private void Update()
+    {
+        if (Time.timeScale <= 0f || (vehicle != null && vehicle.IsTransforming))
+        {
+            StopSurfaceAudio();
+            return;
+        }
+
+        float motion = Mathf.Max(groundSpeed, slipSpeed);
+        float speedGain = HasSurfaceContact
+            ? Mathf.InverseLerp(minimumAudioSpeed, Mathf.Max(minimumAudioSpeed + 0.01f, fullAudioSpeed), motion) : 0f;
+        // Multiple wheels have independent loop phases without multiplying the
+        // perceived volume by the number of wheels on the vehicle.
+        speedGain *= AudioDistanceGain() / Mathf.Sqrt(vehicleWheelCount);
+        float rollingGain = speedGain * (isSkidding ? Mathf.Max(1f, skidVolumeMultiplier) : 1f);
+        FadeAudio(asphaltAudio, asphaltSkidSound,
+            currentSurface == TerrainData.TerrainType.Asphalt && isSkidding ? speedGain * asphaltSkidVolume : 0f, ref asphaltFadeVelocity);
+        FadeAudio(grassAudio, grassRollSound,
+            currentSurface == TerrainData.TerrainType.Grass ? rollingGain * grassRollVolume : 0f, ref grassFadeVelocity);
+        FadeAudio(snowAudio, snowRollSound,
+            currentSurface == TerrainData.TerrainType.Snow ? rollingGain * snowRollVolume : 0f, ref snowFadeVelocity);
+    }
+
+    private float AudioDistanceGain()
+    {
+        if (audioListener == null || !audioListener.isActiveAndEnabled)
+            audioListener = FindFirstObjectByType<AudioListener>();
+        if (audioListener == null || !audioListener.isActiveAndEnabled) return 0f;
+
+        float distance = Vector2.Distance(transform.position, audioListener.transform.position);
+        return 1f - Mathf.InverseLerp(audioNearDistance,
+            Mathf.Max(audioNearDistance + 0.01f, audioFarDistance), distance);
+    }
+
+    private void FadeAudio(AudioSource source, AudioClip clip, float target, ref float fadeVelocity)
+    {
+        if (source.clip != clip)
+        {
+            source.Stop();
+            source.volume = 0f;
+            fadeVelocity = 0f;
+            source.clip = clip;
+        }
+        target = clip != null ? Mathf.Clamp01(target) : 0f;
+        // A fixed volume-per-second step snaps quiet sounds on/off in a single
+        // frame. Smooth relative to the actual target, even when it is tiny.
+        if (audioFadeTime > 0f)
+            source.volume = Mathf.SmoothDamp(source.volume, target, ref fadeVelocity,
+                audioFadeTime, Mathf.Infinity, Time.deltaTime);
+        else
+        {
+            source.volume = target;
+            fadeVelocity = 0f;
+        }
+        if (target <= 0f && source.volume < 0.0001f)
+        {
+            source.volume = 0f;
+            fadeVelocity = 0f;
+        }
+        if (source.volume > 0f && !source.isPlaying && clip != null)
+        {
+            // Unsynchronized tires avoid an identical recording doubling up.
+            source.timeSamples = Random.Range(0, Mathf.Max(1, clip.samples));
+            source.Play();
+        }
+        else if (source.volume <= 0f && source.isPlaying)
+            source.Stop();
+    }
+
+    private void StopSurfaceAudio()
+    {
+        asphaltFadeVelocity = grassFadeVelocity = snowFadeVelocity = 0f;
+        StopAudio(asphaltAudio);
+        StopAudio(grassAudio);
+        StopAudio(snowAudio);
+    }
+
+    private static void StopAudio(AudioSource source)
+    {
+        if (source == null) return;
+        if (source.isPlaying) source.Stop();
+        source.volume = 0f;
     }
 
     private float NormalWeightPerWheel()
@@ -151,6 +320,9 @@ public class Wheel : MonoBehaviour
         // twice the grip available under this wheel's normal share of the weight.
         float impulseLimit = Mathf.Min(currentFriction * normalImpulse, maxTractionForce * step);
         float impulse = Mathf.Clamp(-Vector2.Dot(relativeVelocity, tangent) / inverseMass, -impulseLimit, impulseLimit);
+        // The grip impulse can correct ordinary rolling error. Only the slip
+        // left after that correction should count as a sustained tire skid.
+        slipSpeed = Mathf.Max(0f, slipSpeed - Mathf.Abs(impulse) * inverseMass);
         Vector2 tireImpulse = tangent * impulse;
         wheelBody.AddForceAtPosition(tireImpulse, contact.point, ForceMode2D.Impulse);
         if (groundBody != null && groundBody.bodyType == RigidbodyType2D.Dynamic)
@@ -181,6 +353,9 @@ public class Wheel : MonoBehaviour
         currentFriction = 0f;
         tractionForce = 0f;
         maxTractionForce = 0f;
+        slipSpeed = groundSpeed = 0f;
+        isSkidding = false;
+        StopSurfaceAudio();
         if (wheelCollider != null)
             wheelCollider.sharedMaterial = originalGrip;
     }

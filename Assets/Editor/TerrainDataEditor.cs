@@ -14,34 +14,47 @@ public sealed class TerrainDataEditor : Editor
     private string rebuildError;
     private string buildError;
     private string buildStatus;
-    private int selectedChunk;
+    private bool showChunks = true;
+    private Vector2 chunkScroll;
+
+    private void OnEnable() { Undo.undoRedoPerformed += RefreshChunkPreview; }
+    private void OnDisable() { Undo.undoRedoPerformed -= RefreshChunkPreview; }
+    private void RefreshChunkPreview()
+    {
+        if (target is TerrainData terrain)
+        {
+            terrain.NotifyChunksChanged();
+            terrain.RefreshEditorChunkPreviews();
+            if (Application.IsPlaying(terrain.gameObject)) terrain.SelectChunk(terrain.SelectedChunkIndex);
+        }
+        Repaint();
+    }
 
     private void DrawChunkInspector()
     {
         serializedObject.Update();
         using (new EditorGUI.DisabledScope(true)) EditorGUILayout.PropertyField(serializedObject.FindProperty("m_Script"));
-        DrawPropertiesExcluding(serializedObject, "m_Script", "terrainBuilder", "surfaceDatas", "buildHistory", "chunks", "chunkProfile");
+        DrawPropertiesExcluding(serializedObject, "m_Script", "terrainBuilder", "buildHistory", "chunks", "chunkProfile", "selectedChunk", "editorPreviewChunks");
         EditorGUILayout.PropertyField(serializedObject.FindProperty("chunkProfile"), new GUIContent("Next Chunk Profile"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("terrainBuilder"), new GUIContent("Next Chunk Settings"), true);
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("surfaceDatas"), new GUIContent("Surface Intervals (World X)"), true);
         serializedObject.ApplyModifiedProperties();
         var terrain = (TerrainData)target;
-        EditorGUILayout.HelpBox("Terrain is the parent; each child chunk owns its SpriteShape and road collider. Chunks are hidden outside Play mode. Use the Terrain Workshop scene to drive and build. Add appends at the end; deleting a middle chunk leaves a gap.", MessageType.Info);
-        EditorGUILayout.LabelField("Chunks", terrain.Chunks.Count.ToString());
-        if (terrain.Chunks.Count > 0)
+        EditorGUILayout.HelpBox("Toggle Visible to preview up to two chunks. Enabling a third hides the one enabled first. Select chooses the chunk for editing. Play mode uses terrain streaming. Add appends at the end; deleting a middle chunk leaves a gap.", MessageType.Info);
+        using (new EditorGUI.DisabledScope(EditorUtility.IsPersistent(terrain))) DrawChunkList(terrain);
+        if (terrain.SelectedChunk != null)
         {
-            selectedChunk = EditorGUILayout.IntSlider("Current Chunk", selectedChunk, 0, terrain.Chunks.Count - 1);
-            TerrainChunk chunk = terrain.Chunks[selectedChunk];
-            if (chunk != null)
+            TerrainChunk chunk = terrain.SelectedChunk;
+            using (new EditorGUI.DisabledScope(true))
             {
                 EditorGUILayout.ObjectField("Selected", chunk, typeof(TerrainChunk), true);
-                using (new EditorGUI.DisabledScope(true)) EditorGUILayout.ObjectField("Chunk Profile", chunk.SourceProfile, typeof(SpriteShape), false);
-                EditorGUILayout.LabelField("Collider Points", chunk.RoadCollider != null ? chunk.RoadCollider.pointCount.ToString() : "Missing");
+                EditorGUILayout.ObjectField("Chunk Profile", chunk.SourceProfile, typeof(SpriteShape), false);
+                EditorGUILayout.EnumPopup("Surface", chunk.SurfaceType);
             }
+            EditorGUILayout.LabelField("Collider Points", chunk.RoadCollider != null ? chunk.RoadCollider.pointCount.ToString() : "Missing");
         }
         using (new EditorGUI.DisabledScope(EditorUtility.IsPersistent(terrain)))
         {
-            if (GUILayout.Button("Add Chunk", GUILayout.Height(30))) ChunkAction(() => { TerrainChunkBuilder.AddChunk(terrain); selectedChunk = terrain.Chunks.Count - 1; });
+            if (GUILayout.Button("Add Chunk", GUILayout.Height(30))) ChunkAction(() => { TerrainChunkBuilder.AddChunk(terrain); SelectChunk(terrain, terrain.Chunks.Count - 1); });
             using (new EditorGUI.DisabledScope(terrain.Chunks.Count == 0))
             {
                 if (GUILayout.Button("Repair Surface Rendering (All Chunks)")) ChunkAction(() =>
@@ -49,12 +62,117 @@ public sealed class TerrainDataEditor : Editor
                     int changed = TerrainChunkBuilder.RepairSurfaceRendering(terrain);
                     buildStatus = $"Aligned surface profiles; updated {changed} road points. Vertices and collider geometry preserved.";
                 });
-                if (GUILayout.Button("Rebuild Current Chunk")) ChunkAction(() => TerrainChunkBuilder.RebuildChunk(terrain, selectedChunk));
-                if (GUILayout.Button("Delete Current Chunk")) ChunkAction(() => { TerrainChunkBuilder.DeleteChunk(terrain, selectedChunk); selectedChunk = Mathf.Max(0, selectedChunk - 1); });
+                using (new EditorGUI.DisabledScope(terrain.SelectedChunk == null))
+                {
+                    if (GUILayout.Button("Use Selected Chunk Settings")) ChunkAction(() =>
+                    {
+                        Undo.RecordObject(terrain, "Use Chunk Settings");
+                        var workshop = MatchingWorkshop(terrain);
+                        if (workshop != null) workshop.UseSelectedChunkSettings();
+                        else
+                        {
+                            JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(terrain.SelectedChunk.Settings), terrain.BuilderSettings);
+                            terrain.ChunkProfile = terrain.SelectedChunk.SourceProfile;
+                        }
+                        TerrainChunkBuilder.Dirty(terrain);
+                    });
+                    if (GUILayout.Button("Rebuild Current Chunk")) ChunkAction(() => TerrainChunkBuilder.RebuildChunk(terrain, terrain.SelectedChunkIndex));
+                    if (GUILayout.Button("Delete Current Chunk")) ChunkAction(() =>
+                    {
+                        int index = terrain.SelectedChunkIndex;
+                        TerrainChunkBuilder.DeleteChunk(terrain, index);
+                        SelectChunk(terrain, Mathf.Max(0, index - 1));
+                    });
+                }
             }
         }
         if (!string.IsNullOrEmpty(buildError)) EditorGUILayout.HelpBox(buildError, MessageType.Error);
         else if (!string.IsNullOrEmpty(buildStatus)) EditorGUILayout.HelpBox(buildStatus, MessageType.Info);
+    }
+
+    private void DrawChunkList(TerrainData terrain)
+    {
+        bool playing = Application.IsPlaying(terrain.gameObject);
+        showChunks = EditorGUILayout.Foldout(showChunks, $"Chunks ({terrain.Chunks.Count})", true);
+        if (showChunks)
+        {
+            EditorGUILayout.LabelField(playing ? "Visible: controlled by streaming" : "Visible: maximum 2 previews", EditorStyles.miniLabel);
+            chunkScroll = EditorGUILayout.BeginScrollView(chunkScroll, GUILayout.MaxHeight(230));
+            for (int i = 0; i < terrain.Chunks.Count; i++)
+            {
+                TerrainChunk chunk = terrain.Chunks[i];
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    using (new EditorGUI.DisabledScope(playing || chunk == null))
+                    {
+                        bool visible = chunk != null && (playing ? chunk.gameObject.activeSelf : terrain.IsChunkPreviewEnabled(chunk));
+                        bool next = EditorGUILayout.Toggle(new GUIContent("", "Show this chunk in the Scene or Prefab view. Up to two previews can be visible."), visible, GUILayout.Width(18));
+                        if (next != visible) SetChunkVisible(terrain, chunk, next);
+                    }
+                    GUILayout.Label((i + 1).ToString(), GUILayout.Width(25));
+                    using (new EditorGUI.DisabledScope(true)) EditorGUILayout.ObjectField(chunk, typeof(TerrainChunk), true);
+                    using (new EditorGUI.DisabledScope(chunk == null || i == terrain.SelectedChunkIndex))
+                        if (GUILayout.Button(i == terrain.SelectedChunkIndex ? "Selected" : "Select", GUILayout.Width(65))) SelectChunk(terrain, i);
+                }
+            }
+            EditorGUILayout.EndScrollView();
+            using (new EditorGUI.DisabledScope(playing || terrain.Chunks.Count == 0))
+                if (GUILayout.Button("Hide All Previews")) SetChunkVisible(terrain, null, false);
+        }
+        if (terrain.Chunks.Count == 0) return;
+        var names = new string[terrain.Chunks.Count];
+        for (int i = 0; i < names.Length; i++) names[i] = $"{i + 1}: {(terrain.Chunks[i] != null ? terrain.Chunks[i].name : "Missing")}";
+        int selected = EditorGUILayout.Popup("Current Chunk", terrain.SelectedChunkIndex, names);
+        if (selected != terrain.SelectedChunkIndex) SelectChunk(terrain, selected);
+        using (new EditorGUILayout.HorizontalScope())
+        {
+            using (new EditorGUI.DisabledScope(terrain.SelectedChunkIndex == 0))
+                if (GUILayout.Button("Previous")) SelectChunk(terrain, terrain.SelectedChunkIndex - 1);
+            using (new EditorGUI.DisabledScope(terrain.SelectedChunkIndex == terrain.Chunks.Count - 1))
+                if (GUILayout.Button("Next")) SelectChunk(terrain, terrain.SelectedChunkIndex + 1);
+            using (new EditorGUI.DisabledScope(terrain.SelectedChunk == null))
+                if (GUILayout.Button("Frame in Scene"))
+                {
+                    if (!playing) SetChunkVisible(terrain, terrain.SelectedChunk, true);
+                    if (SceneView.lastActiveSceneView != null) SceneView.lastActiveSceneView.Frame(terrain.SelectedChunk.WorldBounds, false);
+                }
+        }
+    }
+
+    private static TerrainWorkshop MatchingWorkshop(TerrainData terrain)
+    {
+        if (!Application.IsPlaying(terrain.gameObject)) return null;
+        var workshop = UnityEngine.Object.FindFirstObjectByType<TerrainWorkshop>();
+        return workshop != null && workshop.Terrain == terrain ? workshop : null;
+    }
+
+    private static void SelectChunk(TerrainData terrain, int index)
+    {
+        Undo.RecordObject(terrain, "Select Terrain Chunk");
+        var workshop = MatchingWorkshop(terrain);
+        if (workshop != null) workshop.SelectChunk(index);
+        else terrain.SelectChunk(index);
+        if (!Application.IsPlaying(terrain.gameObject) && terrain.SelectedChunk != null)
+            SetChunkVisible(terrain, terrain.SelectedChunk, true);
+        TerrainChunkBuilder.Dirty(terrain);
+    }
+
+    private static void SetChunkVisible(TerrainData terrain, TerrainChunk chunk, bool visible)
+    {
+        const string operation = "Toggle Terrain Chunk Preview";
+        Undo.RecordObject(terrain, operation);
+        var changedObjects = new List<GameObject>();
+        foreach (var entry in terrain.Chunks)
+            if (entry != null && (entry.gameObject.activeSelf || entry == chunk))
+            {
+                Undo.RecordObject(entry.gameObject, operation);
+                changedObjects.Add(entry.gameObject);
+            }
+        if (chunk == null) terrain.ClearChunkPreviews();
+        else terrain.SetChunkPreviewEnabled(chunk, visible);
+        TerrainChunkBuilder.Dirty(terrain);
+        foreach (var changed in changedObjects) TerrainChunkBuilder.Dirty(changed);
+        SceneView.RepaintAll();
     }
 
     private void ChunkAction(Action action)
@@ -68,7 +186,7 @@ public sealed class TerrainDataEditor : Editor
         if (((TerrainData)target).IsChunked) { DrawChunkInspector(); return; }
         serializedObject.Update();
         using (new EditorGUI.DisabledScope(true)) EditorGUILayout.PropertyField(serializedObject.FindProperty("m_Script"));
-        DrawPropertiesExcluding(serializedObject, "m_Script", "terrainBuilder", "surfaceDatas", "buildHistory");
+        DrawPropertiesExcluding(serializedObject, "m_Script", "terrainBuilder", "buildHistory");
         serializedObject.ApplyModifiedProperties();
         var terrain = (TerrainData)target;
         var shape = terrain.GetComponent<SpriteShapeController>();
@@ -116,9 +234,8 @@ public sealed class TerrainDataEditor : Editor
         EditorGUILayout.LabelField("Terrain Builder", EditorStyles.boldLabel);
         serializedObject.Update();
         EditorGUILayout.PropertyField(serializedObject.FindProperty("terrainBuilder"), new GUIContent("Section Settings"), true);
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("surfaceDatas"), new GUIContent("Surface Intervals (World X)"), true);
         serializedObject.ApplyModifiedProperties();
-        EditorGUILayout.HelpBox("Each build assigns the selected Surface to its section and rebuilds the collider. Build New replaces the layout; Extend preserves the existing road. Delete Last Section restores the previous spline, surfaces, collider and markers, including after saving and reopening. Distances use local units.", MessageType.Info);
+        EditorGUILayout.HelpBox("Build New replaces the layout; Extend preserves the existing road. Each build rebuilds the collider. Delete Last Section restores the previous spline, collider and markers, including after saving and reopening. Convert Existing Road To Chunks assigns the selected Surface to each chunk. Distances use local units.", MessageType.Info);
         using (new EditorGUI.DisabledScope(shape == null || editingAsset || EditorApplication.isPlayingOrWillChangePlaymode))
         {
             using (new EditorGUILayout.HorizontalScope())
@@ -204,7 +321,6 @@ public sealed class TerrainDataEditor : Editor
 
         // Plan the complete section before touching the spline or its collider.
         Vector3[] points = GenerateSection(settings, start, startSlope);
-        TerrainData.surfaceData[] surfaces = PlanSurfaces(terrain, points, settings.surface, extend);
         if ((extend ? spline.GetPointCount() - 1 : 2) + points.Length > 4096)
             throw new InvalidOperationException("Too many control points. Increase Point Spacing or reduce Section Length.");
         float floor = points[0].y;
@@ -270,7 +386,6 @@ public sealed class TerrainDataEditor : Editor
             if (settings.moveLevelMarkers) PlaceBuildMarkers(terrain, points, extend, operation);
             // RebuildCollider flushes its own Undo records, so start this record afterwards.
             Undo.RecordObject(terrain, operation);
-            terrain.BuilderSurfaces = surfaces;
             terrain.BuildHistory.Add(previous);
             MarkChanged(terrain);
             EditorSceneManager.MarkSceneDirty(terrain.gameObject.scene);
@@ -285,65 +400,6 @@ public sealed class TerrainDataEditor : Editor
         }
     }
 
-    internal static TerrainData.surfaceData[] PlanSurfaces(TerrainData terrain, Vector3[] points, TerrainData.TerrainType surface, bool extend)
-    {
-        float first = terrain.transform.TransformPoint(points[0]).x;
-        float last = terrain.transform.TransformPoint(points[points.Length - 1]).x;
-        float left = Mathf.Min(first, last), right = Mathf.Max(first, last);
-        if (!IsFinite(left) || !IsFinite(right) || right - left < 0.001f)
-            throw new InvalidOperationException("The section needs a nonzero world X span for surface intervals.");
-        float previous = first;
-        for (int i = 1; i < points.Length; i++)
-        {
-            float x = terrain.transform.TransformPoint(points[i]).x;
-            if (!IsFinite(x) || (x - previous) * Mathf.Sign(last - first) <= 0f)
-                throw new InvalidOperationException("Surface intervals need a track that progresses consistently along world X. Adjust the Terrain rotation.");
-            previous = x;
-        }
-        var result = new List<TerrainData.surfaceData>();
-        if (extend && terrain.BuilderSurfaces != null)
-        {
-            foreach (var section in terrain.BuilderSurfaces)
-            {
-                float a = Mathf.Min(section.start, section.end), b = Mathf.Max(section.start, section.end);
-                // Split broad legacy intervals so they cannot override the new section.
-                if (b <= left || a >= right) AddUncoveredSurface(result, a, b, section.type);
-                else
-                {
-                    if (a < left) AddUncoveredSurface(result, a, left, section.type);
-                    if (b > right) AddUncoveredSurface(result, right, b, section.type);
-                }
-            }
-        }
-        result.Add(new TerrainData.surfaceData { start = left, end = right, type = surface });
-        // Existing overlaps were resolved in their original lookup order before sorting.
-        for (int i = 1; i < result.Count; i++)
-        {
-            var item = result[i]; int j = i - 1;
-            while (j >= 0 && Mathf.Min(result[j].start, result[j].end) > Mathf.Min(item.start, item.end))
-            { result[j + 1] = result[j]; j--; }
-            result[j + 1] = item;
-        }
-        return result.ToArray();
-    }
-
-    private static void AddUncoveredSurface(List<TerrainData.surfaceData> result, float start, float end, TerrainData.TerrainType type)
-    {
-        var pieces = new List<TerrainData.surfaceData> { new TerrainData.surfaceData { start = start, end = end, type = type } };
-        foreach (var existing in result)
-        {
-            for (int i = pieces.Count - 1; i >= 0; i--)
-            {
-                var piece = pieces[i];
-                if (piece.end <= existing.start || piece.start >= existing.end) continue;
-                pieces.RemoveAt(i);
-                if (piece.start < existing.start) pieces.Add(new TerrainData.surfaceData { start = piece.start, end = existing.start, type = type });
-                if (piece.end > existing.end) pieces.Add(new TerrainData.surfaceData { start = existing.end, end = piece.end, type = type });
-            }
-        }
-        result.AddRange(pieces);
-    }
-
     private static TerrainData.BuildStep CaptureBuildStep(TerrainData terrain, SpriteShapeController shape)
     {
         var edges = terrain.GetComponents<EdgeCollider2D>();
@@ -351,7 +407,6 @@ public sealed class TerrainDataEditor : Editor
         var step = new TerrainData.BuildStep
         {
             splineJson = JsonUtility.ToJson(shape.spline), autoUpdateCollider = shape.autoUpdateCollider,
-            surfaces = terrain.BuilderSurfaces == null ? null : (TerrainData.surfaceData[])terrain.BuilderSurfaces.Clone(),
             edges = Array.ConvertAll(Array.FindAll(edges, e => !e.isTrigger), e => new TerrainData.EdgeState
             {
                 collider = e, enabled = e.enabled, offset = e.offset, points = e.points,
@@ -409,7 +464,6 @@ public sealed class TerrainDataEditor : Editor
             if (step.createdEdge != null) Undo.DestroyObjectImmediate(step.createdEdge);
             RestoreMarker(step.startMarker, step.startPosition, operation);
             RestoreMarker(step.finishMarker, step.finishPosition, operation);
-            terrain.BuilderSurfaces = step.surfaces == null ? null : (TerrainData.surfaceData[])step.surfaces.Clone();
             terrain.BuildHistory.RemoveAt(terrain.BuildHistory.Count - 1);
             shape.RefreshSpriteShape(); MarkChanged(shape); MarkChanged(terrain);
             EditorSceneManager.MarkSceneDirty(terrain.gameObject.scene);

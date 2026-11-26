@@ -33,6 +33,7 @@ public abstract class Vehicle : MonoBehaviour
     public abstract Rigidbody2D Body { get; }
     public abstract IReadOnlyList<ActionDefinition> AvailableActions { get; }
     public bool ControlsEnabled { get; set; } = true;
+    public bool IsTransforming { get; internal set; }
     public string DisplayName => string.IsNullOrWhiteSpace(vehicleName)
         ? name.Replace("(Clone)", "").Trim() : vehicleName;
     public Sprite PreviewSprite

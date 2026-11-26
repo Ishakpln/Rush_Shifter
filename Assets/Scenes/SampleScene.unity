@@ -444,6 +444,7 @@ GameObject:
   - component: {fileID: 2117000002}
   - component: {fileID: 2117000003}
   - component: {fileID: 2117000004}
+  - component: {fileID: 2117000005}
   m_Layer: 0
   m_Name: Level Scene Manager
   m_TagString: Untagged
@@ -542,6 +543,24 @@ MonoBehaviour:
   filledStarSprite: {fileID: 7809497162449050188, guid: f39838067bf5ae04f8aba98c037e074c, type: 3}
   emptyStarSprite: {fileID: 2581766555314149452, guid: 1ffc9c6683676534d832d48dbcf5aef5, type: 3}
   resultsBlurShader: {fileID: 4800000, guid: 63bd3a210e2a482d8725224f9747e237, type: 3}
+--- !u!114 &2117000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2117000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 738fb852048d464bba241b3e5ba96adc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BackgroundMusic
+  musicClip: {fileID: 8300000, guid: 60c7cd3beff31ef4aa38cec141468185, type: 3}
+  musicVolume: 0.35
+  switchDuration: 0.2
+  startInGarage: 1
+  garageReverbAmount: 0.75
+  garageReverbDecayTime: 1.25
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

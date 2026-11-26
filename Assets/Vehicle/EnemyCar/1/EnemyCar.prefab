@@ -382,6 +382,13 @@ MonoBehaviour:
   grassFriction: 0.7
   snowFriction: 0.2
   asphaltFriction: 1
+  asphaltSkidSound: {fileID: 8300000, guid: 146f8402fa815c10b969f97d1c59e013, type: 3}
+  grassRollSound: {fileID: 8300000, guid: f554b4192c705a2db86b0d8628f3e291, type: 3}
+  snowRollSound: {fileID: 8300000, guid: 4743d8bf1d7c54b39830e488506ada6d, type: 3}
+  asphaltSkidVolume: 0.9
+  grassRollVolume: 0.15
+  snowRollVolume: 0.15
+  audioFadeTime: 0.2
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
@@ -559,6 +566,13 @@ MonoBehaviour:
   grassFriction: 0.7
   snowFriction: 0.2
   asphaltFriction: 1
+  asphaltSkidSound: {fileID: 8300000, guid: 146f8402fa815c10b969f97d1c59e013, type: 3}
+  grassRollSound: {fileID: 8300000, guid: f554b4192c705a2db86b0d8628f3e291, type: 3}
+  snowRollSound: {fileID: 8300000, guid: 4743d8bf1d7c54b39830e488506ada6d, type: 3}
+  asphaltSkidVolume: 0.9
+  grassRollVolume: 0.15
+  snowRollVolume: 0.15
+  audioFadeTime: 0.2
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0

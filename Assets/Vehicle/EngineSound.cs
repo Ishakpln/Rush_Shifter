@@ -20,6 +20,21 @@ public sealed class EngineSound : MonoBehaviour
     private AudioClip carrier;
     private volatile EngineSoundMixer mixer;
     private float volumeMultiplier = 1f;
+    private volatile bool transitionMuted;
+    private float transitionVolumeMultiplier = 1f;
+
+    public float TransitionVolumeMultiplier
+    {
+        get => transitionVolumeMultiplier;
+        set { transitionVolumeMultiplier = Mathf.Clamp01(value); UpdateGain(); }
+    }
+
+    // Separate from the flight crossfade so other audio scripts cannot undo a transition mute.
+    public bool TransitionMuted
+    {
+        get => transitionMuted;
+        set { transitionMuted = value; UpdateGain(); }
+    }
 
     // Optional vehicle effects can fade the engine without changing its authored volume.
     public float VolumeMultiplier
@@ -31,7 +46,8 @@ public sealed class EngineSound : MonoBehaviour
     private void UpdateGain()
     {
         if (mixer != null)
-            mixer.TargetGain = isActiveAndEnabled && Time.timeScale > 0f ? volume * volumeMultiplier : 0f;
+            mixer.TargetGain = isActiveAndEnabled && !transitionMuted && Time.timeScale > 0f
+                ? volume * volumeMultiplier * transitionVolumeMultiplier : 0f;
     }
 
     private void Awake()
@@ -99,7 +115,7 @@ public sealed class EngineSound : MonoBehaviour
     {
         EngineSoundMixer active = mixer;
         if (active != null) active.Render(data, channels);
-        else Array.Clear(data, 0, data.Length);
+        if (active == null || transitionMuted) Array.Clear(data, 0, data.Length);
     }
 
     private void OnAudioConfigurationChanged(bool deviceChanged)
