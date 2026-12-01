@@ -552,7 +552,6 @@ MonoBehaviour:
   menuFont: {fileID: 12800000, guid: 4086ef1d1d9a44e2ad52ab033a659a88, type: 3}
   backButtonSprite: {fileID: 5259354334308999520, guid: 8ae6c24624bbdd447a7ec0b278d02498, type: 3}
   startButtonSprite: {fileID: 4867481717698581517, guid: 94885e9f1e01e8a458a7e1d179070444, type: 3}
-  upgradeButtonSprite: {fileID: 6187921338879160427, guid: 7d594daac34e63740ba73884316bd963, type: 3}
   leftArrowSprite: {fileID: 9159483732125017881, guid: 7e700a175ca9c8f49b912776ea8a6f8d, type: 3}
   rightArrowSprite: {fileID: -3547801648469258843, guid: 144e8a8e592f08c4888ab414d6e22abb, type: 3}
   controlsButtonSprite: {fileID: 6782813536761691038, guid: f9f77ac58527fce4dbb7bede476d1c44, type: 3}
@@ -562,6 +561,7 @@ MonoBehaviour:
   restartButtonSprite: {fileID: -3026058171327407114, guid: a379933d213f9bb428b423100e01c19b, type: 3}
   filledStarSprite: {fileID: 7809497162449050188, guid: f39838067bf5ae04f8aba98c037e074c, type: 3}
   emptyStarSprite: {fileID: 2581766555314149452, guid: 1ffc9c6683676534d832d48dbcf5aef5, type: 3}
+  levelLockSprite: {fileID: 21300000, guid: bbbd6b00dd9742acb5bd65eca54b80a9, type: 3}
   resultsBlurShader: {fileID: 4800000, guid: 63bd3a210e2a482d8725224f9747e237, type: 3}
   shiftPreviewFrom: {fileID: 0}
   shiftPreviewTo: {fileID: 0}

@@ -21,6 +21,7 @@ public class LevelSceneManager : MonoBehaviour
     private Level levelInstance;
     private Transform start;
     private Collider2D finish;
+    private float FinishX => finish.transform.TransformPoint(finish.offset).x;
 
     public Vehicle CurrentVehicle => vehicle;
     public Level CurrentLevel { get; private set; }
@@ -38,7 +39,7 @@ public class LevelSceneManager : MonoBehaviour
             if (IsCompleted) return 1f;
             Vehicle active = stageController != null ? stageController.PhysicsVehicle : vehicle;
             return start != null && finish != null && active != null && active.Body != null
-                ? Mathf.InverseLerp(start.position.x, finish.bounds.center.x, active.Body.position.x) : 0f;
+                ? Mathf.InverseLerp(start.position.x, FinishX, active.Body.position.x) : 0f;
         }
     }
     public float CurrentSpeedKmh
@@ -77,6 +78,18 @@ public class LevelSceneManager : MonoBehaviour
         if (IsRunning && !IsPaused)
         {
             ElapsedTime += Time.deltaTime;
+            // A finish is a vertical line. Crossing its X must also work above
+            // or below the collider, or when fast travel skips a trigger callback.
+            Vehicle active = stageController != null ? stageController.PhysicsVehicle : vehicle;
+            if (start != null && finish != null && active != null && active.Body != null)
+            {
+                float direction = FinishX >= start.position.x ? 1f : -1f;
+                if ((active.Body.position.x - FinishX) * direction >= 0f)
+                {
+                    CompleteRun();
+                    return;
+                }
+            }
             if (Input.GetKeyDown(KeyCode.R)) stageController.RecoverVehicle();
         }
     }
@@ -166,11 +179,17 @@ public class LevelSceneManager : MonoBehaviour
         if (!IsRunning || IsPaused || source == null || (source != vehicle && (stageController == null || !stageController.IsTransitionSource(source))) ||
             other == null || other != finish || !other.isTrigger)
             return;
+        CompleteRun();
+    }
+
+    private void CompleteRun()
+    {
+        if (!IsRunning || IsPaused) return;
         IsRunning = false;
         if (stageController != null) stageController.FinishTransformation();
         IsCompleted = true;
         EarnedStars = CurrentLevel.GetStars(ElapsedTime);
-        vehicle.ControlsEnabled = false;
+        if (vehicle != null) vehicle.ControlsEnabled = false;
         Time.timeScale = 0f;
         menuUI.ShowResults(ElapsedTime, EarnedStars);
     }

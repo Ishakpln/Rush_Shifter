@@ -164,7 +164,7 @@ public sealed class VehicleTransitionContext
             helicopterGains = helicopterAudio.Select(h => h.TransitionVolumeMultiplier).ToArray();
             planeAudio = owner.GetComponentsInChildren<PlaneAudio>(true);
             planeGains = planeAudio.Select(p => p.TransitionVolumeMultiplier).ToArray();
-            engineSources = audio.Select(a => engines.Any(e => e.GetComponent<AudioSource>() == a)
+            engineSources = audio.Select(a => engines.Any(e => e.Owns(a))
                 || helicopterAudio.Any(h => h.Owns(a)) || planeAudio.Any(p => p.Owns(a))).ToArray();
         }
 

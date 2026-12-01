@@ -77,10 +77,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f03077bd60f0db343a7fb73515e72c83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boat
-  maxDurability: 100
+  maxDurability: 80
   durabilityDrainPerSecond: 1
+  airborneDragCoefficient: 0.02
+  airborneDragSpeedExponent: 2
+  airborneDragTransitionTime: 0.4
   health: 100
   vehicleName: Boat
+  garageDescription: A motorboat for surface travel. Its propeller provides forward
+    and reverse thrust while submerged.
   previewSprite: {fileID: 6810435171449863603, guid: 12e375fd07326e340bf870443cb22a92, type: 3}
   body: {fileID: 6484421729809983611}
   centerOfMassLowering: 0.2

@@ -1,0 +1,792 @@
+fileFormatVersion: 2
+guid: d0c580f7dcd3a3b47b8fa4107898801d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2962721981486575898
+    second: mosasaur_spritesheet_0
+  - first:
+      213: 7378305890280279896
+    second: mosasaur_spritesheet_1
+  - first:
+      213: 689909944993180963
+    second: mosasaur_spritesheet_2
+  - first:
+      213: 3957364560938322884
+    second: mosasaur_spritesheet_3
+  - first:
+      213: 3297645736119287558
+    second: mosasaur_spritesheet_4
+  - first:
+      213: 1387307162854487849
+    second: mosasaur_spritesheet_5
+  - first:
+      213: -1748530920434336792
+    second: mosasaur_spritesheet_6
+  - first:
+      213: -6494769452142753702
+    second: mosasaur_spritesheet_7
+  - first:
+      213: 9110705184148424054
+    second: mosasaur_spritesheet_8
+  - first:
+      213: -5019417311718297981
+    second: mosasaur_spritesheet_9
+  - first:
+      213: 2512256281440679462
+    second: mosasaur_spritesheet_10
+  - first:
+      213: 2977784535717300602
+    second: mosasaur_spritesheet_11
+  - first:
+      213: -3605932499660809245
+    second: mosasaur_spritesheet_12
+  - first:
+      213: 5127718526910903361
+    second: mosasaur_spritesheet_13
+  - first:
+      213: 8707719585619441045
+    second: mosasaur_spritesheet_14
+  - first:
+      213: 8608418708240360757
+    second: mosasaur_spritesheet_15
+  - first:
+      213: 3138529585891380207
+    second: mosasaur_spritesheet_16
+  - first:
+      213: 6528922205997863834
+    second: mosasaur_spritesheet_17
+  - first:
+      213: -558810685302092208
+    second: mosasaur_spritesheet_18
+  - first:
+      213: -4132080828959177602
+    second: mosasaur_spritesheet_19
+  - first:
+      213: 4408473971207825360
+    second: mosasaur_spritesheet_20
+  - first:
+      213: -3311567659090054810
+    second: mosasaur_spritesheet_21
+  - first:
+      213: -6597648978561176065
+    second: mosasaur_spritesheet_22
+  - first:
+      213: -5076187262145405232
+    second: mosasaur_spritesheet_23
+  - first:
+      213: 7857386726440211558
+    second: mosasaur_spritesheet_24
+  - first:
+      213: 1388187392312577637
+    second: mosasaur_spritesheet_25
+  - first:
+      213: 7635029661604424427
+    second: mosasaur_spritesheet_26
+  - first:
+      213: -9167924891045081418
+    second: mosasaur_spritesheet_27
+  - first:
+      213: 2544983333011198797
+    second: mosasaur_spritesheet_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2140
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a11bfbae1f3bd1920800000000000000
+      internalID: 2962721981486575898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 2140
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85f04528d12056660800000000000000
+      internalID: 7378305890280279896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 2140
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32de35e807d039900800000000000000
+      internalID: 689909944993180963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 2140
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cbc275e9126be630800000000000000
+      internalID: 3957364560938322884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 2140
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60fb878435793cd20800000000000000
+      internalID: 3297645736119287558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 2140
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927fb4ca384b04310800000000000000
+      internalID: 1387307162854487849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1605
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb79b85468fbb7e0800000000000000
+      internalID: -1748530920434336792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 1605
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5809f21891fdd5a0800000000000000
+      internalID: -6494769452142753702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1605
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6750a7a281abf6e70800000000000000
+      internalID: 9110705184148424054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 1605
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38ea59b8c82775ab0800000000000000
+      internalID: -5019417311718297981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1605
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 626f30807c35dd220800000000000000
+      internalID: 2512256281440679462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 1605
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a79c41d1247335920800000000000000
+      internalID: 2977784535717300602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1070
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eb5ea12f7725fdc0800000000000000
+      internalID: -3605932499660809245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 1070
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144b6b815d0592740800000000000000
+      internalID: 5127718526910903361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_14
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1070
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 595fe80e3d808d870800000000000000
+      internalID: 8707719585619441045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_15
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 1070
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5356e7ea43f377770800000000000000
+      internalID: 8608418708240360757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_16
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1070
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb0c1c970c4e8b20800000000000000
+      internalID: 3138529585891380207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_17
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 1070
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9399a697246b9a50800000000000000
+      internalID: 6528922205997863834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 535
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e40e574a4be38f0800000000000000
+      internalID: -558810685302092208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_19
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 535
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74cfa6f066e7a6c0800000000000000
+      internalID: -4132080828959177602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_20
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 535
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d7e56f38bb0e2d30800000000000000
+      internalID: 4408473971207825360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_21
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 535
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661f34e62c2fa02d0800000000000000
+      internalID: -3311567659090054810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_22
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 535
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffd6428b5317074a0800000000000000
+      internalID: -6597648978561176065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_23
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 535
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ded5727492cd89b0800000000000000
+      internalID: -5076187262145405232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mosasaur_spritesheet_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 432
+        height: 535
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6649654f89b0b0d60800000000000000
+      internalID: 7857386726440211558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 437a72e4dbe640142943795704e70dbe
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mosasaur_spritesheet_0: 2962721981486575898
+      mosasaur_spritesheet_1: 7378305890280279896
+      mosasaur_spritesheet_10: 2512256281440679462
+      mosasaur_spritesheet_11: 2977784535717300602
+      mosasaur_spritesheet_12: -3605932499660809245
+      mosasaur_spritesheet_13: 5127718526910903361
+      mosasaur_spritesheet_14: 8707719585619441045
+      mosasaur_spritesheet_15: 8608418708240360757
+      mosasaur_spritesheet_16: 3138529585891380207
+      mosasaur_spritesheet_17: 6528922205997863834
+      mosasaur_spritesheet_18: -558810685302092208
+      mosasaur_spritesheet_19: -4132080828959177602
+      mosasaur_spritesheet_2: 689909944993180963
+      mosasaur_spritesheet_20: 4408473971207825360
+      mosasaur_spritesheet_21: -3311567659090054810
+      mosasaur_spritesheet_22: -6597648978561176065
+      mosasaur_spritesheet_23: -5076187262145405232
+      mosasaur_spritesheet_24: 7857386726440211558
+      mosasaur_spritesheet_3: 3957364560938322884
+      mosasaur_spritesheet_4: 3297645736119287558
+      mosasaur_spritesheet_5: 1387307162854487849
+      mosasaur_spritesheet_6: -1748530920434336792
+      mosasaur_spritesheet_7: -6494769452142753702
+      mosasaur_spritesheet_8: 9110705184148424054
+      mosasaur_spritesheet_9: -5019417311718297981
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

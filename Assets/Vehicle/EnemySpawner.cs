@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 [DisallowMultipleComponent]
 public sealed class EnemySpawner : MonoBehaviour
 {
-    [Tooltip("The whole Obstacle prefab. Enemy cars start driving; stationary obstacles such as tanks stay in place.")]
+    [Tooltip("The whole Obstacle prefab. Enemy cars start driving; other obstacles keep their prefab's physics without driving AI.")]
     [SerializeField] private GameObject enemyPrefab;
     [Tooltip("Optional override. When empty, uses the active vehicle from Stage Controller, including after switching cars.")]
     [SerializeField] private Transform player;

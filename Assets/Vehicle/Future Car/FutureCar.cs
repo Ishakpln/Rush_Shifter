@@ -11,7 +11,7 @@ public class FutureCar : Car
     {
         new ActionDefinition(Action.Gas, KeyCode.W),
         new ActionDefinition(Action.Brake, KeyCode.S),
-        new ActionDefinition(FlightAction.Transform, KeyCode.LeftShift),
+        new ActionDefinition(FlightAction.Transform, KeyCode.Tab),
         new ActionDefinition(FlightAction.Thrust, KeyCode.Space)
     };
 

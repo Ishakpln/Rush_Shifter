@@ -71,14 +71,14 @@ public static class ObstaclePrefabBuilder
     }
 
     private static void BuildProp(string name, Art art, Material material, PhysicsMaterial2D debris, float hp, float mass,
-        float damage, float impulse, float speed, BreakableObstacle.Breakup kind, int count, float friction, bool locked, bool cracks)
+        float damage, float impulse, float speed, BreakableObstacle.Breakup kind, int count, float friction, bool heavyDamping, bool cracks)
     {
         var root = new GameObject(name); root.SetActive(false); root.layer = LayerMask.NameToLayer("Obstacle");
         try
         {
             var body = root.AddComponent<Rigidbody2D>(); body.mass = mass; body.gravityScale = 1;
-            body.linearDamping = locked ? .6f : .2f; body.angularDamping = 3f;
-            body.constraints = locked ? RigidbodyConstraints2D.FreezeRotation : RigidbodyConstraints2D.None;
+            body.linearDamping = heavyDamping ? .6f : .2f; body.angularDamping = 3f;
+            body.constraints = RigidbodyConstraints2D.None;
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous; body.interpolation = RigidbodyInterpolation2D.Interpolate;
             var physics = Physics(name, friction, .02f);
             SpriteRenderer artwork;

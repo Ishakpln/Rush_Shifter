@@ -472,13 +472,15 @@ MonoBehaviour:
   airborneDragTransitionTime: 0.4
   health: 100
   vehicleName: Track Car
+  garageDescription: A car with additional aerodynamic downforce to help keep its
+    wheels against the surface at speed.
   previewSprite: {fileID: 21300000, guid: a38cc90190ae44a45ad9d590767edaf0, type: 3}
   wheels:
   - {fileID: 1301689062981069023}
   - {fileID: 8154938683409675526}
   activeMotors: 0101
   maxMotorTorque: 300
-  maxMotorSpeed: 5000
+  maxMotorSpeed: 4000
   maxReverseMotorSpeed: 1500
   brakeTorque: 1000
   directionChangeSpeed: 10

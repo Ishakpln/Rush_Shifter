@@ -658,20 +658,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2041181e7637ff14693624035f4be7e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DownforceCar
-  maxDurability: 100
+  maxDurability: 40
   durabilityDrainPerSecond: 1
   airborneDragCoefficient: 0.02
   airborneDragSpeedExponent: 2
   airborneDragTransitionTime: 0.4
   health: 100
   vehicleName: Supercar
+  garageDescription: A low-profile road car with wheel drive and aerodynamic downforce.
+    Downforce increases as it gains speed.
   previewSprite: {fileID: 21300000, guid: 72c45d746a25aff4ba71b8305a0d65cd, type: 3}
   wheels:
   - {fileID: 4873936191612102886}
   - {fileID: 2254679658726315598}
   activeMotors: 0101
   maxMotorTorque: 300
-  maxMotorSpeed: 7000
+  maxMotorSpeed: 5000
   maxReverseMotorSpeed: 2000
   brakeTorque: 1000
   directionChangeSpeed: 10

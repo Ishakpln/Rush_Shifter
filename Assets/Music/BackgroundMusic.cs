@@ -41,6 +41,7 @@ public sealed class BackgroundMusic : MonoBehaviour
         source.ignoreListenerPause = true;
         source.bypassReverbZones = true;
 
+#if !UNITY_WEBGL || UNITY_EDITOR
         // This child contains only music: vehicle engines and sound effects stay untouched.
         reverb = child.AddComponent<AudioReverbFilter>();
         reverb.reverbPreset = AudioReverbPreset.User;
@@ -55,6 +56,7 @@ public sealed class BackgroundMusic : MonoBehaviour
         reverb.density = 95f;
         reverb.lfReference = 250f;
         reverb.hfReference = 5000f;
+#endif
         roomMix = inGarage ? 1f : 0f;
         initialized = true;
         ApplyAudio();
@@ -97,6 +99,8 @@ public sealed class BackgroundMusic : MonoBehaviour
     {
         if (source == null) return;
         source.volume = Mathf.Clamp01(musicVolume);
+        // Unity's browser audio backend supports clip playback but not DSP filters.
+        if (reverb == null) return;
         float amount = roomMix * Mathf.Clamp01(garageReverbAmount);
         reverb.decayTime = Mathf.Clamp(garageReverbDecayTime, 0.1f, 20f);
         reverb.reflectionsLevel = Millibels(amount * 0.65f);

@@ -11,7 +11,7 @@ Drag any of these prefabs into a level. Their origin is at the bottom of the art
 
 All four inherit `Obstacle`: they use its health bar, impulse damage and existing rule that other `Obstacle` objects do not damage one another. Their colliders and debris use the existing **Obstacle** layer, so wheels retain the special grip on obstacles. Slow pushing below **Minimum Impact Speed** does not damage them. They are dynamic rigidbodies; powerful vehicles can shove even the heavy props.
 
-Their **Breakable Obstacle** Inspector exposes health, impact thresholds, damage per impulse, fracture count, scatter speed, upward speed, spin, lifetime and crack appearance. Adjust the Rigidbody's mass and each collider's Physics Material to tune resistance. Boulder and concrete rotation is locked while intact; their fragments rotate freely. Pieces retain the original image, carry the obstacle's momentum, collide with terrain, fall under gravity and fade away after 12 seconds.
+Their **Breakable Obstacle** Inspector exposes health, impact thresholds, damage per impulse, fracture count, scatter speed, upward speed, spin, lifetime and crack appearance. Adjust the Rigidbody's mass and each collider's Physics Material to tune resistance. Obstacles allow Z rotation, including intact boulders and concrete barriers; any rotation lock is cleared when an obstacle is enabled. Position constraints remain as configured. Pieces retain the original image, carry the obstacle's momentum, collide with terrain, fall under gravity and fade away after 12 seconds.
 
 Debris colliders follow the current sprite's physics silhouette, clipped to each fragment's cut. Transparent margins do not become solid collision boxes, and replacing artwork or changing its pivot/PPU updates the breakup outline automatically. Meshes and colliders use the same world transform, including flipped, rotated and scaled artwork. Fragment masses share the original obstacle's mass according to their visible physical area.
 
@@ -45,7 +45,12 @@ The four transparent PNGs in `Sprites/` were generated with the built-in image g
 
 Place `Tank/Tank.prefab` on the road, or assign it to an `EnemySpawner`.
 It faces left by default; set the root X scale to positive to face right.
-The hull is stationary, with no driving or wheel motors. Only the barrel pivots.
+The hull has a Dynamic Rigidbody2D with gravity, a mass of 2000, free rotation,
+interpolation and continuous collision detection. It falls onto the road, rests
+against colliders and tilts with slopes. There is no driving AI or wheel motor;
+only the barrel is animated by aiming.
+Damage Per Impulse defaults to 0.01 for the heavy dynamic hull, allowing normal
+placement falls to settle without immediately destroying the tank.
 It inherits obstacle health, collision damage, health bar and destruction behavior,
 so existing player missiles can target and destroy it.
 

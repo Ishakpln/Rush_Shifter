@@ -72,12 +72,14 @@ public class StageController : MonoBehaviour
 
     public void Initialize(TerrainWorkshop owner) { sceneManager = null; workshop = owner; }
     private bool CanDrive => sceneManager != null ? sceneManager.isActiveAndEnabled && sceneManager.IsRunning && !sceneManager.IsPaused
-        : workshop != null && workshop.isActiveAndEnabled && workshop.Ready;
+        : workshop != null && workshop.isActiveAndEnabled && workshop.Ready && !workshop.TestFailed;
 
     public void SetLoadout(GameObject[] slots, IReadOnlyDictionary<Enum, KeyCode>[] bindings)
     {
         ClearVehicle();
-        int count = slots != null ? Mathf.Min(slots.Length, Level.MaxVehicleSlots) : 0;
+        int count = slots != null ? slots.Length : 0;
+        // The workshop's list is a test catalog, not a level loadout.
+        if (workshop == null) count = Mathf.Min(count, Level.MaxVehicleSlots);
         runSlots = new GameObject[count];
         if (count > 0) Array.Copy(slots, runSlots, count);
         slotBindings = bindings;
@@ -131,7 +133,7 @@ public class StageController : MonoBehaviour
         if (!CanDrive || (workshop != null && workshop.EditingFields))
             return;
 
-        for (int i = 0; i < runSlots.Length; i++)
+        for (int i = 0; i < runSlots.Length && i < 10; i++)
         {
             KeyCode number = i == 9 ? KeyCode.Alpha0 : (KeyCode)((int)KeyCode.Alpha1 + i);
             KeyCode keypad = i == 9 ? KeyCode.Keypad0 : (KeyCode)((int)KeyCode.Keypad1 + i);
@@ -219,6 +221,7 @@ public class StageController : MonoBehaviour
         if (!CanDrive || activeTransition != null)
             return false;
 
+        EnsureWorkshopVehicles();
         if (currentVehicle != null && index == currentVehicleIndex)
             return !currentVehicle.IsDepleted;
 
@@ -326,6 +329,22 @@ public class StageController : MonoBehaviour
         }
 
         return true;
+    }
+
+    private void EnsureWorkshopVehicles()
+    {
+        if (workshop == null || workshop.TestVehicles.Count <= runSlots.Length) return;
+        // Append test vehicles without respawning the current vehicle or
+        // resetting existing durability in a running workshop session.
+        int previousCount = runSlots.Length;
+        Array.Resize(ref runSlots, workshop.TestVehicles.Count);
+        Array.Resize(ref slotDurability, runSlots.Length);
+        for (int i = previousCount; i < runSlots.Length; i++)
+        {
+            runSlots[i] = workshop.TestVehicles[i];
+            Vehicle prototype = runSlots[i] != null ? runSlots[i].GetComponent<Vehicle>() : null;
+            slotDurability[i] = prototype != null ? prototype.MaxDurability : 0f;
+        }
     }
 
     private void TrackDurability(Vehicle vehicle, int slot)

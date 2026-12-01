@@ -362,19 +362,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f284bc92268940bf8c84c44f71b9dcc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Submarine
-  maxDurability: 100
+  maxDurability: 300
   durabilityDrainPerSecond: 1
   airborneDragCoefficient: 0.02
   airborneDragSpeedExponent: 2
   airborneDragTransitionTime: 0.4
   health: 100
   vehicleName: Combat Submarine
+  garageDescription: An underwater vehicle with forward and reverse thrust, depth
+    control, and torpedoes.
   previewSprite: {fileID: 21300000, guid: e572d8b44d7614547a140a1e1aba90d2, type: 3}
   body: {fileID: 3587245526267769674}
   landingGear: []
   maxPitchAngle: 15
   maxPitchTorque: 3000
   forwardThrust: 2400
+  reverseThrust: 1200
   verticalSpeed: 3
   verticalResponseTime: 0.35
   depthHoldResponseTime: 0.6
@@ -397,7 +400,7 @@ MonoBehaviour:
     projectile: {fileID: 8065478023131635481, guid: 6430d04e9a88f794396cc2f57e7871e4, type: 3}
     releasePoint: {fileID: 8903877869720745944}
     reloadTime: 1.5
-    durabilityCost: 10
+    durabilityCost: 20
   secondary:
     projectile: {fileID: 0}
     releasePoint: {fileID: 0}

@@ -368,13 +368,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f0b3ba80a4144ed8611bb9c6a24f62d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Helicopter
-  maxDurability: 100
+  maxDurability: 40
   durabilityDrainPerSecond: 1
   airborneDragCoefficient: 0.02
   airborneDragSpeedExponent: 2
   airborneDragTransitionTime: 0.4
   health: 100
   vehicleName: Attack Helicopter
+  garageDescription: A rotor-driven aircraft with hover and pitch controls. It carries
+    missiles and rockets.
   previewSprite: {fileID: 21300000, guid: 70b0ffcf572cc024fb0b4947215b5fd9, type: 3}
   body: {fileID: 1924568726751472279}
   landingGear:
@@ -463,13 +465,13 @@ MonoBehaviour:
   primary:
     projectile: {fileID: 7848151580024795469, guid: 575038a34ab29054f892af056ce907ec, type: 3}
     releasePoint: {fileID: 1834109903604306839}
-    reloadTime: 1
-    durabilityCost: 10
+    reloadTime: 0.7
+    durabilityCost: 1
   secondary:
     projectile: {fileID: 4935752783841692945, guid: b0f972d3a7032cc419214c2c8c733bf6, type: 3}
     releasePoint: {fileID: 6097037407269579892}
-    reloadTime: 0.2
-    durabilityCost: 10
+    reloadTime: 0.1
+    durabilityCost: 0.2
   detectionRange: 85
   lockHalfAngle: 100
 --- !u!1 &3631485110186764270

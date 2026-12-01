@@ -16,13 +16,28 @@ public class Level : MonoBehaviour
     [Header("Finish Line")]
     [SerializeField] private Sprite finishLineSprite;
     [SerializeField, Min(0.05f)] private float finishLineWidth = 0.7f;
+    [Tooltip("World-space trigger height, centered on the Finish marker. Completion also checks horizontal progress at any altitude.")]
+    [SerializeField, Min(12f)] private float finishLineHeight = 2000f;
 
     private void Awake()
     {
-        if (finishLineSprite == null || terrainData == null || terrainData.Finish == null) return;
-        var host = new GameObject("Finish line artwork");
-        host.transform.SetParent(terrainData.Finish.transform, false);
-        host.AddComponent<FinishLineVisual>().Initialize(terrainData.Finish, finishLineSprite, finishLineWidth);
+        if (terrainData == null || terrainData.Finish == null) return;
+        if (terrainData.Finish is BoxCollider2D trigger)
+        {
+            Vector2 size = trigger.size;
+            size.y = Mathf.Max(size.y, finishLineHeight / Mathf.Max(.001f, Mathf.Abs(trigger.transform.lossyScale.y)));
+            trigger.size = size;
+            trigger.offset = new Vector2(trigger.offset.x, 0f);
+        }
+        if (finishLineSprite == null) return;
+        var visual = terrainData.Finish.GetComponentInChildren<FinishLineVisual>(true);
+        if (visual == null)
+        {
+            var host = new GameObject("Finish line artwork");
+            host.transform.SetParent(terrainData.Finish.transform, false);
+            visual = host.AddComponent<FinishLineVisual>();
+        }
+        visual.Initialize(terrainData.Finish, finishLineSprite, finishLineWidth);
     }
 
     public TerrainData Terrain => terrainData;

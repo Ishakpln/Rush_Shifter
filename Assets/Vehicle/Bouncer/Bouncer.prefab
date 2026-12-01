@@ -437,9 +437,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aac0b6aa7960e54f81817c8c2fd9f92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Car
-  maxDurability: 100
+  maxDurability: 60
+  durabilityDrainPerSecond: 1
+  airborneDragCoefficient: 0.02
+  airborneDragSpeedExponent: 2
+  airborneDragTransitionTime: 0.4
   health: 100
   vehicleName: Bouncer
+  garageDescription: A truck with a front wedge. The sloped front can lift and push
+    movable obstacles aside.
   previewSprite: {fileID: -513662145880877888, guid: 4107ecf8cc92a7348802f31963adfa3b, type: 3}
   wheels:
   - {fileID: 1112629364126412779}
@@ -587,6 +593,28 @@ MonoBehaviour:
   volume: 0.9
   responseTime: 0.15
   offThrottleCutoff: 1800
+--- !u!114 &4184282175396223178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3604544671858834555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffd09c51f6334a428904cc74926dc635, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleExhaustSmoke
+  exhausts:
+  - {fileID: 1777478773140991889}
+  smokeMaterial: {fileID: 2100000, guid: e4ae016ded6e42eb8a1741542a23c931, type: 2}
+  smokeColor: {r: 0.09, g: 0.09, b: 0.09, a: 0.65}
+  idleRate: 6
+  throttleRate: 30
+  responseTime: 0.2
+  lifetime: 1.5
+  startSize: 0.14
+  riseSpeed: 1.1
 --- !u!1 &4036936031570080045
 GameObject:
   m_ObjectHideFlags: 0
@@ -1116,6 +1144,37 @@ PolygonCollider2D:
       - {x: 0.2625, y: -1.1875}
       - {x: 0.405, y: -1.1875}
   m_UseDelaunayMesh: 1
+--- !u!1 &7858648260242499199
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1777478773140991889}
+  m_Layer: 0
+  m_Name: Exhaust outlet 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1777478773140991889
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7858648260242499199}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.37833333, y: 1.1416667, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7873623894502367074}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7860086927514731397
 GameObject:
   m_ObjectHideFlags: 0
@@ -1309,56 +1368,3 @@ MonoBehaviour:
   maxTractionForce: 0
   slipSpeed: 0
   isSkidding: 0
---- !u!114 &4184282175396223178
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3604544671858834555}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffd09c51f6334a428904cc74926dc635, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::VehicleExhaustSmoke
-  exhausts:
-  - {fileID: 1777478773140991889}
-  smokeMaterial: {fileID: 2100000, guid: e4ae016ded6e42eb8a1741542a23c931, type: 2}
-  smokeColor: {r: 0.09, g: 0.09, b: 0.09, a: 0.65}
-  idleRate: 6
-  throttleRate: 30
-  responseTime: 0.2
-  lifetime: 1.5
-  startSize: 0.14
-  riseSpeed: 1.1
---- !u!1 &7858648260242499199
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1777478773140991889}
-  m_Layer: 0
-  m_Name: Exhaust outlet 1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1777478773140991889
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7858648260242499199}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.37833333, y: 1.1416667, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7873623894502367074}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

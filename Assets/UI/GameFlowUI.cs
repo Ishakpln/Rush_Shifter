@@ -23,7 +23,6 @@ public partial class GameFlowUI : MonoBehaviour
     [SerializeField] private Font menuFont;
     [SerializeField] private Sprite backButtonSprite;
     [SerializeField] private Sprite startButtonSprite;
-    [SerializeField] private Sprite upgradeButtonSprite;
     [SerializeField] private Sprite leftArrowSprite;
     [SerializeField] private Sprite rightArrowSprite;
     [SerializeField] private Sprite controlsButtonSprite;
@@ -33,6 +32,7 @@ public partial class GameFlowUI : MonoBehaviour
     [SerializeField] private Sprite restartButtonSprite;
     [SerializeField] private Sprite filledStarSprite;
     [SerializeField] private Sprite emptyStarSprite;
+    [SerializeField] private Sprite levelLockSprite;
     [SerializeField] private Shader resultsBlurShader;
 
     private sealed class VehiclePreview
@@ -47,7 +47,7 @@ public partial class GameFlowUI : MonoBehaviour
     private static readonly Color CellColor = new Color(0.045f, 0.055f, 0.06f, 0.75f);
     private static readonly Color Gold = new Color(1f, 0.72f, 0.19f);
     private static readonly KeyCode[] Keys = (KeyCode[])Enum.GetValues(typeof(KeyCode));
-    private const int LevelsPerPage = 15;
+    private const int LevelTileCount = 15;
     private const int VisibleVehicleCells = 7;
     private const int ConfigurationColumns = 4;
     private const int ConfigurationRows = 4;
@@ -70,12 +70,13 @@ public partial class GameFlowUI : MonoBehaviour
 
     private Text timerLabel, resultsTime, bindingMessage, infoTitle, infoBody;
     private Text resultsTitle, lowDurabilityLabel, gameplayMessage;
+    private Text garageVehicleName, garageVehicleDescription;
     private MenuPanelGraphic durabilityFill;
     private MenuPanelGraphic progressFill;
     private Text progressLabel, speedLabel;
     private GameObject resultsStars;
     private VehiclePreview garagePreview, configurationPreview;
-    private Button garageStart, configurationStart, controlsButton, previousPage, nextPage;
+    private Button garageStart, configurationStart, controlsButton;
     private RectTransform levelContainer, slotContainer, gameplaySlots, bindingRows;
     private ScrollRect garageScroll, configurationScroll;
     private GameObject controlsWindow, infoWindow;
@@ -84,7 +85,7 @@ public partial class GameFlowUI : MonoBehaviour
     private RenderTexture resultsBackdrop;
     private Material blurMaterial;
     private Dictionary<Enum, KeyCode> draftBindings;
-    private int selectedVehicleIndex, selectedLevelIndex = -1, levelPage, editingVehicleIndex = -1;
+    private int selectedVehicleIndex, selectedLevelIndex = -1, editingVehicleIndex = -1;
     private Enum waitingForAction;
     private int waitingFrame;
     private BackgroundMusic backgroundMusic;
@@ -180,7 +181,9 @@ public partial class GameFlowUI : MonoBehaviour
 
     public void SelectLevel(int index)
     {
-        if (index < 0 || index >= levels.Length || levels[index] == null) return;
+        // The demo is the only playable entry. Numbered tiles are permanent
+        // UI placeholders, independent of progress or additional level assets.
+        if (index != 0 || levels == null || levels.Length == 0 || levels[0] == null) return;
         selectedLevelIndex = index;
         Level level = SelectedLevel;
         if (!loadouts.TryGetValue(level, out int[] slots) || slots.Length != level.Slots)
@@ -407,6 +410,8 @@ public partial class GameFlowUI : MonoBehaviour
     private void RefreshPreview()
     {
         Vehicle prototype = Prototype(selectedVehicleIndex);
+        garageVehicleName.text = prototype != null ? prototype.DisplayName : string.Empty;
+        garageVehicleDescription.text = prototype != null ? prototype.GarageDescription : string.Empty;
         VehiclePreview preview = CurrentScreen == Screen.Garage ? garagePreview
             : CurrentScreen == Screen.Configuration ? configurationPreview : null;
         livePreview.Show(preview?.Image, prototype, preview?.Shadow, CurrentScreen == Screen.Configuration, preview?.Background);
@@ -469,21 +474,46 @@ public partial class GameFlowUI : MonoBehaviour
     private void RefreshLevels()
     {
         Clear(levelContainer);
-        int pageCount = Mathf.Max(1, Mathf.CeilToInt(levels.Length / (float)LevelsPerPage));
-        levelPage = Mathf.Clamp(levelPage, 0, pageCount - 1);
-        int first = levelPage * LevelsPerPage;
-        for (int i = first; i < Mathf.Min(levels.Length, first + LevelsPerPage); i++)
+        for (int i = 0; i < LevelTileCount; i++)
         {
-            int index = i;
-            int cell = i - first;
-            RectTransform space = MakeRect(levelContainer, "Level cell " + (i + 1),
-                new Rect(0.065f + cell % 5 * 0.185f, 0.70f - cell / 5 * 0.285f, 0.13f, 0.195f));
-            Button button = MakeRoundedButton(space, "Level " + (i + 1), new Rect(0f, 0f, 1f, 1f),
-                new Color(0.95f, 0.95f, 0.95f), (i + 1).ToString(), () => SelectLevel(index), 12f, 2f, 52);
-            button.interactable = levels[i] != null;
+            bool playable = i == 0 && levels != null && levels.Length > 0 && levels[0] != null;
+            string title = i == 0 ? "Demo" : i.ToString();
+            RectTransform space = MakeRect(levelContainer, "Level cell " + title,
+                new Rect(.065f + i % 5 * .185f, .72f - i / 5 * .32f, .13f, .21f));
+            RectTransform card = MakeRect(space, "Card", new Rect(0, 0, 1, 1));
+            var fit = card.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+            fit.aspectRatio = 1.12f;
+            Button button = MakeRoundedButton(card, "Level " + title, new Rect(0, 0, 1, 1),
+                new Color(.95f, .95f, .95f), title, playable ? () => SelectLevel(0) : (UnityEngine.Events.UnityAction)null,
+                14f, 3f, i == 0 ? 52 : 64);
+            if (!playable) button.transition = Selectable.Transition.None;
+            button.interactable = playable;
+            if (i == 0)
+            {
+                button.GetComponentInChildren<Text>().rectTransform.localRotation = Quaternion.Euler(0, 0, 35);
+                // Clip the diagonal ribbon to the same rough paper outline as the card.
+                button.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+                Image ribbon = MakeImage(button.transform, "Free ribbon", new Rect(.15f, .155f, 1.3f, .21f), Color.red);
+                ribbon.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+                ribbon.raycastTarget = false;
+                Text free = MakeText(button.transform, "Free label", new Rect(.58f, .15f, .43f, .22f), "Free", 24, Color.white);
+                free.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+            }
+            if (!playable)
+            {
+                // Fade the paper and number together; keep the overlaid lock clear.
+                var faded = button.gameObject.AddComponent<CanvasGroup>();
+                faded.alpha = .42f;
+                faded.interactable = false;
+                faded.blocksRaycasts = false;
+                Image icon = MakeImage(card, "Permanently locked", new Rect(.53f, .045f, .43f, .47f), Color.white);
+                icon.sprite = levelLockSprite;
+                icon.preserveAspect = true;
+                icon.raycastTarget = false;
+                icon.enabled = levelLockSprite != null;
+            }
         }
-        previousPage.interactable = levelPage > 0;
-        nextPage.interactable = levelPage + 1 < pageCount;
     }
 
     private void BeginKeyCapture(Enum action)
@@ -554,11 +584,15 @@ public partial class GameFlowUI : MonoBehaviour
 
         garagePreview = BuildVehicleView(garage);
         configurationPreview = BuildVehicleView(configuration, true);
-        Button upgrade = MakeImageButton(garage, "Upgrade (not implemented)", new Rect(0.425f, 0.16f, 0.15f, 0.09f), upgradeButtonSprite, "Upgrade", null);
-        upgrade.interactable = false;
-        ColorBlock upgradeColors = upgrade.colors;
-        upgradeColors.disabledColor = Color.white;
-        upgrade.colors = upgradeColors;
+        RectTransform vehicleDetails = MakePanel(garage, "Selected vehicle details", new Rect(.19f, .72f, .62f, .17f),
+            new Color(.045f, .055f, .06f, .78f), 12f).rectTransform;
+        vehicleDetails.GetComponent<Graphic>().raycastTarget = false;
+        garageVehicleName = MakeText(vehicleDetails, "Vehicle name", new Rect(.035f, .66f, .93f, .25f), "", 28, Color.white);
+        garageVehicleDescription = MakeText(vehicleDetails, "Vehicle description", new Rect(.045f, .12f, .91f, .49f),
+            "", 21, Color.white, TextAnchor.MiddleLeft);
+        garageVehicleDescription.fontStyle = FontStyle.Normal;
+        garageVehicleDescription.horizontalOverflow = HorizontalWrapMode.Wrap;
+        garageVehicleDescription.verticalOverflow = VerticalWrapMode.Truncate;
         MakeRoundedButton(garage, "Garage", new Rect(.205f, .165f, .11f, .07f), Color.white, "Garage", OpenGarageSelection, 12f, 4f);
         Button garageBack = MakeImageButton(garage, "Back", BackRect, backButtonSprite, "Back", null);
         garageBack.interactable = false;
@@ -571,12 +605,8 @@ public partial class GameFlowUI : MonoBehaviour
         configurationScroll = BuildConfigurationGrid(configuration);
 
         MakeImageButton(selection, "Back", BackRect, backButtonSprite, "Back", ShowGarage);
-        levelContainer = MakePanel(selection, "Level button container", new Rect(0.14f, 0.105f, 0.69f, 0.75f),
+        levelContainer = MakePanel(selection, "Level button container", new Rect(.1885f, .145f, .623f, .82f),
             new Color(0.32f, 0.33f, 0.33f), 40f, 5f).rectTransform;
-        previousPage = MakeImageButton(selection, "Previous levels", new Rect(0.028f, 0.40f, 0.065f, 0.12f),
-            leftArrowSprite, "<", () => { levelPage--; RefreshLevels(); });
-        nextPage = MakeImageButton(selection, "Next levels", new Rect(0.91f, 0.40f, 0.065f, 0.12f),
-            rightArrowSprite, ">", () => { levelPage++; RefreshLevels(); });
 
         MakeImageButton(configuration, "Back", BackRect, backButtonSprite, "Back", ShowLevelSelection);
         configurationStart = MakeImageButton(configuration, "Start", StartRect, startButtonSprite, "Start", () => StartConfiguredLevel());
@@ -683,7 +713,7 @@ public partial class GameFlowUI : MonoBehaviour
             panel.sprite = null;
             panel.color = new Color(.19f, .23f, .28f);
         }
-        // The preview floor is 15% up this frame, just above the Upgrade/slots row.
+        // The preview floor is 15% up this frame, just above the garage buttons and slots.
         Rect frameRect = new Rect(0.17f, 0.15f, 0.66f, 0.72f);
         RectTransform frame = MakeRect(parent, "Vehicle preview", frameRect);
         RectTransform shadowBounds = MakeRect(frame, "Vehicle shadow bounds", new Rect(0.5f, 0.11f, 0f, 0.07f));

@@ -4,14 +4,16 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public sealed class Submarine : HoverVehicle
 {
-    public enum Action { Rise, Dive, Thrust, FireTorpedo }
+    public enum Action { Rise, Dive, Thrust, FireTorpedo, Reverse }
     private static readonly ActionDefinition[] actions =
     {
         new ActionDefinition(Action.Rise, KeyCode.W), new ActionDefinition(Action.Dive, KeyCode.S),
-        new ActionDefinition(Action.Thrust, KeyCode.Space), new ActionDefinition(Action.FireTorpedo, KeyCode.Mouse0)
+        new ActionDefinition(Action.Thrust, KeyCode.Space), new ActionDefinition(Action.Reverse, KeyCode.LeftControl),
+        new ActionDefinition(Action.FireTorpedo, KeyCode.Mouse0)
     };
     [Header("Underwater Controls")]
     [SerializeField, Min(0f)] private float forwardThrust = 2400f;
+    [SerializeField, Min(0f)] private float reverseThrust = 1200f;
     [SerializeField, Min(0f)] private float verticalSpeed = 3f;
     [SerializeField, Min(0.01f)] private float verticalResponseTime = 0.35f;
     [SerializeField, Min(0.01f)] private float depthHoldResponseTime = 0.6f;
@@ -25,17 +27,19 @@ public sealed class Submarine : HoverVehicle
 
     public override IReadOnlyList<ActionDefinition> AvailableActions => actions;
     public bool IsInWater => Body != null && DynamicWater.IsPointUnderwater(Body.worldCenterOfMass);
-    public bool IsThrusting => isActiveAndEnabled && ControlsEnabled && !IsTransforming && IsInWater && thrustHeld;
+    public bool IsThrusting => ThrustDirection != 0;
     public float HeldDepthY => heldDepthY;
     protected override bool HoverControlsActive => IsInWater;
     protected override int PitchInput => (riseHeld ? 1 : 0) - (diveHeld ? 1 : 0);
-    private bool riseHeld, diveHeld, thrustHeld, holdingDepth;
+    private bool riseHeld, diveHeld, thrustHeld, reverseHeld, holdingDepth;
     private float heldDepthY;
+    private int ThrustDirection => isActiveAndEnabled && ControlsEnabled && !IsTransforming && IsInWater
+        ? (thrustHeld ? 1 : 0) - (reverseHeld ? 1 : 0) : 0;
 
     private void Update()
     {
         riseHeld = IsActionHeld(Action.Rise); diveHeld = IsActionHeld(Action.Dive);
-        thrustHeld = IsActionHeld(Action.Thrust);
+        thrustHeld = IsActionHeld(Action.Thrust); reverseHeld = IsActionHeld(Action.Reverse);
         UpdateSonar();
     }
 
@@ -80,12 +84,14 @@ public sealed class Submarine : HoverVehicle
         foreach (var part in Parts)
             if (IsDynamic(part))
                 part.AddForce(part.mass * (-Physics2D.gravity * part.gravityScale + Vector2.up * acceleration));
-        if (IsThrusting) Body.AddForce(Forward * Mathf.Max(0f, forwardThrust));
+        int thrustDirection = ThrustDirection;
+        if (thrustDirection != 0)
+            Body.AddForce(Forward * (thrustDirection * Mathf.Max(0f, thrustDirection > 0 ? forwardThrust : reverseThrust)));
     }
 
     private void OnDisable()
     {
-        riseHeld = diveHeld = thrustHeld = holdingDepth = false;
+        riseHeld = diveHeld = thrustHeld = reverseHeld = holdingDepth = false;
         if (sonarSource != null) sonarSource.Stop();
         sonarPaused = false;
     }

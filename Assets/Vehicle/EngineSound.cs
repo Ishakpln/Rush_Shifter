@@ -20,6 +20,10 @@ public sealed class EngineSound : MonoBehaviour
     private AudioSource source;
     private AudioClip carrier;
     private volatile EngineSoundMixer mixer;
+    private EngineSoundPlayback browserPlayback;
+#if UNITY_WEBGL && !UNITY_EDITOR
+    private float nextBrowserAudioCheck;
+#endif
     private float volumeMultiplier = 1f;
     private volatile bool transitionMuted;
     private float transitionVolumeMultiplier = 1f;
@@ -46,10 +50,14 @@ public sealed class EngineSound : MonoBehaviour
 
     private void UpdateGain()
     {
+        float gain = isActiveAndEnabled && !transitionMuted && Time.timeScale > 0f
+            ? volume * volumeMultiplier * transitionVolumeMultiplier : 0f;
+        if (browserPlayback != null) browserPlayback.SetGain(gain);
         if (mixer != null)
-            mixer.TargetGain = isActiveAndEnabled && !transitionMuted && Time.timeScale > 0f
-                ? volume * volumeMultiplier * transitionVolumeMultiplier : 0f;
+            mixer.TargetGain = gain;
     }
+
+    public bool Owns(AudioSource audio) => audio == source || (browserPlayback != null && browserPlayback.Owns(audio));
 
     private void Awake()
     {
@@ -62,9 +70,41 @@ public sealed class EngineSound : MonoBehaviour
         source.dopplerLevel = 0f;
         source.pitch = 1f;
         source.volume = 1f;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        InitializeBrowserAudio();
+#else
         AudioSettings.OnAudioConfigurationChanged += OnAudioConfigurationChanged;
         BuildMixer();
+#endif
     }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+    private void InitializeBrowserAudio()
+    {
+        if (browserPlayback != null || Time.unscaledTime < nextBrowserAudioCheck) return;
+        nextBrowserAudioCheck = Time.unscaledTime + .1f;
+        try
+        {
+            if (car == null && boat == null) throw new InvalidOperationException("Engine Sound needs a Car or Boat.");
+            if (samples == null || sampleCycles == null || samples.Length != sampleCycles.Length || samples.Length < 2)
+                throw new InvalidOperationException("Samples changed. Rebuild Engine Loops before playing.");
+            for (int i = 0; i < samples.Length; i++)
+            {
+                AudioClip clip = samples[i];
+                if (clip == null || sampleCycles[i] <= 0)
+                    throw new InvalidOperationException("Assign each prepared engine loop and its cycle count.");
+                if (clip.loadState == AudioDataLoadState.Failed)
+                    throw new InvalidOperationException("Cannot load engine loop " + clip.name + ".");
+                // Browser decoding is asynchronous even with Preload Audio Data.
+                // Loading clips must not permanently disable the vehicle's engine.
+                if (clip.loadState == AudioDataLoadState.Unloaded) clip.LoadAudioData();
+                if (clip.loadState != AudioDataLoadState.Loaded || clip.length <= 0) return;
+            }
+            browserPlayback = new EngineSoundPlayback(source, samples, sampleCycles);
+        }
+        catch (Exception error) { Debug.LogWarning("EngineSound (" + name + "): " + error.Message, this); enabled = false; }
+    }
+#endif
 
     private void BuildMixer()
     {
@@ -100,6 +140,7 @@ public sealed class EngineSound : MonoBehaviour
 
     private void OnEnable()
     {
+        if (browserPlayback != null) { Update(); return; }
         if (mixer == null) return;
         Update();
         source.Play();
@@ -107,6 +148,16 @@ public sealed class EngineSound : MonoBehaviour
 
     private void Update()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (browserPlayback == null) { InitializeBrowserAudio(); if (browserPlayback == null) return; }
+#endif
+        if (browserPlayback != null)
+        {
+            UpdateGain();
+            browserPlayback.Tick(boat != null ? boat.ThrottleFraction : car.MotorSpeedFraction,
+                responseTime, Time.unscaledDeltaTime);
+            return;
+        }
         EngineSoundMixer active = mixer;
         if (active == null) return;
         // Cars follow their driven wheels; boats follow the engine throttle,
@@ -117,12 +168,14 @@ public sealed class EngineSound : MonoBehaviour
         active.OffThrottleCutoff = offThrottleCutoff;
     }
 
+#if !UNITY_WEBGL || UNITY_EDITOR
     private void OnAudioFilterRead(float[] data, int channels)
     {
         EngineSoundMixer active = mixer;
         if (active != null) active.Render(data, channels);
         if (active == null || transitionMuted) Array.Clear(data, 0, data.Length);
     }
+#endif
 
     private void OnAudioConfigurationChanged(bool deviceChanged)
     {
@@ -133,12 +186,14 @@ public sealed class EngineSound : MonoBehaviour
 
     private void OnDisable()
     {
+        if (browserPlayback != null) browserPlayback.Stop();
         if (mixer != null) mixer.TargetGain = 0f;
         if (source != null) source.Stop();
     }
 
     private void OnDestroy()
     {
+        browserPlayback?.Dispose();
         AudioSettings.OnAudioConfigurationChanged -= OnAudioConfigurationChanged;
         if (carrier != null) Destroy(carrier);
     }

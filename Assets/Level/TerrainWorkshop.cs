@@ -39,6 +39,7 @@ public sealed class TerrainWorkshop : MonoBehaviour
     private bool statusIsError;
 
     public bool Ready { get; private set; }
+    public bool TestFailed { get; private set; }
     public bool EditingFields => editingFields;
     public Level SourceLevel => sourceLevel;
     public GameObject SourceTerrain => sourceTerrain;
@@ -48,6 +49,7 @@ public sealed class TerrainWorkshop : MonoBehaviour
     public Material TerrainMaterial => terrainMaterial;
     public Camera ViewCamera => followCamera != null ? followCamera.GetComponent<Camera>() : Camera.main;
     public StageController Stage => stage;
+    public IReadOnlyList<GameObject> TestVehicles => vehicles;
     public string SavePath => savePath;
     public int SelectedIndex => Terrain != null ? Terrain.SelectedChunkIndex : 0;
     public IReadOnlyList<PhysicsPose> PhysicsPoses => physicsPoses;
@@ -104,19 +106,38 @@ public sealed class TerrainWorkshop : MonoBehaviour
             stream.SetTargets(ViewCamera, vehicle.Body.transform);
         Physics2D.SyncTransforms();
         followCamera.SetTarget(vehicle.Body.transform, snap);
-        vehicle.ControlsEnabled = !editingFields;
+        vehicle.ControlsEnabled = !editingFields && !TestFailed;
     }
 
     private void Update()
     {
-        if (stage != null && stage.CurrentVehicle != null) stage.CurrentVehicle.ControlsEnabled = !editingFields;
-        if (Ready && !editingFields && Input.GetKeyDown(KeyCode.R)) stage.RecoverVehicle();
+        if (stage != null && stage.CurrentVehicle != null) stage.CurrentVehicle.ControlsEnabled = !editingFields && !TestFailed;
+        if (Ready && !editingFields && Input.GetKeyDown(KeyCode.R))
+        {
+            if (TestFailed) ResetCar();
+            else stage.RecoverVehicle();
+        }
+    }
+
+    public void FailVehicleTest(string reason)
+    {
+        if (!Ready || TestFailed) return;
+        TestFailed = true;
+        stage.FinishTransformation();
+        if (stage.CurrentVehicle != null) stage.CurrentVehicle.ControlsEnabled = false;
+        Time.timeScale = 0f;
+        Report("Game Over: " + reason + " Press R or Retry test to restart.", true);
     }
 
     public void ResetCar()
     {
         if (!Ready) return;
         ReleaseInput();
+        if (TestFailed) Report("Vehicle test restarted.");
+        TestFailed = false;
+        Time.timeScale = 1f;
+        if (workingLevel != null)
+            foreach (var monster in workingLevel.GetComponentsInChildren<MonsterObstacle>(true)) monster.ResetEncounter();
         int slot = Mathf.Max(0, stage.CurrentVehicleIndex);
         stage.ClearVehicle(); stage.SelectVehicle(slot);
     }
@@ -182,6 +203,11 @@ public sealed class TerrainWorkshop : MonoBehaviour
             GUILayout.Label(status ?? "Preparing terrain..."); GUILayout.EndArea(); return;
         }
         GUILayout.Label(VehicleChunkLabel);
+        if (TestFailed)
+        {
+            GUILayout.Label("Game Over: the test vehicle was caught.");
+            if (GUILayout.Button("Retry test / R")) ResetCar();
+        }
         scroll = GUILayout.BeginScrollView(scroll);
         GUILayout.Label("Build in Play mode. Finish Terrain saves the level before you stop.");
         if (stage != null && !string.IsNullOrEmpty(stage.VisibleMessage)) GUILayout.Label(stage.VisibleMessage);
@@ -223,7 +249,7 @@ public sealed class TerrainWorkshop : MonoBehaviour
             if (GUILayout.Button("Recover Vehicle / R")) stage.RecoverVehicle();
         }
         GUILayout.Space(8);
-        GUILayout.Label("Vehicle slots (number keys also switch)");
+        GUILayout.Label("Test vehicles (keys 1-0 select the first 10)");
         for (int i = 0; i < vehicles.Length; i++)
         {
             if (vehicles[i] == null) continue;

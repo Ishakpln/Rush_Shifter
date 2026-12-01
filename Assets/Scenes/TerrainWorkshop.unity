@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc7b32b9f65145b692ff565f98d0cefc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainWorkshop
-  sourceLevel: {fileID: 3351086530746244535, guid: bf3b7d917bcae0047894acca8b30dad5, type: 3}
+  sourceLevel: {fileID: 3351086530746244535, guid: f4c14aeac1a2dad4c8ee57c88e5eb200, type: 3}
   sourceTerrain: {fileID: 0}
   profile: {fileID: 11400000, guid: a510525f9c0b0044988aef9bd1054a49, type: 2}
   terrainMaterial: {fileID: 0}
@@ -364,6 +364,9 @@ MonoBehaviour:
   car: {fileID: 0}
   offset: {x: 0, y: 1.5}
   smoothTime: 0.4
+  vehicleScreenWidth: 0.3
+  vehicleScreenHeight: 0.45
+  minimumRoadAhead: 6
   velocitySmoothTime: 0.75
   lookAheadTime: 0.25
   maxLookAhead: 2
@@ -388,7 +391,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4393bcc276f24771b951906ab7f01646, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundCamera
   orthographicSize: 0
 --- !u!1 &619394800

@@ -20,9 +20,12 @@ public static class TankObstacleBuilder
         try
         {
             // Faces approaching players from the right-hand side of the track.
-            // This is an immobile emplacement; only the barrel pivot animates.
+            // No driving AI: the hull settles and tilts through ordinary physics.
             root.transform.localScale = new Vector3(-1, 1, 1);
-            var body = root.AddComponent<Rigidbody2D>(); body.bodyType = RigidbodyType2D.Static; body.mass = 2000;
+            var body = root.AddComponent<Rigidbody2D>(); body.bodyType = RigidbodyType2D.Dynamic; body.mass = 2000;
+            body.gravityScale = 1f;
+            body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
             var artwork = new GameObject("Body").AddComponent<SpriteRenderer>(); artwork.transform.SetParent(root.transform, false);
             artwork.sprite = bodyArt; artwork.sharedMaterial = ProjectBuildAssets.Get<Material>("Obstacle materials/ObstacleSprites"); artwork.sortingOrder = 3;
             var pivot = new GameObject("Barrel pivot").transform; pivot.SetParent(root.transform, false);
@@ -42,7 +45,9 @@ public static class TankObstacleBuilder
             data.FindProperty("health").floatValue = 550;
             data.FindProperty("healthBarSize").vector2Value = new Vector2(3, .16f);
             data.FindProperty("minimumImpactImpulse").floatValue = 100;
-            data.FindProperty("damagePerImpulse").floatValue = .06f;
+            // Calibrated for a 2000-mass hull so ordinary placement falls
+            // do not destroy the tank as soon as it touches the road.
+            data.FindProperty("damagePerImpulse").floatValue = .01f;
             data.FindProperty("barrelPivot").objectReferenceValue = pivot; data.FindProperty("muzzle").objectReferenceValue = muzzle;
             data.FindProperty("projectile").objectReferenceValue = shell;
             data.FindProperty("muzzleFlash").objectReferenceValue = ProjectBuildAssets.Get<WarheadExplosion>("Explosions/ExplosionSmall");
@@ -50,7 +55,7 @@ public static class TankObstacleBuilder
             root.SetActive(true); ProjectBuildAssets.SavePrefab(root, "Obstacles/Tank"); AssetDatabase.SaveAssets();
         }
         finally { Object.DestroyImmediate(root); }
-        Debug.Log("TANK BUILT: stationary obstacle, aiming barrel, player-damaging shells, existing explosion and audio assets.");
+        Debug.Log("TANK BUILT: dynamic obstacle with gravity, aiming barrel, player-damaging shells, existing explosion and audio assets.");
     }
 
     private static Vector3 Pixel(float x, float y) => new Vector3((x - 725f) / Ppu, (570f - y - 20f) / Ppu);

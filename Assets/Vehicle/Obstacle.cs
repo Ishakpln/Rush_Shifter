@@ -6,7 +6,14 @@ public class Obstacle : MonoBehaviour
     private static readonly HashSet<Obstacle> activeObstacles = new HashSet<Obstacle>();
     public static IReadOnlyCollection<Obstacle> ActiveObstacles => activeObstacles;
     public Vector2 TargetPosition => mainBody != null ? mainBody.worldCenterOfMass : (Vector2)transform.position;
-    protected virtual void OnEnable() => activeObstacles.Add(this);
+    protected virtual void OnEnable()
+    {
+        activeObstacles.Add(this);
+        foreach (var body in GetComponentsInChildren<Rigidbody2D>(true))
+            if (body.GetComponentInParent<Obstacle>(true) == this &&
+                (body.constraints & RigidbodyConstraints2D.FreezeRotation) != 0)
+                body.constraints &= ~RigidbodyConstraints2D.FreezeRotation;
+    }
     [Tooltip("Starting health; also used as this obstacle's maximum health.")]
     [SerializeField, Min(1f)] protected float health = 100f;
 

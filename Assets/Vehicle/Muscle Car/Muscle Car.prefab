@@ -242,10 +242,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aac0b6aa7960e54f81817c8c2fd9f92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Car
-  maxDurability: 100
+  maxDurability: 160
   durabilityDrainPerSecond: 1
+  airborneDragCoefficient: 0.02
+  airborneDragSpeedExponent: 2
+  airborneDragTransitionTime: 0.4
   health: 100
   vehicleName: Muscle Car
+  garageDescription: An engine-driven road car with conventional suspension and braking.
   previewSprite: {fileID: 2738764042440034004, guid: 7e32a75ed6e1e104aa15b2065bc8ca36, type: 3}
   wheels:
   - {fileID: 7818534728805356341}

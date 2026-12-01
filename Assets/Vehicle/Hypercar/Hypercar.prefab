@@ -179,11 +179,20 @@ MonoBehaviour:
   asphaltSkidVolume: 0.9
   grassRollVolume: 0.15
   snowRollVolume: 0.15
+  skidVolumeMultiplier: 2
+  skidSlipSpeed: 1.5
+  skidSlipRatio: 0.18
+  minimumAudioSpeed: 0.25
+  fullAudioSpeed: 10
   audioFadeTime: 0.2
+  audioNearDistance: 10
+  audioFarDistance: 55
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
   maxTractionForce: 0
+  slipSpeed: 0
+  isSkidding: 0
 --- !u!1 &3136237541868244065
 GameObject:
   m_ObjectHideFlags: 0
@@ -586,11 +595,20 @@ MonoBehaviour:
   asphaltSkidVolume: 0.9
   grassRollVolume: 0.15
   snowRollVolume: 0.15
+  skidVolumeMultiplier: 2
+  skidSlipSpeed: 1.5
+  skidSlipRatio: 0.18
+  minimumAudioSpeed: 0.25
+  fullAudioSpeed: 10
   audioFadeTime: 0.2
+  audioNearDistance: 10
+  audioFarDistance: 55
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
   maxTractionForce: 0
+  slipSpeed: 0
+  isSkidding: 0
 --- !u!1 &7339325098057873812
 GameObject:
   m_ObjectHideFlags: 0
@@ -640,8 +658,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2041181e7637ff14693624035f4be7e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DownforceCar
+  maxDurability: 30
+  durabilityDrainPerSecond: 1
+  airborneDragCoefficient: 0.02
+  airborneDragSpeedExponent: 2
+  airborneDragTransitionTime: 0.4
   health: 100
   vehicleName: Hypercar
+  garageDescription: A road car with aerodynamic downforce for driving at speed on
+    relatively smooth terrain.
   previewSprite: {fileID: 2666845500136164236, guid: e70844e962ec4c94bab28280d32347a5, type: 3}
   wheels:
   - {fileID: 8492011147939583698}

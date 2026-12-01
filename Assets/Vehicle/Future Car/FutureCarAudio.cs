@@ -27,11 +27,13 @@ public sealed class FutureCarAudio : MonoBehaviour
         thrustSound.playOnAwake = false;
         thrustSound.loop = true;
         thrustSound.volume = 0f;
+#if !UNITY_WEBGL || UNITY_EDITOR
         // AudioSource.volume stops at 1. Apply 2x gain on the thrust child only,
         // then halve the source volume so the Inspector value stays linear.
         var gain = thrustSound.GetComponent<ThrustAudioGain>();
         if (gain == null) gain = thrustSound.gameObject.AddComponent<ThrustAudioGain>();
         gain.hideFlags |= HideFlags.HideInInspector;
+#endif
     }
 
     private void OnEnable()
@@ -56,7 +58,12 @@ public sealed class FutureCarAudio : MonoBehaviour
             thrustSound.clip = thrustClip;
             if (thrustClip != null) thrustSound.Play();
         }
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // Browser playback has no audio filter callback, so use source gain directly.
+        thrustSound.volume = Time.timeScale > 0f && car.isActiveAndEnabled ? Mathf.Clamp01(thrustVolume) * flight : 0f;
+#else
         thrustSound.volume = Time.timeScale > 0f && car.isActiveAndEnabled ? Mathf.Clamp(thrustVolume, 0f, 2f) * 0.5f * flight : 0f;
+#endif
         if (Time.deltaTime <= 0f) return;
         float desiredPitch = Mathf.Clamp(normalPitch * (car.IsThrusting ? Mathf.Max(1f, thrustPitchMultiplier) : 1f), -3f, 3f);
         thrustSound.pitch = Mathf.SmoothDamp(thrustSound.pitch, desiredPitch, ref pitchVelocity,

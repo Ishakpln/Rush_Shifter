@@ -433,4 +433,20 @@ MonoBehaviour:
     asset: {fileID: 11400000, guid: 411f359706744a840a0d7131b39d0da0, type: 2}
     outputFolder: {fileID: 102900000, guid: 552970e73a128ad469e1de88e4e896eb, type: 3}
     outputFileName: CoastalAsphalt.asset
+  - id: Monster art/Sheet
+    asset: {fileID: 2800000, guid: d0c580f7dcd3a3b47b8fa4107898801d, type: 3}
+    outputFolder: {fileID: 0}
+    outputFileName: ''
+  - id: Monster audio/Roar
+    asset: {fileID: 8300000, guid: 27850a51f4274c44093ad9b9037375fb, type: 3}
+    outputFolder: {fileID: 0}
+    outputFileName: ''
+  - id: Monster audio/Mouth closing
+    asset: {fileID: 8300000, guid: 2e5d414b528ecca4e8d363ac01a155e6, type: 3}
+    outputFolder: {fileID: 0}
+    outputFileName: ''
+  - id: Obstacles/Monster
+    asset: {fileID: 92002026110221598, guid: 9146d8a66552df440accde00c61af72f, type: 3}
+    outputFolder: {fileID: 102900000, guid: 33c34ac8b18bcba478faf8968ff0a021, type: 3}
+    outputFileName: Monster.prefab
   enginePreparationScript: ArtSource/prepare_engine_sounds.py

@@ -49,13 +49,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aac0b6aa7960e54f81817c8c2fd9f92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Car
-  maxDurability: 100
+  maxDurability: 300
   durabilityDrainPerSecond: 1
   airborneDragCoefficient: 0.02
   airborneDragSpeedExponent: 2
   airborneDragTransitionTime: 0.4
   health: 100
   vehicleName: Family Car
+  garageDescription: A station wagon with conventional wheel drive and braking. Intended
+    for general driving on land.
   previewSprite: {fileID: 0}
   wheels:
   - {fileID: 385910422393069420}

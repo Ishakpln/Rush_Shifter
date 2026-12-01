@@ -128,6 +128,8 @@ public abstract class Vehicle : MonoBehaviour
     [FormerlySerializedAs("displayName")]
     [Tooltip("Name shown in the garage, configuration and vehicle controls.")]
     [SerializeField] private string vehicleName;
+    [Tooltip("Short description shown with the selected vehicle in the garage.")]
+    [SerializeField, TextArea(2, 4)] private string garageDescription;
     [Tooltip("Complete vehicle image for menus and icons. Until assigned, the chassis sprite is used.")]
     [SerializeField] private Sprite previewSprite;
 
@@ -139,6 +141,7 @@ public abstract class Vehicle : MonoBehaviour
     public bool IsTransforming { get; internal set; }
     public string DisplayName => string.IsNullOrWhiteSpace(vehicleName)
         ? name.Replace("(Clone)", "").Trim() : vehicleName;
+    public string GarageDescription => garageDescription ?? string.Empty;
     public Sprite PreviewSprite
     {
         get

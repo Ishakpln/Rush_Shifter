@@ -170,6 +170,7 @@ public sealed class TerrainWorkshopEditor : Editor
 {
     public override void OnInspectorGUI()
     {
+        if (target == null) return;
         DrawDefaultInspector();
         EditorGUILayout.HelpBox("Enter Play mode to build and test. Source Level is optional. Finish Terrain saves only the Level hierarchy, including inactive chunks. Save before stopping Play mode. The dedicated scene contains all current player vehicles.", MessageType.Info);
         var workshop = (TerrainWorkshop)target;

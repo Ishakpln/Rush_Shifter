@@ -21,7 +21,7 @@ public sealed class TerrainDataEditor : Editor
     private void OnDisable() { Undo.undoRedoPerformed -= RefreshChunkPreview; }
     private void RefreshChunkPreview()
     {
-        if (target is TerrainData terrain)
+        if (target is TerrainData terrain && terrain != null)
         {
             terrain.NotifyChunksChanged();
             terrain.RefreshEditorChunkPreviews();
@@ -183,6 +183,7 @@ public sealed class TerrainDataEditor : Editor
 
     public override void OnInspectorGUI()
     {
+        if (target == null) return;
         if (((TerrainData)target).IsChunked) { DrawChunkInspector(); return; }
         serializedObject.Update();
         using (new EditorGUI.DisabledScope(true)) EditorGUILayout.PropertyField(serializedObject.FindProperty("m_Script"));

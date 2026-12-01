@@ -154,6 +154,7 @@ public static class TerrainChunkBuilder
                 if (chunk == null || chunk.Shape == null) continue;
                 var shape = chunk.Shape;
                 Undo.RecordObject(shape, "Repair Terrain Surface Rendering");
+                UseStableFill(shape);
                 if (chunk.SourceProfile != null) shape.spriteShape = RoadProfile(chunk.SourceProfile);
                 Spline spline = shape.spline;
                 for (int i = 1; i < spline.GetPointCount() - 1; i++)
@@ -233,6 +234,7 @@ public static class TerrainChunkBuilder
         // runtime-created controllers otherwise have zero detail and no mesh.
         shape.splineDetail = (int)QualityDetail.High;
         shape.colliderDetail = (int)QualityDetail.High;
+        UseStableFill(shape);
         if (profile == null) profile = terrain.ChunkProfile;
         shape.autoUpdateCollider = false; shape.spriteShape = preserveProfile ? profile : RoadProfile(profile); shape.worldSpaceUVs = true;
         if (terrain.ChunkMaterial != null) go.GetComponent<SpriteShapeRenderer>().sharedMaterials = new[] { terrain.ChunkMaterial, terrain.ChunkMaterial };
@@ -261,6 +263,24 @@ public static class TerrainChunkBuilder
         chunk.SetColliderNeighbors(points[1], points[points.Length - 2]);
         shape.RefreshSpriteShape(); Dirty(shape); Dirty(collider); Dirty(chunk);
         return chunk;
+    }
+
+    public static bool UseStableFill(SpriteShapeController shape)
+    {
+        if (shape == null) return false;
+        using (var data = new SerializedObject(shape))
+        {
+            var tessellation = data.FindProperty("m_UTess2D");
+            if (tessellation == null || !tessellation.boolValue) return false;
+            // Long closed terrain fills can fail the C# job triangulator.
+            // Use Unity's fallback directly; spline and road collisions stay intact.
+            Undo.RecordObject(shape, "Use Stable Terrain Fill");
+            tessellation.boolValue = false;
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+        shape.RefreshSpriteShape();
+        Dirty(shape);
+        return true;
     }
 
     private static SpriteShape RoadProfile(SpriteShape source)

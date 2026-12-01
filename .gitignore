@@ -10,6 +10,13 @@
 /[Rr]ecordings/
 /.utmp/
 
+# Poster drafts and local presentation exports (not Unity project assets)
+/output/
+
+# Unused, empty monster-art staging folder; the actual obstacle is under Assets/Obstacles
+/Assets/VisualFX/Monter/
+/Assets/VisualFX/Monter.meta
+
 # Generated IDE projects and personal settings
 /.vs/
 /.idea/
@@ -57,6 +64,8 @@
 # Unity recovery files and generated Rider integration
 /[Aa]ssets/_Recovery/
 /[Aa]ssets/_Recovery.meta
+/[Aa]ssets/**/_Recovery/
+/[Aa]ssets/**/_Recovery.meta
 /[Aa]ssets/Plugins/Editor/JetBrains*
 /UIElementsSchema/
 /[Aa]ssets/[Ss]ceneDependencyCache*

@@ -1,0 +1,51 @@
+WebGL build and local preview
+
+Unity version: 6000.3.2f1. Install its WebGL Build Support module through Unity Hub.
+
+In Unity, stop Play Mode and choose Tools > Build > Build WebGL.
+The builder uses the enabled scenes in Build Profiles and the existing Project
+Assets catalog in Player Settings > Preloaded Assets. Output is Builds/WebGL.
+Tools > Build > Configure WebGL applies the publishing and audio settings alone.
+
+Serve the build through HTTP or HTTPS; opening index.html as a local file will
+not load WebAssembly correctly. For a local preview, run this from the project:
+
+    python -m http.server 8000 --bind 127.0.0.1 --directory Builds/WebGL
+
+Then open http://127.0.0.1:8000/ in a WebGL 2 capable desktop browser. Click the
+game before testing sound; browsers restrict audio until a user interaction.
+The existing keyboard/mouse controls and control-rebinding menu are retained.
+Touch controls have not been added, so this is a desktop-browser build.
+Future Car's flight toggle defaults to Tab for new control profiles.
+
+Current verification
+
+Script compilation passed after the finish-line changes. The browser engine
+mixer passed ten separate Web Audio signal checks, including rapid RPM changes,
+deceleration, pause/resume, stop/start and a half-second game-frame stall.
+The latest engine-audio and finish-line changes have not been retested in a
+completed WebGL build. Rebuild from the current source before publishing, then
+check engine playback and Demo completion in the browser.
+
+Browser compatibility changes
+
+- Engines use EngineSoundWeb.jslib to keep the existing recordings on fixed,
+  synchronized Web Audio voices. Pitch and gain changes use audio-timeline ramps
+  instead of replacing audible clips at RPM boundaries. Engine loops have a
+  WebGL-only PCM / Decompress On Load override to avoid AAC encoder padding.
+  The plugin shares Unity's audio context and its browser audio unlock. Desktop
+  and Editor playback retain the native OnAudioFilterRead mixer.
+- Future Car thrust uses AudioSource volume directly rather than the native
+  gain filter. Browser thrust gain is limited to AudioSource's maximum of 1.
+- Music uses a WebGL-only Compressed In Memory / AAC import override. Desktop
+  music keeps streaming. The shuffle playlist is shared across platforms.
+- Garage music reverb and the native engine off-throttle DSP filter are bypassed
+  in WebGL because Unity's browser audio backend does not implement those filters.
+- The initial WebAssembly heap is 256 MB, with the existing growth up to 2 GB.
+- Gzip compression and JavaScript decompression fallback are enabled. Fallback
+  permits basic static hosts without special Content-Encoding headers. Correct
+  server headers can still improve loading. Native C/C++ threads remain disabled.
+
+Reference documentation:
+https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/webgl/develop/audio
+https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/webgl/building-distribution/deploying

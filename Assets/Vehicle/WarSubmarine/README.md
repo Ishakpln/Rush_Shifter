@@ -3,13 +3,14 @@
 `WarSubmarine.prefab` uses Submarine with a mass of 160 and hull/sail colliders.
 
 Default controls (rebindable in the garage): W rises, S dives, Space applies
-forward thrust along the hull. Left click fires an underwater homing torpedo.
+forward thrust along the hull, and Left Control applies reverse thrust.
+Holding Space and Left Control together cancels propulsion. Left click fires an underwater homing torpedo.
 W/S also pitch the hull up/down, limited to
 15 degrees, and releasing them returns it to level.
 
 Releasing W/S captures the current world Y position. The depth controller
 brakes vertical movement, then holds that depth. Forward thrust is independent
-of depth control. Tune Forward Thrust, Vertical Speed, response times and
+of depth control. Tune Forward Thrust, Reverse Thrust, Vertical Speed, response times and
 Max Vertical Acceleration in Underwater Controls. Pitch limits/torque are in
 Hover Body.
 

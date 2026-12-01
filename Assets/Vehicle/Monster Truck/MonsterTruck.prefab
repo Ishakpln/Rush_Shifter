@@ -435,10 +435,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aac0b6aa7960e54f81817c8c2fd9f92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Car
-  maxDurability: 100
+  maxDurability: 120
   durabilityDrainPerSecond: 1
+  airborneDragCoefficient: 0.02
+  airborneDragSpeedExponent: 2
+  airborneDragTransitionTime: 0.4
   health: 100
   vehicleName: Monster Truck
+  garageDescription: A truck with large wheels and high motor torque for rough terrain.
   previewSprite: {fileID: -5744033989156091507, guid: 05e7de80f1df6ae4cb242b2bd2d50eb2, type: 3}
   wheels:
   - {fileID: 7539473501663942685}

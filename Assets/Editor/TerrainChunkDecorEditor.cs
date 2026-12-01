@@ -6,6 +6,7 @@ public sealed class TerrainChunkDecorEditor : Editor
 {
     public override void OnInspectorGUI()
     {
+        if (target == null) return;
         serializedObject.Update();
         using (new EditorGUI.DisabledScope(true)) EditorGUILayout.PropertyField(serializedObject.FindProperty("m_Script"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("decor"), true);
@@ -16,7 +17,8 @@ public sealed class TerrainChunkDecorEditor : Editor
         {
             bool rebuild = GUILayout.Button("Regenerate Surface Decor");
             if (changed || rebuild)
-                foreach (TerrainChunk chunk in targets) chunk.RegenerateDecor(true);
+                foreach (TerrainChunk chunk in targets)
+                    if (chunk != null) chunk.RegenerateDecor(true);
         }
         var current = (TerrainChunk)target;
         EditorGUILayout.LabelField("Placed decor", current.DecorRoot != null ? current.DecorRoot.childCount.ToString() : "0");

@@ -48,13 +48,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7b4c4d1358c4059845288f4daa71e71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Plane
-  maxDurability: 300000
+  maxDurability: 30
   durabilityDrainPerSecond: 1
   airborneDragCoefficient: 0
   airborneDragSpeedExponent: 2
   airborneDragTransitionTime: 0.4
   health: 100
   vehicleName: SuperJet
+  garageDescription: A jet aircraft with pitch controls, an afterburner, and air
+    brakes. It carries missiles and bombs.
   previewSprite: {fileID: 0}
   body: {fileID: 1074586765791101364}
   centerOfMass: {x: 0, y: -0.3}
@@ -135,12 +137,12 @@ MonoBehaviour:
     projectile: {fileID: 1897598468105713627, guid: f4e7b6f759248c340bea374eeefa913e, type: 3}
     releasePoint: {fileID: 7318915050498839609}
     reloadTime: 0.2
-    durabilityCost: 10
+    durabilityCost: 1
   secondary:
     projectile: {fileID: 1870969784066125004, guid: 9fdbc7d920209ef458e40104f73d4bff, type: 3}
     releasePoint: {fileID: 7824146426799489592}
     reloadTime: 0.2
-    durabilityCost: 10
+    durabilityCost: 1
   detectionRange: 85
   lockHalfAngle: 100
 --- !u!1 &3712683067011943626
