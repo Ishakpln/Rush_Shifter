@@ -499,12 +499,6 @@ MonoBehaviour:
   vehicle: {fileID: 0}
   stageController: {fileID: 2117000003}
   levels:
-  - {fileID: 5361244091698838025, guid: ff08ded11d13d6642b9fdcd70f9cdb96, type: 3}
-  - {fileID: 1067439070626665688, guid: f5f6ef1565947f443ab11f3c5106a7b2, type: 3}
-  - {fileID: 8036372535948206945, guid: 8ec7d6e29961c274f9bd5d1ad256e9a8, type: 3}
-  - {fileID: 6986715751233118571, guid: 2c0c25199b80edd42ae37bbfec121a3f, type: 3}
-  - {fileID: 3351086530746244535, guid: bf3b7d917bcae0047894acca8b30dad5, type: 3}
-  - {fileID: 7694012092079504386, guid: bb393aebdf97c00428877a8c2fb40c1c, type: 3}
   - {fileID: 3351086530746244535, guid: f4c14aeac1a2dad4c8ee57c88e5eb200, type: 3}
   menuUI: {fileID: 2117000004}
   followCamera: {fileID: 519420033}
@@ -522,21 +516,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageController
   vehicles:
-  - {fileID: 3317582837132556807, guid: 715b610870a7e744d9ff8be8cc094801, type: 3}
-  - {fileID: 7339325098057873812, guid: d8a21298959e94f47876f16bd11a5727, type: 3}
+  - {fileID: 192981857039666676, guid: b9b15c6b87f40254aa69541ea1dae35c, type: 3}
   - {fileID: 6386820411115193899, guid: 4e2b86fa8b83ed6489d6de23e6a3d93e, type: 3}
-  - {fileID: 3604544671858834555, guid: 2d756f22887aa5e43a9c193f10fc5c64, type: 3}
-  - {fileID: 920743039678986919, guid: b8564e0062df9e44e8e588a2a4934481, type: 3}
-  - {fileID: 5502645963251691439, guid: b9c98d5addc59e045afc924bc13e3d97, type: 3}
   - {fileID: 3479035001376620367, guid: 3373f36ba6d455d40a20b9b18b6e6cb5, type: 3}
-  - {fileID: 4990360730636987786, guid: 98ed6151b8850894c9f6d4bd10a2b1bf, type: 3}
-  - {fileID: 4415104058547528721, guid: ff826f3226830fa4d99856561a0a72d9, type: 3}
-  - {fileID: 2519463711806277571, guid: 1e6ca1982ce307a498ffd0a9f5b36561, type: 3}
-  - {fileID: 5363106548875982651, guid: 1b198cbe60708f940a31c609e06c8252, type: 3}
+  - {fileID: 3604544671858834555, guid: 2d756f22887aa5e43a9c193f10fc5c64, type: 3}
+  - {fileID: 5502645963251691439, guid: b9c98d5addc59e045afc924bc13e3d97, type: 3}
   - {fileID: 9100204945676462042, guid: 222eabb52ac77ca42baa0e0fafe92010, type: 3}
   - {fileID: 5614539176672261388, guid: 0396b51af17f9c34f8aa014c216c2196, type: 3}
+  - {fileID: 4990360730636987786, guid: 98ed6151b8850894c9f6d4bd10a2b1bf, type: 3}
+  - {fileID: 4415104058547528721, guid: ff826f3226830fa4d99856561a0a72d9, type: 3}
+  - {fileID: 7339325098057873812, guid: d8a21298959e94f47876f16bd11a5727, type: 3}
+  - {fileID: 920743039678986919, guid: b8564e0062df9e44e8e588a2a4934481, type: 3}
+  - {fileID: 5363106548875982651, guid: 1b198cbe60708f940a31c609e06c8252, type: 3}
+  - {fileID: 2519463711806277571, guid: 1e6ca1982ce307a498ffd0a9f5b36561, type: 3}
   - {fileID: 1899300968747259672, guid: cae0f53cb080fb6428026315641a64f0, type: 3}
-  - {fileID: 192981857039666676, guid: b9b15c6b87f40254aa69541ea1dae35c, type: 3}
   startingVehicleIndex: 0
   animateTransformations: 1
   transitionPrefab: {fileID: 0}

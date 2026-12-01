@@ -249,8 +249,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.52666664}
-  m_Size: {x: 13.533334, y: 1.18}
+  m_Offset: {x: 0.045565072, y: -0.5266666}
+  m_Size: {x: 13.624486, y: 1.1800002}
   m_Direction: 1
 --- !u!60 &7264128934150633463
 PolygonCollider2D:
@@ -298,10 +298,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.44, y: 0.086666666}
-      - {x: -0.17333333, y: 0.7}
-      - {x: 1.7666667, y: 0.7}
-      - {x: 1.9933333, y: 0.086666666}
+    - - {x: -0.0031943917, y: 0.09914664}
+      - {x: 0.35083354, y: 0.612639}
+      - {x: 2.2284322, y: 0.6001589}
+      - {x: 2.5424604, y: 0.04298591}
   m_UseDelaunayMesh: 1
 --- !u!114 &7864160645485820559
 MonoBehaviour:
@@ -368,7 +368,7 @@ MonoBehaviour:
   airborneDragSpeedExponent: 2
   airborneDragTransitionTime: 0.4
   health: 100
-  vehicleName: War Submarine
+  vehicleName: Combat Submarine
   previewSprite: {fileID: 21300000, guid: e572d8b44d7614547a140a1e1aba90d2, type: 3}
   body: {fileID: 3587245526267769674}
   landingGear: []
