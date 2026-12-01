@@ -1,11 +1,14 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 [DisallowMultipleComponent]
 public sealed class BackgroundMusic : MonoBehaviour
 {
-    [FormerlySerializedAs("outsideMonoMusic")]
-    [SerializeField] private AudioClip musicClip;
+    [Tooltip("Songs are shuffled without repeats until every track has played. Null entries and duplicate clips are ignored.")]
+    [SerializeField] private AudioClip[] musicTracks = System.Array.Empty<AudioClip>();
+    // Preserve the single-track assignment in older scenes and prefabs.
+    [FormerlySerializedAs("outsideMonoMusic"), SerializeField, HideInInspector] private AudioClip musicClip;
     [SerializeField, Range(0f, 1f)] private float musicVolume = 0.35f;
     [Tooltip("Real-time seconds to blend the garage reverb in or out. The song keeps playing.")]
     [SerializeField, Min(0f)] private float switchDuration = 0.2f;
@@ -18,18 +21,19 @@ public sealed class BackgroundMusic : MonoBehaviour
     private AudioReverbFilter reverb;
     private bool inGarage, initialized;
     private float roomMix;
+    private readonly List<AudioClip> remainingTracks = new List<AudioClip>();
 
     private void Awake() => inGarage = startInGarage;
 
     private void Start()
     {
-        if (musicClip == null) return;
+        RefillTracks();
+        if (remainingTracks.Count == 0) return;
         var child = new GameObject("Background music");
         child.transform.SetParent(transform, false);
         source = child.AddComponent<AudioSource>();
         source.playOnAwake = false;
-        source.clip = musicClip;
-        source.loop = true;
+        source.loop = false;
         source.spatialBlend = 0f;
         source.dopplerLevel = 0f;
         source.pitch = 1f;
@@ -54,7 +58,7 @@ public sealed class BackgroundMusic : MonoBehaviour
         roomMix = inGarage ? 1f : 0f;
         initialized = true;
         ApplyAudio();
-        source.Play();
+        PlayNextTrack();
     }
 
     public void SetGarage(bool garage) => inGarage = garage;
@@ -64,6 +68,29 @@ public sealed class BackgroundMusic : MonoBehaviour
         roomMix = Mathf.MoveTowards(roomMix, inGarage ? 1f : 0f,
             switchDuration > 0f ? Time.unscaledDeltaTime / switchDuration : 1f);
         ApplyAudio();
+        if (initialized && source != null && !source.isPlaying) PlayNextTrack();
+    }
+
+    private void RefillTracks()
+    {
+        remainingTracks.Clear();
+        if (musicTracks != null)
+            foreach (AudioClip clip in musicTracks)
+                if (clip != null && !remainingTracks.Contains(clip)) remainingTracks.Add(clip);
+        if (remainingTracks.Count == 0 && musicClip != null) remainingTracks.Add(musicClip);
+    }
+
+    private void PlayNextTrack()
+    {
+        if (remainingTracks.Count == 0) RefillTracks();
+        if (remainingTracks.Count == 0) return;
+        int next = Random.Range(0, remainingTracks.Count);
+        // A new shuffle must not start with the previous shuffle's last song.
+        if (remainingTracks.Count > 1 && remainingTracks[next] == source.clip)
+            next = (next + Random.Range(1, remainingTracks.Count)) % remainingTracks.Count;
+        source.clip = remainingTracks[next];
+        remainingTracks.RemoveAt(next);
+        source.Play();
     }
 
     private void ApplyAudio()

@@ -179,11 +179,20 @@ MonoBehaviour:
   asphaltSkidVolume: 0.9
   grassRollVolume: 0.15
   snowRollVolume: 0.15
+  skidVolumeMultiplier: 2
+  skidSlipSpeed: 1.5
+  skidSlipRatio: 0.18
+  minimumAudioSpeed: 0.25
+  fullAudioSpeed: 10
   audioFadeTime: 0.2
+  audioNearDistance: 10
+  audioFarDistance: 55
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
   maxTractionForce: 0
+  slipSpeed: 0
+  isSkidding: 0
 --- !u!1 &1765591249950288195
 GameObject:
   m_ObjectHideFlags: 0
@@ -363,11 +372,20 @@ MonoBehaviour:
   asphaltSkidVolume: 0.9
   grassRollVolume: 0.15
   snowRollVolume: 0.15
+  skidVolumeMultiplier: 2
+  skidSlipSpeed: 1.5
+  skidSlipRatio: 0.18
+  minimumAudioSpeed: 0.25
+  fullAudioSpeed: 10
   audioFadeTime: 0.2
+  audioNearDistance: 10
+  audioFarDistance: 55
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
   maxTractionForce: 0
+  slipSpeed: 0
+  isSkidding: 0
 --- !u!1 &3604544671858834555
 GameObject:
   m_ObjectHideFlags: 0
@@ -380,6 +398,7 @@ GameObject:
   - component: {fileID: 7681417711950284410}
   - component: {fileID: 8033095399904065524}
   - component: {fileID: 3404711209013482137}
+  - component: {fileID: 4184282175396223178}
   m_Layer: 0
   m_Name: Bouncer
   m_TagString: Untagged
@@ -418,7 +437,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aac0b6aa7960e54f81817c8c2fd9f92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Car
-  maxUsability: 0
+  maxDurability: 100
   health: 100
   vehicleName: Bouncer
   previewSprite: {fileID: -513662145880877888, guid: 4107ecf8cc92a7348802f31963adfa3b, type: 3}
@@ -605,6 +624,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3257942841005892781}
+  - {fileID: 1777478773140991889}
   m_Father: {fileID: 75463021921764286}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3910991675023507721
@@ -829,7 +849,7 @@ GameObject:
   - component: {fileID: 3257942841005892781}
   - component: {fileID: 1761509353839423857}
   - component: {fileID: 3585310867296982053}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Wedge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -926,7 +946,7 @@ PolygonCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 55
+    m_Bits: 119
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -1275,8 +1295,70 @@ MonoBehaviour:
   asphaltSkidVolume: 0.9
   grassRollVolume: 0.15
   snowRollVolume: 0.15
+  skidVolumeMultiplier: 2
+  skidSlipSpeed: 1.5
+  skidSlipRatio: 0.18
+  minimumAudioSpeed: 0.25
+  fullAudioSpeed: 10
   audioFadeTime: 0.2
+  audioNearDistance: 10
+  audioFarDistance: 55
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
   maxTractionForce: 0
+  slipSpeed: 0
+  isSkidding: 0
+--- !u!114 &4184282175396223178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3604544671858834555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffd09c51f6334a428904cc74926dc635, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleExhaustSmoke
+  exhausts:
+  - {fileID: 1777478773140991889}
+  smokeMaterial: {fileID: 2100000, guid: e4ae016ded6e42eb8a1741542a23c931, type: 2}
+  smokeColor: {r: 0.09, g: 0.09, b: 0.09, a: 0.65}
+  idleRate: 6
+  throttleRate: 30
+  responseTime: 0.2
+  lifetime: 1.5
+  startSize: 0.14
+  riseSpeed: 1.1
+--- !u!1 &7858648260242499199
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1777478773140991889}
+  m_Layer: 0
+  m_Name: Exhaust outlet 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1777478773140991889
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7858648260242499199}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.37833333, y: 1.1416667, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7873623894502367074}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

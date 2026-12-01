@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 9036740142033345550}
   - component: {fileID: 5877932808821825089}
   - component: {fileID: 87926446000215526}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: FWheel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -179,11 +179,20 @@ MonoBehaviour:
   asphaltSkidVolume: 0.9
   grassRollVolume: 0.15
   snowRollVolume: 0.15
+  skidVolumeMultiplier: 2
+  skidSlipSpeed: 1.5
+  skidSlipRatio: 0.18
+  minimumAudioSpeed: 0.25
+  fullAudioSpeed: 10
   audioFadeTime: 0.2
+  audioNearDistance: 10
+  audioFarDistance: 55
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
   maxTractionForce: 0
+  slipSpeed: 0
+  isSkidding: 0
 --- !u!1 &4683001165635818010
 GameObject:
   m_ObjectHideFlags: 0
@@ -195,7 +204,7 @@ GameObject:
   - component: {fileID: 6399485455522848518}
   - component: {fileID: 253738883613180419}
   - component: {fileID: 3732408299032976130}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: EnemySedan
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -212,7 +221,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
+  m_LocalScale: {x: -0.9, y: 0.9, z: 0.9}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8589543487839988005}
@@ -259,6 +268,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ca12376cbac40bd8a8892ec66236349, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCar
+  health: 100
+  damagePerImpulse: 0.1
+  minimumImpactImpulse: 20
+  minimumImpactSpeed: 2
+  showHealthBar: 1
+  healthBarSize: {x: 2.4, y: 0.16}
+  healthBarOffset: 0.35
+  fullHealthColor: {r: 0.35, g: 1, b: 0.1, a: 1}
+  halfHealthColor: {r: 0.95, g: 1, b: 0.08, a: 1}
+  lowHealthColor: {r: 1, g: 0.12, b: 0.06, a: 1}
+  healthBarBackground: {r: 0.42, g: 0.42, b: 0.42, a: 1}
+  deathThrowVelocity: {x: 1.8, y: 3.6}
+  deathSpin: 300
+  deathDuration: 1.5
+  deathThrowScale: 1.15
   wheels:
   - {fileID: 1654653044540942630}
   - {fileID: 6845340560644134989}
@@ -278,7 +302,7 @@ GameObject:
   - component: {fileID: 6282053947302514311}
   - component: {fileID: 1250664930576417586}
   - component: {fileID: 7869570776263579002}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: BWheel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -444,11 +468,20 @@ MonoBehaviour:
   asphaltSkidVolume: 0.9
   grassRollVolume: 0.15
   snowRollVolume: 0.15
+  skidVolumeMultiplier: 2
+  skidSlipSpeed: 1.5
+  skidSlipRatio: 0.18
+  minimumAudioSpeed: 0.25
+  fullAudioSpeed: 10
   audioFadeTime: 0.2
+  audioNearDistance: 10
+  audioFarDistance: 55
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
   maxTractionForce: 0
+  slipSpeed: 0
+  isSkidding: 0
 --- !u!1 &6261487430833081881
 GameObject:
   m_ObjectHideFlags: 0
@@ -463,7 +496,7 @@ GameObject:
   - component: {fileID: 8041853462827156759}
   - component: {fileID: 1654653044540942630}
   - component: {fileID: 6845340560644134989}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: Chassis
   m_TagString: Untagged
   m_Icon: {fileID: 0}

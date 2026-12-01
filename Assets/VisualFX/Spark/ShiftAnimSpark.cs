@@ -13,6 +13,7 @@ public sealed class ShiftAnimSpark : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private int frame;
     private float elapsed;
+    public bool PlayWhenPaused { get; set; }
 
     private void Awake() => spriteRenderer = GetComponent<SpriteRenderer>();
 
@@ -34,7 +35,7 @@ public sealed class ShiftAnimSpark : MonoBehaviour
     private void Update()
     {
         if (frames == null || frame >= frames.Length) return;
-        elapsed += (Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f) * Mathf.Max(0.01f, playbackSpeed);
+        elapsed += (PlayWhenPaused || Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f) * Mathf.Max(0.01f, playbackSpeed);
         while (elapsed >= Duration(frame))
         {
             elapsed -= Duration(frame);

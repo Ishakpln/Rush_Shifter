@@ -3,6 +3,7 @@ using UnityEngine;
 [ExecuteAlways]
 public class TerrainData : MonoBehaviour
 {
+    public const string SortingLayerName = "Terrain";
     public enum TerrainType
     {
         Grass = 0,
@@ -95,12 +96,22 @@ public class TerrainData : MonoBehaviour
             stream.Preview(SelectedChunk);
     }
 
+    private void OnEnable()
+    {
+        // Assign metadata even on dormant chunks without waking their SpriteShapes.
+        // Existing and legacy terrain then hides the water volume's sides/bottom.
+        foreach (var renderer in GetComponentsInChildren<UnityEngine.U2D.SpriteShapeRenderer>(true))
+            renderer.sortingLayerName = SortingLayerName;
+#if UNITY_EDITOR
+        RefreshEditorChunkPreviews();
+#endif
+    }
+
 #if UNITY_EDITOR
     // Oldest preview is first. This is separate from gameplay streaming so
     // editor visibility never unloads ground needed by a moving vehicle.
     [SerializeField, HideInInspector] private System.Collections.Generic.List<TerrainChunk> editorPreviewChunks = new System.Collections.Generic.List<TerrainChunk>();
 
-    private void OnEnable() { RefreshEditorChunkPreviews(); }
     private void Update() { if (!Application.IsPlaying(gameObject)) RefreshEditorChunkPreviews(); }
 
     public bool IsChunkPreviewEnabled(TerrainChunk chunk) => chunk != null && editorPreviewChunks.Contains(chunk);

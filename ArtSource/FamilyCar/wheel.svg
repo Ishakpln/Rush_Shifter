@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254">
+    <title>Family Car concentric whitewall and chrome turbine wheel</title>
+    <desc>Original vector artwork based on the supplied wagon wheel reference.
+    Forty-eight identical narrow radial vents, polished concentric chrome rings,
+    a smooth domed hubcap, cream whitewall and a road tire. Exact horizontal and
+    vertical symmetry, center 627,627, outer radius 600. No perspective, lettering,
+    logos, fixed brake caliper, exaggerated tread or exterior shadow.</desc>
+    <defs>
+      <radialGradient id="rubber" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="600">
+        <stop offset="0" stop-color="#252526"/><stop offset=".78" stop-color="#29292a"/>
+        <stop offset=".92" stop-color="#2c2c2d"/><stop offset="1" stop-color="#1c1d1e"/>
+      </radialGradient>
+      <radialGradient id="chrome" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="400">
+        <stop offset="0" stop-color="#babcbf"/><stop offset=".86" stop-color="#b3b5b8"/>
+        <stop offset=".90" stop-color="#707478"/><stop offset=".94" stop-color="#e5e6e6"/>
+        <stop offset=".97" stop-color="#f2f2ef"/><stop offset="1" stop-color="#8d9094"/>
+      </radialGradient>
+      <radialGradient id="spoke-face" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="356">
+        <stop offset="0" stop-color="#d6d7d6"/><stop offset=".47" stop-color="#c7c9ca"/>
+        <stop offset=".88" stop-color="#acafb2"/><stop offset="1" stop-color="#d6d7d6"/>
+      </radialGradient>
+      <radialGradient id="hub" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="123">
+        <stop offset="0" stop-color="#d4d7d8"/><stop offset=".70" stop-color="#d0d3d5"/>
+        <stop offset=".84" stop-color="#b6babe"/><stop offset=".93" stop-color="#edf0ef"/>
+        <stop offset="1" stop-color="#a4a8ac"/>
+      </radialGradient>
+      <path id="vent" d="M -5 -157 L -13 -342 Q 0 -348 13 -342 L 5 -157 Z"
+        fill="#282a2c" stroke="#85898d" stroke-width="2" stroke-linejoin="round"/>
+    </defs>
+    <g transform="translate(627 627)">
+      <circle r="600" fill="#101112"/>
+      <circle r="594" fill="url(#rubber)"/>
+      <circle r="510" fill="none" stroke="#303133" stroke-width="3"/>
+      <circle r="480" fill="#111213"/>
+      <circle r="468" fill="#f2e8cd"/>
+      <circle r="457" fill="none" stroke="#f7eed9" stroke-width="3"/>
+      <circle r="425" fill="#111314"/>
+      <circle r="400" fill="url(#chrome)" stroke="#090b0d" stroke-width="5"/>
+      <circle r="389" fill="none" stroke="#f4f5f1" stroke-width="4"/>
+      <circle r="365" fill="#555b60" stroke="#15181b" stroke-width="5"/>
+      <circle r="356" fill="url(#spoke-face)"/>
+      <use href="#vent" transform="rotate(0)"/>
+<use href="#vent" transform="rotate(7.5)"/>
+<use href="#vent" transform="rotate(15)"/>
+<use href="#vent" transform="rotate(22.5)"/>
+<use href="#vent" transform="rotate(30)"/>
+<use href="#vent" transform="rotate(37.5)"/>
+<use href="#vent" transform="rotate(45)"/>
+<use href="#vent" transform="rotate(52.5)"/>
+<use href="#vent" transform="rotate(60)"/>
+<use href="#vent" transform="rotate(67.5)"/>
+<use href="#vent" transform="rotate(75)"/>
+<use href="#vent" transform="rotate(82.5)"/>
+<use href="#vent" transform="rotate(90)"/>
+<use href="#vent" transform="rotate(97.5)"/>
+<use href="#vent" transform="rotate(105)"/>
+<use href="#vent" transform="rotate(112.5)"/>
+<use href="#vent" transform="rotate(120)"/>
+<use href="#vent" transform="rotate(127.5)"/>
+<use href="#vent" transform="rotate(135)"/>
+<use href="#vent" transform="rotate(142.5)"/>
+<use href="#vent" transform="rotate(150)"/>
+<use href="#vent" transform="rotate(157.5)"/>
+<use href="#vent" transform="rotate(165)"/>
+<use href="#vent" transform="rotate(172.5)"/>
+<use href="#vent" transform="rotate(180)"/>
+<use href="#vent" transform="rotate(187.5)"/>
+<use href="#vent" transform="rotate(195)"/>
+<use href="#vent" transform="rotate(202.5)"/>
+<use href="#vent" transform="rotate(210)"/>
+<use href="#vent" transform="rotate(217.5)"/>
+<use href="#vent" transform="rotate(225)"/>
+<use href="#vent" transform="rotate(232.5)"/>
+<use href="#vent" transform="rotate(240)"/>
+<use href="#vent" transform="rotate(247.5)"/>
+<use href="#vent" transform="rotate(255)"/>
+<use href="#vent" transform="rotate(262.5)"/>
+<use href="#vent" transform="rotate(270)"/>
+<use href="#vent" transform="rotate(277.5)"/>
+<use href="#vent" transform="rotate(285)"/>
+<use href="#vent" transform="rotate(292.5)"/>
+<use href="#vent" transform="rotate(300)"/>
+<use href="#vent" transform="rotate(307.5)"/>
+<use href="#vent" transform="rotate(315)"/>
+<use href="#vent" transform="rotate(322.5)"/>
+<use href="#vent" transform="rotate(330)"/>
+<use href="#vent" transform="rotate(337.5)"/>
+<use href="#vent" transform="rotate(345)"/>
+<use href="#vent" transform="rotate(352.5)"/>
+      <circle r="151" fill="#15181b"/>
+      <circle r="143" fill="#d3d5d6" stroke="#eff0ed" stroke-width="4"/>
+      <circle r="132" fill="#747a80" stroke="#1b1e21" stroke-width="4"/>
+      <circle r="123" fill="url(#hub)" stroke="#e5e7e6" stroke-width="3"/>
+    </g></svg>

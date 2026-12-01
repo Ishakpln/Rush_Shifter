@@ -3,7 +3,7 @@ using UnityEngine;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Rigidbody2D))]
-public sealed class EnemyCar : Enemy
+public sealed class EnemyCar : Obstacle
 {
     [Tooltip("Chassis WheelJoint2D components, in the same order as Active Motors.")]
     [SerializeField] private WheelJoint2D[] wheels = Array.Empty<WheelJoint2D>();
@@ -13,8 +13,9 @@ public sealed class EnemyCar : Enemy
 
     public bool IsDriving { get; private set; }
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         ApplyMotors(false);
     }
 
@@ -39,14 +40,19 @@ public sealed class EnemyCar : Enemy
             if (!powered) continue;
 
             JointMotor2D motor = joint.motor;
-            // Same forward direction as Car. The physics solver supplies acceleration.
-            motor.motorSpeed = -Mathf.Max(0f, maxMotorSpeed);
+            // Enemies face left, toward the approaching player. The physics
+            // solver supplies acceleration from torque and tire traction.
+            motor.motorSpeed = Mathf.Max(0f, maxMotorSpeed);
             motor.maxMotorTorque = Mathf.Max(0f, maxMotorTorque);
             joint.motor = motor;
         }
     }
 
-    private void OnDisable() => ApplyMotors(false);
+    protected override void OnDisable()
+    {
+        ApplyMotors(false);
+        base.OnDisable();
+    }
 
     private void OnValidate()
     {

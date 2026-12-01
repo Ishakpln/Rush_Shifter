@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: terrain
   m_EditorClassIdentifier: 
   m_Angles:
-  - m_Start: -174
-    m_End: 177
+  - m_Start: -89.99
+    m_End: 89.99
     m_Order: 0
     m_Sprites:
     - {fileID: 21300000, guid: 0eb39a40f65002c49aa1d9b317ac256a, type: 3}
@@ -46,4 +46,4 @@ MonoBehaviour:
     m_Sprites:
     - {fileID: 0}
   m_FillOffset: -0.232
-  m_UseSpriteBorders: 1
+  m_UseSpriteBorders: 0

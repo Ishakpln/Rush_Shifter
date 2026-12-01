@@ -1,0 +1,1092 @@
+fileFormatVersion: 2
+guid: 9aa3b7cca5627ee4a87a778d0b8fbe0a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -939382127267527692
+    second: blade spinnin around_0
+  - first:
+      213: 665231853027413904
+    second: blade spinnin around_1
+  - first:
+      213: 5361528705006072602
+    second: blade spinnin around_2
+  - first:
+      213: 1099998819428178355
+    second: blade spinnin around_3
+  - first:
+      213: -6910248857383999756
+    second: blade spinnin around_4
+  - first:
+      213: 1686660153598412882
+    second: blade spinnin around_5
+  - first:
+      213: -348673601130844868
+    second: blade spinnin around_6
+  - first:
+      213: -4932229923302480006
+    second: blade spinnin around_7
+  - first:
+      213: -5557637141625997320
+    second: blade spinnin around_8
+  - first:
+      213: 6139824674942700435
+    second: blade spinnin around_9
+  - first:
+      213: -6236065854164201304
+    second: blade spinnin around_10
+  - first:
+      213: -8268634787091493485
+    second: blade spinnin around_11
+  - first:
+      213: -7380496882516082327
+    second: blade spinnin around_12
+  - first:
+      213: -3404899875636558544
+    second: blade spinnin around_13
+  - first:
+      213: -7876359897609227322
+    second: blade spinnin around_14
+  - first:
+      213: -3035412773631817017
+    second: blade spinnin around_15
+  - first:
+      213: -3550916080387624541
+    second: blade spinnin around_16
+  - first:
+      213: 1943430040558925960
+    second: blade spinnin around_17
+  - first:
+      213: 883865757924023944
+    second: blade spinnin around_18
+  - first:
+      213: -581421102233112072
+    second: blade spinnin around_19
+  - first:
+      213: 3029630632691844893
+    second: blade spinnin around_20
+  - first:
+      213: -4524438879412414295
+    second: blade spinnin around_21
+  - first:
+      213: 8377767066292559439
+    second: blade spinnin around_22
+  - first:
+      213: -3257608220746304252
+    second: blade spinnin around_23
+  - first:
+      213: -6535838998317665100
+    second: blade spinnin around_24
+  - first:
+      213: -8961188359171444491
+    second: blade spinnin around_25
+  - first:
+      213: -2358180419796629946
+    second: blade spinnin around_26
+  - first:
+      213: -8506116868930501323
+    second: blade spinnin around_27
+  - first:
+      213: -2107839161209260531
+    second: blade spinnin around_28
+  - first:
+      213: 8861478983162098687
+    second: blade spinnin around_29
+  - first:
+      213: 6259296051542937202
+    second: blade spinnin around_30
+  - first:
+      213: 4466011070506403231
+    second: blade spinnin around_31
+  - first:
+      213: 9120825624378774109
+    second: blade spinnin around_32
+  - first:
+      213: 5162963685685088834
+    second: blade spinnin around_33
+  - first:
+      213: -552305460550647226
+    second: blade spinnin around_34
+  - first:
+      213: -4618228738659544242
+    second: blade spinnin around_35
+  - first:
+      213: 4969868281205014923
+    second: blade spinnin around_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.63189125, y: 0.5345424}
+  spritePixelsToUnits: 1400
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: blade spinnin around_0
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 1573
+        width: 39
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f34edbaee4a6f2f0800000000000000
+      internalID: -939382127267527692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_1
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 1581
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09f49f488d06b3900800000000000000
+      internalID: 665231853027413904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_2
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 1577
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1372fa53f9f76a40800000000000000
+      internalID: 5361528705006072602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_3
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 1569
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b99d55291bf34f00800000000000000
+      internalID: 1099998819428178355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_4
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 1559
+        width: 36
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f6e31ab64dd910a0800000000000000
+      internalID: -6910248857383999756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_5
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 1509
+        width: 67
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2580a003978386710800000000000000
+      internalID: 1686660153598412882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_6
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 1557
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3d2a060533492bf0800000000000000
+      internalID: -348673601130844868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 83
+        width: 987
+        height: 1419
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a77e00f44033d8bb0800000000000000
+      internalID: -4932229923302480006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_8
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 1484
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f77dde177e4fd2b0800000000000000
+      internalID: -5557637141625997320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_9
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 1460
+        width: 50
+        height: 53
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39b432df20a053550800000000000000
+      internalID: 6139824674942700435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_10
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 1507
+        width: 36
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a0999e452b0579a0800000000000000
+      internalID: -6236065854164201304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_11
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 1493
+        width: 34
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d49f16878ef3d80800000000000000
+      internalID: -8268634787091493485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_12
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 1493
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96140cb5035339990800000000000000
+      internalID: -7380496882516082327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_13
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 1495
+        width: 31
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03549e06a9d5fb0d0800000000000000
+      internalID: -3404899875636558544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_14
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 1478
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c3bed3676c81b290800000000000000
+      internalID: -7876359897609227322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_15
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 1498
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ca0ef82a2c00e5d0800000000000000
+      internalID: -3035412773631817017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_16
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 1476
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a1f54173ac98bec0800000000000000
+      internalID: -3550916080387624541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_17
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 1474
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 888765d335378fa10800000000000000
+      internalID: 1943430040558925960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_18
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 1461
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88e5132593f144c00800000000000000
+      internalID: 883865757924023944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_19
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 1173
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f1ba7886906ee7f0800000000000000
+      internalID: -581421102233112072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_20
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 799
+        width: 33
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d174d3e32096b0a20800000000000000
+      internalID: 3029630632691844893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_21
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 551
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a818a88fc6f531c0800000000000000
+      internalID: -4524438879412414295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_22
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 532
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e955d62cec34470800000000000000
+      internalID: 8377767066292559439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_23
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 264
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40536013596aac2d0800000000000000
+      internalID: -3257608220746304252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_24
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 226
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b471243f090c45a0800000000000000
+      internalID: -6535838998317665100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_25
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 224
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f0783e6aa673a380800000000000000
+      internalID: -8961188359171444491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_26
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 215
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6468db1076f064fd0800000000000000
+      internalID: -2358180419796629946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_27
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 208
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 535807966c334f980800000000000000
+      internalID: -8506116868930501323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_28
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 208
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d06f67063737fb2e0800000000000000
+      internalID: -2107839161209260531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_29
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 203
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff377ff5f2c4afa70800000000000000
+      internalID: 8861478983162098687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_30
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 200
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ec830889c7dd650800000000000000
+      internalID: 6259296051542937202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_31
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 190
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f950f7c18657afd30800000000000000
+      internalID: 4466011070506403231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_32
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 186
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d529067c49ea39e70800000000000000
+      internalID: 9120825624378774109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_33
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 190
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24250891e1886a740800000000000000
+      internalID: 5162963685685088834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_34
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 190
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 642ce502c11d558f0800000000000000
+      internalID: -552305460550647226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_35
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 125
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4392bc3e61c8efb0800000000000000
+      internalID: -4618228738659544242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blade spinnin around_36
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 101
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81c4b9ced488f440800000000000000
+      internalID: 4969868281205014923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 1537655665
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      blade spinnin around_0: -939382127267527692
+      blade spinnin around_1: 665231853027413904
+      blade spinnin around_10: -6236065854164201304
+      blade spinnin around_11: -8268634787091493485
+      blade spinnin around_12: -7380496882516082327
+      blade spinnin around_13: -3404899875636558544
+      blade spinnin around_14: -7876359897609227322
+      blade spinnin around_15: -3035412773631817017
+      blade spinnin around_16: -3550916080387624541
+      blade spinnin around_17: 1943430040558925960
+      blade spinnin around_18: 883865757924023944
+      blade spinnin around_19: -581421102233112072
+      blade spinnin around_2: 5361528705006072602
+      blade spinnin around_20: 3029630632691844893
+      blade spinnin around_21: -4524438879412414295
+      blade spinnin around_22: 8377767066292559439
+      blade spinnin around_23: -3257608220746304252
+      blade spinnin around_24: -6535838998317665100
+      blade spinnin around_25: -8961188359171444491
+      blade spinnin around_26: -2358180419796629946
+      blade spinnin around_27: -8506116868930501323
+      blade spinnin around_28: -2107839161209260531
+      blade spinnin around_29: 8861478983162098687
+      blade spinnin around_3: 1099998819428178355
+      blade spinnin around_30: 6259296051542937202
+      blade spinnin around_31: 4466011070506403231
+      blade spinnin around_32: 9120825624378774109
+      blade spinnin around_33: 5162963685685088834
+      blade spinnin around_34: -552305460550647226
+      blade spinnin around_35: -4618228738659544242
+      blade spinnin around_36: 4969868281205014923
+      blade spinnin around_4: -6910248857383999756
+      blade spinnin around_5: 1686660153598412882
+      blade spinnin around_6: -348673601130844868
+      blade spinnin around_7: -4932229923302480006
+      blade spinnin around_8: -5557637141625997320
+      blade spinnin around_9: 6139824674942700435
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

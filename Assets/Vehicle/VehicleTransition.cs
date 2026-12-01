@@ -5,6 +5,12 @@ using UnityEngine;
 /// <summary>One complete vehicle transformation. Put a subclass on an effect prefab.</summary>
 public abstract class VehicleTransition : MonoBehaviour
 {
+    [Header("Animation Timing")]
+    [Tooltip("Total animation length in real-time seconds. Gameplay and garage previews both use this prefab's duration.")]
+    [SerializeField, Min(0.2f)] private float duration = 2f;
+    public float Duration => Mathf.Max(0.2f, duration);
+
+    [Header("Slow Motion and Audio")]
     [Tooltip("World speed during transformation. The animation and its visual effects keep their real-time speed.")]
     [SerializeField, Range(0.01f, 1f)] private float slowMotionScale = 0.2f;
     [Tooltip("Real-time seconds to ease into and out of slow motion. Fits inside the animation, without an ending delay.")]
@@ -21,13 +27,12 @@ public abstract class VehicleTransition : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float electricityVolume = 0.6f;
     [Tooltip("Real-time seconds to fade out the electricity before transformation ends.")]
     [SerializeField, Min(0f)] private float electricityFadeOutDuration = 0.4f;
-    [Tooltip("Plays once at full configured volume after a successful transformation. No fade is applied.")]
-    [SerializeField] private AudioClip afterTransformingSound;
-    [SerializeField, Range(0f, 1f)] private float afterTransformingVolume = 1f;
     protected VehicleTransitionContext Context { get; private set; }
     public Vehicle SourceVehicle => Context?.Source;
     public bool TargetRejected => Context?.TargetRejected == true;
-    protected float AnimationDeltaTime => Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f;
+    public bool IsPreview { get; private set; }
+    protected Camera EffectCamera { get; private set; }
+    protected float AnimationDeltaTime => IsPreview || Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f;
     private bool finished;
     private bool ownsSlowMotion;
     private bool timeWasPaused;
@@ -40,13 +45,29 @@ public abstract class VehicleTransition : MonoBehaviour
     // Called before either vehicle is hidden, so effects may capture their appearance.
     protected virtual void OnBegin() { }
     protected abstract IEnumerator Animate(float duration);
-    protected virtual float AnimationDuration(float duration) => duration;
     protected virtual void OnCleanup() { }
     protected virtual void OnCompleted() { }
+
+    // Menu clones use the same visual animation without owning gameplay time or audio.
+    public bool BeginPreview(Vehicle source, Vehicle target, Camera camera)
+    {
+        IsPreview = true;
+        EffectCamera = camera;
+        return Begin(source, target);
+    }
+
+    protected void PrepareVisual(GameObject visual)
+    {
+        if (!IsPreview) return;
+        foreach (Transform child in visual.GetComponentsInChildren<Transform>(true)) child.gameObject.layer = gameObject.layer;
+        foreach (var bolt in visual.GetComponentsInChildren<ShiftAnimLightning>(true)) bolt.PlayWhenPaused = true;
+        foreach (var spark in visual.GetComponentsInChildren<ShiftAnimSpark>(true)) spark.PlayWhenPaused = true;
+    }
 
     public bool Begin(Vehicle source, Vehicle target)
     {
         if (Context != null || finished) return false;
+        if (!IsPreview) EffectCamera = Camera.main;
         Context = new VehicleTransitionContext(source, target);
         startingSpeed = source.Body.linearVelocity.magnitude;
         try
@@ -65,18 +86,17 @@ public abstract class VehicleTransition : MonoBehaviour
         }
     }
 
-    public IEnumerator Play(float duration)
+    public IEnumerator Play()
     {
         if (Context == null || finished) yield break;
-        duration = Mathf.Max(0.2f, duration);
-        float length = Mathf.Max(0.0001f, AnimationDuration(duration));
+        float length = Duration;
         float elapsed = 0f;
-        IEnumerator animation = Animate(duration);
+        IEnumerator animation = Animate(length);
         try
         {
             while (!finished && Context.Target != null)
             {
-                if (Time.timeScale <= 0f) { timeWasPaused = true; yield return null; continue; }
+                if (!IsPreview && Time.timeScale <= 0f) { timeWasPaused = true; yield return null; continue; }
                 if (timeWasPaused && ownsSlowMotion)
                 {
                     Time.timeScale = appliedTimeScale;
@@ -84,7 +104,7 @@ public abstract class VehicleTransition : MonoBehaviour
                 }
                 timeWasPaused = false;
                 ApplySlowMotion();
-                UpdateBlends(elapsed, length);
+                if (!IsPreview) UpdateBlends(elapsed, length);
                 bool running;
                 try { running = animation.MoveNext(); }
                 catch (Exception error) { Debug.LogException(error, this); break; }
@@ -133,9 +153,8 @@ public abstract class VehicleTransition : MonoBehaviour
             try
             {
                 Context?.Complete();
-                if (completedNormally && !TargetRejected)
+                if (completedNormally && !TargetRejected && !IsPreview)
                 {
-                    VehicleTransitionSound.Play(afterTransformingSound, afterTransformingVolume);
                     OnCompleted();
                 }
             }
@@ -145,7 +164,7 @@ public abstract class VehicleTransition : MonoBehaviour
 
     private void ApplySlowMotion()
     {
-        if (ownsSlowMotion || Time.timeScale <= 0f) return;
+        if (IsPreview || ownsSlowMotion || Time.timeScale <= 0f) return;
         previousTimeScale = Time.timeScale;
         previousFixedDeltaTime = Time.fixedDeltaTime;
         appliedTimeScale = previousTimeScale;

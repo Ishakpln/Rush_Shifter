@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
   - component: {fileID: 519420033}
+  - component: {fileID: 519420034}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -272,6 +273,9 @@ MonoBehaviour:
   car: {fileID: 0}
   offset: {x: 0, y: 1.5}
   smoothTime: 0.4
+  vehicleScreenWidth: 0.3
+  vehicleScreenHeight: 0.45
+  minimumRoadAhead: 6
   velocitySmoothTime: 0.75
   lookAheadTime: 0.25
   maxLookAhead: 2
@@ -286,6 +290,19 @@ MonoBehaviour:
   zoomSmoothTime: 0.8
   groundScreenPadding: 1.5
   groundHeightSmoothTime: 0.6
+--- !u!114 &519420034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4393bcc276f24771b951906ab7f01646, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BackgroundCamera
+  orthographicSize: 0
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -296,7 +313,7 @@ GameObject:
   m_Component:
   - component: {fileID: 619394802}
   - component: {fileID: 619394801}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Global Light 2D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -323,7 +340,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 0000000008c2da7c
+  m_ApplyToSortingLayers: 0000000008c2da7cec083c58
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -486,6 +503,9 @@ MonoBehaviour:
   - {fileID: 1067439070626665688, guid: f5f6ef1565947f443ab11f3c5106a7b2, type: 3}
   - {fileID: 8036372535948206945, guid: 8ec7d6e29961c274f9bd5d1ad256e9a8, type: 3}
   - {fileID: 6986715751233118571, guid: 2c0c25199b80edd42ae37bbfec121a3f, type: 3}
+  - {fileID: 3351086530746244535, guid: bf3b7d917bcae0047894acca8b30dad5, type: 3}
+  - {fileID: 7694012092079504386, guid: bb393aebdf97c00428877a8c2fb40c1c, type: 3}
+  - {fileID: 3351086530746244535, guid: f4c14aeac1a2dad4c8ee57c88e5eb200, type: 3}
   menuUI: {fileID: 2117000004}
   followCamera: {fileID: 519420033}
   spawnOffset: {x: 0, y: 0}
@@ -508,10 +528,18 @@ MonoBehaviour:
   - {fileID: 3604544671858834555, guid: 2d756f22887aa5e43a9c193f10fc5c64, type: 3}
   - {fileID: 920743039678986919, guid: b8564e0062df9e44e8e588a2a4934481, type: 3}
   - {fileID: 5502645963251691439, guid: b9c98d5addc59e045afc924bc13e3d97, type: 3}
+  - {fileID: 3479035001376620367, guid: 3373f36ba6d455d40a20b9b18b6e6cb5, type: 3}
+  - {fileID: 4990360730636987786, guid: 98ed6151b8850894c9f6d4bd10a2b1bf, type: 3}
+  - {fileID: 4415104058547528721, guid: ff826f3226830fa4d99856561a0a72d9, type: 3}
+  - {fileID: 2519463711806277571, guid: 1e6ca1982ce307a498ffd0a9f5b36561, type: 3}
+  - {fileID: 5363106548875982651, guid: 1b198cbe60708f940a31c609e06c8252, type: 3}
+  - {fileID: 9100204945676462042, guid: 222eabb52ac77ca42baa0e0fafe92010, type: 3}
+  - {fileID: 5614539176672261388, guid: 0396b51af17f9c34f8aa014c216c2196, type: 3}
+  - {fileID: 1899300968747259672, guid: cae0f53cb080fb6428026315641a64f0, type: 3}
+  - {fileID: 192981857039666676, guid: b9b15c6b87f40254aa69541ea1dae35c, type: 3}
   startingVehicleIndex: 0
   animateTransformations: 1
   transitionPrefab: {fileID: 0}
-  transformationDuration: 2
 --- !u!114 &2117000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -528,7 +556,6 @@ MonoBehaviour:
   levelSelectionBackground: {fileID: 7705127687563758259, guid: c10f7fed49cd2a54ab2c6f311b8441a6, type: 3}
   configurationBackground: {fileID: 7705127687563758259, guid: c10f7fed49cd2a54ab2c6f311b8441a6, type: 3}
   vehicleShadow: {fileID: 8310683032266107931, guid: 2452e7ff63ca34248987c7c4139ea62c, type: 3}
-  previewReferenceVehicle: {fileID: 8499597542306384277, guid: 715b610870a7e744d9ff8be8cc094801, type: 3}
   menuFont: {fileID: 12800000, guid: 4086ef1d1d9a44e2ad52ab033a659a88, type: 3}
   backButtonSprite: {fileID: 5259354334308999520, guid: 8ae6c24624bbdd447a7ec0b278d02498, type: 3}
   startButtonSprite: {fileID: 4867481717698581517, guid: 94885e9f1e01e8a458a7e1d179070444, type: 3}
@@ -543,6 +570,12 @@ MonoBehaviour:
   filledStarSprite: {fileID: 7809497162449050188, guid: f39838067bf5ae04f8aba98c037e074c, type: 3}
   emptyStarSprite: {fileID: 2581766555314149452, guid: 1ffc9c6683676534d832d48dbcf5aef5, type: 3}
   resultsBlurShader: {fileID: 4800000, guid: 63bd3a210e2a482d8725224f9747e237, type: 3}
+  shiftPreviewFrom: {fileID: 0}
+  shiftPreviewTo: {fileID: 0}
+  shiftPopupScale: 0.75
+  shiftCardWidth: 0.67
+  shiftCardGap: 0.1
+  shiftSelectionColor: {r: 0.22, g: 0.81, b: 1, a: 1}
 --- !u!114 &2117000005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -553,8 +586,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 738fb852048d464bba241b3e5ba96adc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundMusic
+  musicTracks:
+  - {fileID: 8300000, guid: 60c7cd3beff31ef4aa38cec141468185, type: 3}
+  - {fileID: 8300000, guid: c5de1101f0744e5db9d7aa817ad89ee0, type: 3}
+  - {fileID: 8300000, guid: 45c57283167d4addb5d88d0069743cf2, type: 3}
   musicClip: {fileID: 8300000, guid: 60c7cd3beff31ef4aa38cec141468185, type: 3}
   musicVolume: 0.35
   switchDuration: 0.2

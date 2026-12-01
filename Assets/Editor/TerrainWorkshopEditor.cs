@@ -15,7 +15,7 @@ public static class TerrainWorkshopBridge
     {
         if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play mode before opening the Terrain Workshop scene.");
         if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
-            EditorSceneManager.OpenScene("Assets/Scenes/TerrainWorkshop.unity");
+            EditorSceneManager.OpenScene(ProjectBuildAssets.Path("Terrain/Workshop scene"));
     }
 
     private static void Execute(TerrainWorkshop workshop, TerrainWorkshop.Command command)
@@ -117,9 +117,10 @@ public static class TerrainWorkshopBridge
         path = (path ?? "").Replace('\\', '/').Trim();
         if (level == null || level.Terrain == null || level.Terrain.Chunks.Count == 0)
             throw new InvalidOperationException("Add at least one terrain chunk before saving.");
-        if (!path.StartsWith("Assets/Level/", StringComparison.Ordinal) || !path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase) ||
+        string levelFolder = ProjectBuildAssets.Folder("Terrain/Level folder");
+        if (!path.StartsWith(levelFolder + "/", StringComparison.Ordinal) || !path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase) ||
             path.Contains("..") || Path.IsPathRooted(path))
-            throw new ArgumentException("Save inside Assets/Level, for example Assets/Level/lv4/Level.prefab.");
+            throw new ArgumentException("Save a level prefab inside " + levelFolder + ".");
         var directory = Path.GetDirectoryName(path);
         Directory.CreateDirectory(directory); AssetDatabase.Refresh();
         // Restore authored background positions and remove runtime repeat copies.

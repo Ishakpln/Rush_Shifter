@@ -124,7 +124,7 @@ public class Car : Vehicle
         isBrake = IsActionHeld(Action.Brake);
     }
 
-    protected virtual void FixedUpdate()
+    protected override void FixedUpdate()
     {
         if (IsTransforming) return;
         ApplyCenterOfMass();
@@ -191,6 +191,7 @@ public class Car : Vehicle
             ApplyBodyTorque(gas ? maxBodyTorque : -maxBodyTorque);
 
         IsGrounded = hasWheels && !allWheelsAirborne;
+        base.FixedUpdate();
         ApplyAerodynamicDrag();
         ApplyAdditionalForces();
     }

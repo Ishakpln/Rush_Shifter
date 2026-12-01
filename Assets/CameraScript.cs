@@ -8,6 +8,14 @@ public class CameraScript : MonoBehaviour
     [SerializeField] private Vector2 offset = new Vector2(0f, 1.5f);
     [SerializeField, Min(0.01f)] private float smoothTime = 0.4f;
 
+    [Header("Vehicle Size Framing")]
+    [Tooltip("Largest fraction of the view width occupied by the complete vehicle at the default zoom.")]
+    [SerializeField, Range(.15f, .6f)] private float vehicleScreenWidth = .30f;
+    [Tooltip("Largest fraction of the view height occupied by the complete vehicle at the default zoom.")]
+    [SerializeField, Range(.2f, .75f)] private float vehicleScreenHeight = .45f;
+    [Tooltip("Minimum visible road beyond the front or rear of a stationary vehicle, in world units.")]
+    [SerializeField, Min(0f)] private float minimumRoadAhead = 6f;
+
     [Header("Motion Smoothing")]
     [Tooltip("How gradually the camera matches changes in the car's horizontal speed.")]
     [SerializeField, Min(0.01f)] private float velocitySmoothTime = 0.75f;
@@ -31,12 +39,12 @@ public class CameraScript : MonoBehaviour
     [SerializeField, Min(0f)] private float zoomStartSpeed = 10f;
     [Tooltip("Reach the maximum zoom size at this speed.")]
     [SerializeField, Min(0.01f)] private float zoomFullSpeed = 50f;
-    [Tooltip("Maximum orthographic size for both speed and height zoom. The Camera's initial size is the normal view.")]
+    [Tooltip("Maximum zoom size for a small vehicle. Larger vehicles scale this range with their fitted default zoom.")]
     [SerializeField, Min(0.01f)] private float maxZoomSize = 9f;
     [SerializeField, Min(0.01f)] private float zoomSmoothTime = 0.8f;
 
     [Header("Height Zoom")]
-    [Tooltip("Space below the terrain when framing the car and ground together. Zoom remains limited by Max Zoom Size.")]
+    [Tooltip("Space below the terrain when framing the vehicle and ground together. The zoom limit scales with vehicle size.")]
     [SerializeField, Min(0f)] private float groundScreenPadding = 1.5f;
     [Tooltip("How gradually ground framing and height zoom react to cliffs and sudden terrain height changes.")]
     [SerializeField, Min(0.01f)] private float groundHeightSmoothTime = 0.6f;
@@ -48,6 +56,8 @@ public class CameraScript : MonoBehaviour
     private Camera followCamera;
     private Collider2D carCollider;
     private SpriteRenderer carSprite;
+    private Bounds vehicleBounds;
+    private bool hasVehicleBounds;
     private float cameraDepth;
     private float horizontalSpeed;
     private float speedChange;
@@ -102,7 +112,7 @@ public class CameraScript : MonoBehaviour
                 Mathf.Max(0.01f, groundHeightSmoothTime), Mathf.Infinity, deltaTime);
         UpdateSpeedZoom(measuredMovementSpeed, deltaTime);
 
-        float lookAheadLimit = maxLookAhead;
+        float lookAheadLimit = maxLookAhead * Mathf.Max(1f, VehicleZoomSize() / Mathf.Max(.01f, normalZoomSize));
         if (followCamera.orthographic)
             lookAheadLimit = Mathf.Min(lookAheadLimit, followCamera.orthographicSize * followCamera.aspect * 0.4f);
 
@@ -139,6 +149,8 @@ public class CameraScript : MonoBehaviour
         // Swaps keep the existing camera position, speed, and damping state.
         if (snap)
             SnapToTarget();
+        else
+            CacheVehicleBounds();
     }
 
     public void SnapToTarget()
@@ -154,14 +166,18 @@ public class CameraScript : MonoBehaviour
         hasGround = false;
         groundHeightVelocity = 0f;
         recoveringTransitionFraming = false;
-        if (followCamera != null && followCamera.orthographic)
-            followCamera.orthographicSize = normalZoomSize;
         if (car != null)
         {
             carBody = car.GetComponent<Rigidbody2D>();
             carVehicle = car.GetComponentInParent<Vehicle>();
             carCollider = car.GetComponent<Collider2D>();
             carSprite = car.GetComponent<SpriteRenderer>();
+        }
+        CacheVehicleBounds();
+        if (followCamera != null && followCamera.orthographic)
+            followCamera.orthographicSize = VehicleZoomSize();
+        if (car != null)
+        {
             horizontalSpeed = carBody != null ? carBody.linearVelocity.x : 0f;
             verticalSpeed = carBody != null ? carBody.linearVelocity.y : 0f;
             previousCarPosition = car.position;
@@ -180,7 +196,7 @@ public class CameraScript : MonoBehaviour
             GetCarFramingRange(out float lowestCameraY, out float highestCameraY);
             targetY = Mathf.Clamp(targetY, lowestCameraY, highestCameraY);
         }
-        return new Vector3(car.position.x + offset.x + lookAhead, targetY, cameraDepth);
+        return new Vector3(GetCarBounds().center.x + offset.x + lookAhead, targetY, cameraDepth);
     }
 
     private void UpdateGround()
@@ -205,17 +221,20 @@ public class CameraScript : MonoBehaviour
         float startSpeed = Mathf.Max(0f, zoomStartSpeed);
         float fullSpeed = Mathf.Max(startSpeed + 0.01f, zoomFullSpeed);
         float amount = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(startSpeed, fullSpeed, speed));
-        float largestSize = Mathf.Max(normalZoomSize, maxZoomSize);
-        float desiredSize = Mathf.Lerp(normalZoomSize, largestSize, amount);
+        float baseSize = VehicleZoomSize();
+        float largestSize = baseSize * Mathf.Max(1f, maxZoomSize / Mathf.Max(.01f, normalZoomSize));
+        float desiredSize = Mathf.Lerp(baseSize, largestSize, amount);
         if (hasGround && car != null)
         {
             float top = GetCarBounds().max.y;
             float heightSize = (top - groundY + verticalScreenPadding + groundScreenPadding) * 0.5f;
-            desiredSize = Mathf.Clamp(Mathf.Max(desiredSize, heightSize), normalZoomSize, largestSize);
+            desiredSize = Mathf.Clamp(Mathf.Max(desiredSize, heightSize), baseSize, largestSize);
         }
-        followCamera.orthographicSize = Mathf.Clamp(Mathf.SmoothDamp(
+        // Fit changes are targets, not hard clamps: switching either direction
+        // keeps a smooth zoom instead of jumping to the new vehicle's limits.
+        followCamera.orthographicSize = Mathf.Max(normalZoomSize, Mathf.SmoothDamp(
             followCamera.orthographicSize, desiredSize, ref zoomVelocity,
-            Mathf.Max(0.01f, zoomSmoothTime), Mathf.Infinity, deltaTime), normalZoomSize, largestSize);
+            Mathf.Max(0.01f, zoomSmoothTime), Mathf.Infinity, deltaTime));
     }
 
     private void GetCarFramingRange(out float lowestCameraY, out float highestCameraY)
@@ -253,6 +272,15 @@ public class CameraScript : MonoBehaviour
 
     private Bounds GetCarBounds()
     {
+        if (hasVehicleBounds)
+        {
+            Quaternion rotation = car.rotation;
+            var world = new Bounds(car.position + rotation * vehicleBounds.center, Vector3.zero);
+            for (int x = -1; x <= 1; x += 2) for (int y = -1; y <= 1; y += 2)
+                world.Encapsulate(car.position + rotation * (vehicleBounds.center
+                    + Vector3.Scale(vehicleBounds.extents, new Vector3(x, y, 0))));
+            return world;
+        }
         // A suspended rigidbody may have empty collider bounds during a transition.
         // Sprite bounds remain valid while the assembled vehicle's renderers are hidden.
         if (carCollider != null && carCollider.isActiveAndEnabled && (carBody == null || carBody.simulated))
@@ -260,5 +288,49 @@ public class CameraScript : MonoBehaviour
         if (carSprite != null && carSprite.sprite != null)
             return carSprite.bounds;
         return new Bounds(car.position, Vector3.zero);
+    }
+
+    private float VehicleZoomSize()
+    {
+        if (!hasVehicleBounds || followCamera == null || !followCamera.orthographic) return normalZoomSize;
+        float aspect = Mathf.Max(.1f, followCamera.aspect);
+        float widthSize = vehicleBounds.size.x / (2f * aspect * Mathf.Max(.1f, vehicleScreenWidth));
+        float heightSize = vehicleBounds.size.y / (2f * Mathf.Max(.1f, vehicleScreenHeight));
+        float roadSize = (vehicleBounds.extents.x + minimumRoadAhead) / aspect;
+        return Mathf.Max(Mathf.Max(normalZoomSize, widthSize), Mathf.Max(heightSize, roadSize));
+    }
+
+    private void CacheVehicleBounds()
+    {
+        hasVehicleBounds = false;
+        if (car == null) return;
+        // Cache a footprint in chassis axes, in world units. Measuring only on
+        // target changes prevents pitch, wheel spin and effects from pumping zoom.
+        Matrix4x4 frame = Matrix4x4.TRS(car.position, car.rotation, Vector3.one).inverse;
+        Transform root = carVehicle != null ? carVehicle.transform : car;
+        void Include(Vector3 point)
+        {
+            point = frame.MultiplyPoint3x4(point);
+            if (!hasVehicleBounds) { vehicleBounds = new Bounds(point, Vector3.zero); hasVehicleBounds = true; }
+            else vehicleBounds.Encapsulate(point);
+        }
+        foreach (var collider in root.GetComponentsInChildren<Collider2D>())
+        {
+            if (!collider.enabled || collider.isTrigger) continue;
+            void Vertex(Vector2 p) => Include(collider.transform.TransformPoint(p + collider.offset));
+            if (collider is PolygonCollider2D polygon)
+                for (int path = 0; path < polygon.pathCount; path++) foreach (Vector2 p in polygon.GetPath(path)) Vertex(p);
+            else if (collider is CircleCollider2D circle)
+                for (int i = 0; i < 32; i++) Vertex(new Vector2(Mathf.Cos(i * Mathf.PI / 16), Mathf.Sin(i * Mathf.PI / 16)) * circle.radius);
+            else if (collider is BoxCollider2D box)
+                for (int x = -1; x <= 1; x += 2) for (int y = -1; y <= 1; y += 2) Vertex(Vector2.Scale(box.size, new Vector2(x, y)) * .5f);
+            else if (collider is CapsuleCollider2D capsule)
+                for (int x = -1; x <= 1; x += 2) for (int y = -1; y <= 1; y += 2) Vertex(Vector2.Scale(capsule.size, new Vector2(x, y)) * .5f);
+            else if (collider is EdgeCollider2D edge)
+                foreach (Vector2 p in edge.points) Vertex(p);
+        }
+        if (!hasVehicleBounds && carSprite != null && carSprite.sprite != null)
+            foreach (var p in carSprite.sprite.vertices) Include(carSprite.transform.TransformPoint(new Vector3(
+                carSprite.flipX ? -p.x : p.x, carSprite.flipY ? -p.y : p.y)));
     }
 }

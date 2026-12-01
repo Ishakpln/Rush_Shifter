@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 [DisallowMultipleComponent]
 public sealed class EnemySpawner : MonoBehaviour
 {
-    [Tooltip("The whole enemy prefab, including chassis and wheels.")]
+    [Tooltip("The whole Obstacle prefab. Enemy cars start driving; stationary obstacles such as tanks stay in place.")]
     [SerializeField] private GameObject enemyPrefab;
     [Tooltip("Optional override. When empty, uses the active vehicle from Stage Controller, including after switching cars.")]
     [SerializeField] private Transform player;
@@ -40,9 +40,9 @@ public sealed class EnemySpawner : MonoBehaviour
         if ((position - (Vector2)transform.position).sqrMagnitude > radius * radius) return;
 
         hasSpawned = true;
-        if (enemyPrefab.GetComponentInChildren<EnemyCar>(true) == null)
+        if (enemyPrefab.GetComponentInChildren<Obstacle>(true) == null)
         {
-            Debug.LogError("Enemy Prefab needs an EnemyCar component.", this);
+            Debug.LogError("Enemy Prefab needs an Obstacle component.", this);
             return;
         }
         // Activate support before physics can take its first step on the new car.
@@ -54,7 +54,10 @@ public sealed class EnemySpawner : MonoBehaviour
         instance.SetActive(true);
         if (streaming != null) streaming.RegisterActor(instance);
         Physics2D.SyncTransforms();
-        instance.GetComponentInChildren<EnemyCar>(true).StartDriving();
+        var car = instance.GetComponentInChildren<EnemyCar>(true);
+        if (car != null) car.StartDriving();
+        var tank = instance.GetComponentInChildren<TankObstacle>(true);
+        if (tank != null) tank.SetPlayer(player != null ? player : null);
     }
 
     private void OnDisable()

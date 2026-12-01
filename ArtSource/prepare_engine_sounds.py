@@ -57,7 +57,10 @@ def estimate_period(signal, rate):
     stable -= stable.mean()
     ac = fftconvolve(stable, stable[::-1], mode='full')[len(stable)-1:]
     energy = np.r_[0., np.cumsum(stable * stable)]
-    lags = np.arange(200, min(12000, len(stable)//3))
+    # Slow idle recordings can contain a longer complete pattern (for example,
+    # 0.5 seconds) even when individual firing pulses repeat more frequently.
+    # Search up to one second instead of rejecting anything over 12000 frames.
+    lags = np.arange(200, min(rate, len(stable)//3))
     score = ac[lags] / np.sqrt((energy[-1] - energy[lags]) * energy[len(stable)-lags])
     peaks, _ = find_peaks(score)
     good = [i for i in peaks if score[i] > .97]
@@ -120,9 +123,12 @@ def prepare(folder, sources=None):
                 raise ValueError(f'{source}: expected PCM16 WAV')
             raw = np.frombuffer(reader.readframes(reader.getnframes()), dtype='<i2').reshape(-1, channels).astype(np.float64) / 32768
         mono = raw.mean(axis=1)
-        period = estimate_period(mono, rate)
-        steady_start, steady_end = steady_region(raw, period, rate)
-        period = estimate_period(mono[steady_start:steady_end], rate)
+        try:
+            period = estimate_period(mono, rate)
+            steady_start, steady_end = steady_region(raw, period, rate)
+            period = estimate_period(mono[steady_start:steady_end], rate)
+        except ValueError as error:
+            raise ValueError(f'{source.name}: {error}') from error
         start = steady_start + min(rate * .15, (steady_end - steady_start) * .1)
         # Reserve one extra pattern for phase alignment without entering the tail.
         cycles = int(min(rate * 1.5, steady_end - start - period) // period)

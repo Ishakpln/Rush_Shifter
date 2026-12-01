@@ -19,6 +19,7 @@ public sealed class ShiftAnimLightning : MonoBehaviour
     private bool hasEndpoints, visible = true;
     private int frame;
     private float elapsed;
+    public bool PlayWhenPaused { get; set; }
     private Color originalColor;
     private float originalGlow;
     private MaterialPropertyBlock properties;
@@ -44,7 +45,7 @@ public sealed class ShiftAnimLightning : MonoBehaviour
     private void LateUpdate()
     {
         float period = Mathf.Max(0.01f, lightningPeriod);
-        elapsed += Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f;
+        elapsed += PlayWhenPaused || Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f;
         if (lightningSprites != null && lightningSprites.Length > 0 && elapsed >= period)
         {
             elapsed %= period;

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4090818811847874316}
   - component: {fileID: 8972375634569993356}
   - component: {fileID: 984881437060297532}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: Chassis
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -222,7 +222,7 @@ GameObject:
   - component: {fileID: 8012899539195833385}
   - component: {fileID: 4476859289584361958}
   - component: {fileID: 151117466425810182}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: FWheel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -388,11 +388,20 @@ MonoBehaviour:
   asphaltSkidVolume: 0.9
   grassRollVolume: 0.15
   snowRollVolume: 0.15
+  skidVolumeMultiplier: 2
+  skidSlipSpeed: 1.5
+  skidSlipRatio: 0.18
+  minimumAudioSpeed: 0.25
+  fullAudioSpeed: 10
   audioFadeTime: 0.2
+  audioNearDistance: 10
+  audioFarDistance: 55
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
   maxTractionForce: 0
+  slipSpeed: 0
+  isSkidding: 0
 --- !u!1 &4633512877306534103
 GameObject:
   m_ObjectHideFlags: 0
@@ -406,7 +415,7 @@ GameObject:
   - component: {fileID: 6100621626199725594}
   - component: {fileID: 3365455863497423013}
   - component: {fileID: 8768453866294105340}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: BWheel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -572,11 +581,20 @@ MonoBehaviour:
   asphaltSkidVolume: 0.9
   grassRollVolume: 0.15
   snowRollVolume: 0.15
+  skidVolumeMultiplier: 2
+  skidSlipSpeed: 1.5
+  skidSlipRatio: 0.18
+  minimumAudioSpeed: 0.25
+  fullAudioSpeed: 10
   audioFadeTime: 0.2
+  audioNearDistance: 10
+  audioFarDistance: 55
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
   maxTractionForce: 0
+  slipSpeed: 0
+  isSkidding: 0
 --- !u!1 &8151789626635743172
 GameObject:
   m_ObjectHideFlags: 0
@@ -588,7 +606,7 @@ GameObject:
   - component: {fileID: 8788617533282118552}
   - component: {fileID: 7787060833015122072}
   - component: {fileID: 3352072111637761456}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: EnemyCar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -605,7 +623,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -11.31122, y: -0.20643, z: 0}
-  m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
+  m_LocalScale: {x: 0.72, y: 0.72, z: 0.72}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1801783504281465360}
@@ -652,9 +670,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ca12376cbac40bd8a8892ec66236349, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCar
+  health: 100
+  damagePerImpulse: 0.1
+  minimumImpactImpulse: 20
+  minimumImpactSpeed: 2
+  showHealthBar: 1
+  healthBarSize: {x: 2.4, y: 0.16}
+  healthBarOffset: 0.35
+  fullHealthColor: {r: 0.35, g: 1, b: 0.1, a: 1}
+  halfHealthColor: {r: 0.95, g: 1, b: 0.08, a: 1}
+  lowHealthColor: {r: 1, g: 0.12, b: 0.06, a: 1}
+  healthBarBackground: {r: 0.42, g: 0.42, b: 0.42, a: 1}
+  deathThrowVelocity: {x: 1.8, y: 3.6}
+  deathSpin: 300
+  deathDuration: 1.5
+  deathThrowScale: 1.15
   wheels:
   - {fileID: 8972375634569993356}
   - {fileID: 984881437060297532}
-  activeMotors: 0001
+  activeMotors: 0101
   maxMotorSpeed: 500
   maxMotorTorque: 1000

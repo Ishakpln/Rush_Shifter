@@ -257,3 +257,5 @@ MonoBehaviour:
   twoStarTime: 60
   threeStarTime: 30
   slots: 2
+  finishLineSprite: {fileID: 21300000, guid: 8a198787f687444e80049734862809f8, type: 3}
+  finishLineWidth: 0.7

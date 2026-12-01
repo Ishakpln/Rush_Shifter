@@ -64,6 +64,38 @@ public static class TerrainChunkBuilder
         });
     }
 
+    // Author a specific contour while reusing chunk profiles, collider sampling,
+    // seams, streaming registration and marker placement from the workshop.
+    // Points and slopes are in the Terrain Data object's local coordinates.
+    public static TerrainChunk AddAuthoredChunk(TerrainData terrain, IReadOnlyList<Vector3> points,
+        IReadOnlyList<float> slopes, TerrainData.BuildSettings settings, SpriteShape profile)
+    {
+        Validate(terrain, profile);
+        if (points == null || slopes == null || points.Count < 2 || points.Count != slopes.Count || settings == null)
+            throw new ArgumentException("Supply matching road points, slopes and chunk settings.");
+        var nodes = new List<RoadPoint>();
+        for (int i = 0; i < points.Count; i++)
+        {
+            Vector3 p = points[i]; float slope = slopes[i];
+            if (float.IsNaN(p.x) || float.IsNaN(p.y) || float.IsInfinity(p.x) || float.IsInfinity(p.y)
+                || float.IsNaN(slope) || float.IsInfinity(slope) || i > 0 && p.x <= points[i - 1].x)
+                throw new ArgumentException("Road points must be finite and ordered from left to right.");
+            float before = i > 0 ? p.x - points[i - 1].x : points[1].x - p.x;
+            float after = i < points.Count - 1 ? points[i + 1].x - p.x : before;
+            // The incoming/outgoing cap edges close the fill vertically. Handles
+            // on those edges would bow out into the neighboring chunk.
+            nodes.Add(new RoadPoint { position = p, left = i > 0 ? new Vector3(-before, -before * slope) / 3f : Vector3.zero,
+                right = i < points.Count - 1 ? new Vector3(after, after * slope) / 3f : Vector3.zero });
+        }
+        if (terrain.Chunks.Count > 0 && Vector3.Distance(terrain.transform.TransformPoint(points[0]), terrain.Chunks[terrain.Chunks.Count - 1].RoadEnd) > .001f)
+            throw new ArgumentException("An appended contour must meet the existing road endpoint.");
+        return Edit(terrain, "Add Authored Terrain Chunk", () =>
+        {
+            var chunk = CreateChunk(terrain, nodes, Copy(settings), profile, true); terrain.RegisterChunk(chunk);
+            UpdateJoins(terrain, terrain.Chunks.Count - 1); PlaceMarkers(terrain, terrain.Chunks.Count == 1); return chunk;
+        });
+    }
+
     public static void DeleteChunk(TerrainData terrain, int index)
     {
         if (terrain == null || EditorUtility.IsPersistent(terrain) || index < 0 || index >= terrain.Chunks.Count)
@@ -96,6 +128,7 @@ public static class TerrainChunkBuilder
         return Edit(terrain, "Rebuild Terrain Chunk", () =>
         {
             TerrainChunk replacement = CreateChunk(terrain, nodes, settings, profile);
+            replacement.SetDecorEntries(old.DecorEntries);
             replacement.transform.SetSiblingIndex(old.transform.GetSiblingIndex());
             var serialized = new SerializedObject(terrain);
             serialized.Update();
@@ -187,7 +220,7 @@ public static class TerrainChunkBuilder
         sprite = spline.GetSpriteIndex(i), corner = spline.GetCorner(i)
     };
 
-    private static TerrainChunk CreateChunk(TerrainData terrain, List<RoadPoint> nodes, TerrainData.BuildSettings settings, SpriteShape profile = null)
+    private static TerrainChunk CreateChunk(TerrainData terrain, List<RoadPoint> nodes, TerrainData.BuildSettings settings, SpriteShape profile = null, bool preserveProfile = false)
     {
         if (nodes.Count < 2) throw new InvalidOperationException("A chunk needs at least two road points.");
         var go = new GameObject(settings.surface + " " + nodes[0].position.x.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture));
@@ -201,7 +234,7 @@ public static class TerrainChunkBuilder
         shape.splineDetail = (int)QualityDetail.High;
         shape.colliderDetail = (int)QualityDetail.High;
         if (profile == null) profile = terrain.ChunkProfile;
-        shape.autoUpdateCollider = false; shape.spriteShape = RoadProfile(profile); shape.worldSpaceUVs = true;
+        shape.autoUpdateCollider = false; shape.spriteShape = preserveProfile ? profile : RoadProfile(profile); shape.worldSpaceUVs = true;
         if (terrain.ChunkMaterial != null) go.GetComponent<SpriteShapeRenderer>().sharedMaterials = new[] { terrain.ChunkMaterial, terrain.ChunkMaterial };
         Spline spline = shape.spline; spline.Clear(); spline.isOpenEnded = false;
         Vector3 origin = nodes[0].position;
@@ -237,19 +270,25 @@ public static class TerrainChunkBuilder
         bool clipAngles = source.angleRanges.Any(range => range.start < -89.99f || range.end > 89.99f);
         bool alignEdges = source.useSpriteBorders || source.angleRanges
             .SelectMany(range => range.sprites).Any(sprite => sprite != null && !IsRoadSpriteAligned(sprite));
-        if (!clipAngles && !alignEdges) return source;
+        bool removeCorners = source.cornerSprites.Any(corner => corner.sprites.Any(sprite => sprite != null));
+        if (!clipAngles && !alignEdges && !removeCorners) return source;
         string sourcePath = AssetDatabase.GetAssetPath(source);
         if (string.IsNullOrEmpty(sourcePath)) throw new InvalidOperationException("Save the SpriteShape profile as an asset before building chunks.");
-        const string directory = "Assets/Level/ChunkProfiles";
+        string directory = ProjectBuildAssets.Folder("Terrain/Chunk profile cache");
         if (!AssetDatabase.IsValidFolder(directory))
         { Directory.CreateDirectory(directory); AssetDatabase.Refresh(); }
         string key = AssetDatabase.AssetPathToGUID(sourcePath) + "-" + AssetDatabase.GetAssetDependencyHash(sourcePath).ToString().Substring(0, 8);
         // A separate cache name avoids reusing older profiles with centered edges.
-        string path = directory + "/RoadAligned-" + key + ".asset";
+        string path = directory + "/RoadTopOnly-" + key + ".asset";
         SpriteShape existing = AssetDatabase.LoadAssetAtPath<SpriteShape>(path);
         if (existing != null) return existing;
         SpriteShape copy = UnityEngine.Object.Instantiate(source); copy.name = source.name + " (Chunk Road)";
         copy.useSpriteBorders = false;
+        foreach (var corner in copy.cornerSprites)
+        {
+            corner.sprites.Clear();
+            corner.sprites.Add(null);
+        }
         copy.angleRanges.Clear();
         var alignedSprites = new Dictionary<Sprite, Sprite>();
         foreach (var range in source.angleRanges)

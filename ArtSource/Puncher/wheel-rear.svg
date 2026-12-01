@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+      width="1254" height="1254" viewBox="0 0 1254 1254">
+      <title>Puncher rear wheel</title>
+      <desc>Original orthographic truck wheel: ten steel-rim vents, ten lug nuts,
+      white rim and twenty shallow tire teeth. Tooth tips fit the original radius 600.
+      Concentric illustrated shading;
+      reflection symmetry in both axes, no perspective, text or exterior shadow.</desc>
+      <defs>
+        <radialGradient id="tire" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="600"><stop offset="0" stop-color="#24282d"/><stop offset="0.65" stop-color="#24282d"/><stop offset="0.8" stop-color="#30353a"/><stop offset="0.94" stop-color="#292e33"/><stop offset="1" stop-color="#181e24"/></radialGradient>
+<radialGradient id="rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="360"><stop offset="0" stop-color="#bcbcbc"/><stop offset="0.84" stop-color="#bcbcbc"/><stop offset="0.9" stop-color="#eeeeee"/><stop offset="0.94" stop-color="#ffffff"/><stop offset="0.98" stop-color="#dddddd"/><stop offset="1" stop-color="#989898"/></radialGradient>
+<radialGradient id="front-face" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="324"><stop offset="0" stop-color="#e5e5e5"/><stop offset="0.48" stop-color="#efefef"/><stop offset="0.78" stop-color="#f7f7f7"/><stop offset="0.91" stop-color="#dedede"/><stop offset="1" stop-color="#f2f2f2"/></radialGradient>
+<radialGradient id="rear-bowl" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="324"><stop offset="0" stop-color="#bcbcbc"/><stop offset="0.5" stop-color="#e7e7e7"/><stop offset="0.73" stop-color="#f4f4f4"/><stop offset="0.9" stop-color="#d6d6d6"/><stop offset="1" stop-color="#f7f7f7"/></radialGradient>
+<radialGradient id="cap" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="123"><stop offset="0" stop-color="#dcdcdc"/><stop offset="0.68" stop-color="#dcdcdc"/><stop offset="0.86" stop-color="#bcbcbc"/><stop offset="1" stop-color="#eeeeee"/></radialGradient>
+        <clipPath id="tire-limit"><circle r="600"/></clipPath>
+        <g id="tread" transform="translate(0 -420) scale(1 0.3)" stroke-linejoin="round">
+          <path d="M -62 -520 L -60 -574 Q -59 -584 -52 -593.727208
+            A 596 596 0 0 1 52 -593.727208 Q 59 -584 60 -574
+            L 62 -520 Q 62 -511 50 -508 Q 0 -498 -50 -508
+            Q -62 -511 -62 -520 Z" fill="#373d43" stroke="#12191f" stroke-width="8"/>
+          <path d="M -46 -579 Q 0 -595 46 -579 L 46 -566
+            Q 0 -582 -46 -566 Z" fill="#4b535c"/>
+          <path d="M -47 -528 Q 0 -514 47 -528" fill="none" stroke="#262d34" stroke-width="5"/>
+        </g>
+        <g id="vent" transform="translate(0 -298)">
+          <ellipse rx="31" ry="15" fill="#282828" stroke="#ffffff" stroke-width="4"/>
+          <ellipse rx="26" ry="10" fill="#3a3a3a"/>
+        </g>
+        <g id="lug" transform="translate(0 -193)">
+          <circle r="25" fill="#777777" stroke="#f7f7f7" stroke-width="3"/>
+          <path d="M 0 -18 L 15.588 -9 L 15.588 9 L 0 18 L -15.588 9 L -15.588 -9 Z"
+            fill="#ededed" stroke="#aaaaaa" stroke-width="3"/>
+          <circle r="9" fill="#ffffff"/>
+        </g>
+        <g id="hub-bolt" transform="translate(0 -106)">
+          <circle r="10" fill="#3b3b3b" stroke="#929292" stroke-width="2"/>
+          <circle r="4" fill="#b3b3b3"/>
+        </g>
+      </defs>
+      <g transform="translate(627 627)">
+        <circle r="584.4" fill="#10171d"/>
+        <circle r="576.4" fill="url(#tire)"/>
+        <g clip-path="url(#tire-limit)"><use xlink:href="#tread" transform="rotate(0)"/>
+<use xlink:href="#tread" transform="rotate(18)"/>
+<use xlink:href="#tread" transform="rotate(36)"/>
+<use xlink:href="#tread" transform="rotate(54)"/>
+<use xlink:href="#tread" transform="rotate(72)"/>
+<use xlink:href="#tread" transform="rotate(90)"/>
+<use xlink:href="#tread" transform="rotate(108)"/>
+<use xlink:href="#tread" transform="rotate(126)"/>
+<use xlink:href="#tread" transform="rotate(144)"/>
+<use xlink:href="#tread" transform="rotate(162)"/>
+<use xlink:href="#tread" transform="rotate(180)"/>
+<use xlink:href="#tread" transform="rotate(198)"/>
+<use xlink:href="#tread" transform="rotate(216)"/>
+<use xlink:href="#tread" transform="rotate(234)"/>
+<use xlink:href="#tread" transform="rotate(252)"/>
+<use xlink:href="#tread" transform="rotate(270)"/>
+<use xlink:href="#tread" transform="rotate(288)"/>
+<use xlink:href="#tread" transform="rotate(306)"/>
+<use xlink:href="#tread" transform="rotate(324)"/>
+<use xlink:href="#tread" transform="rotate(342)"/></g>
+        <circle r="500" fill="none" stroke="#11191f" stroke-width="4"/>
+        <circle r="489" fill="none" stroke="#64727d" stroke-width="2" opacity=".2"/>
+        <g transform="scale(0.8)">
+        <circle r="407" fill="none" stroke="#62717e" stroke-width="3" opacity=".2"/>
+        <circle r="393" fill="none" stroke="#131d26" stroke-width="6"/>
+        <circle r="378" fill="none" stroke="#6b7b88" stroke-width="3" opacity=".28"/>
+        <circle r="369" fill="#252525"/>
+        <circle r="360" fill="url(#rim)"/>
+        <circle r="350" fill="none" stroke="#ffffff" stroke-width="3"/>
+        <circle r="333" fill="#a6a6a6"/>
+        <circle r="324" fill="url(#rear-bowl)" stroke="#f3f3f3" stroke-width="3"/>
+        <use xlink:href="#vent" transform="rotate(0)"/>
+<use xlink:href="#vent" transform="rotate(36)"/>
+<use xlink:href="#vent" transform="rotate(72)"/>
+<use xlink:href="#vent" transform="rotate(108)"/>
+<use xlink:href="#vent" transform="rotate(144)"/>
+<use xlink:href="#vent" transform="rotate(180)"/>
+<use xlink:href="#vent" transform="rotate(216)"/>
+<use xlink:href="#vent" transform="rotate(252)"/>
+<use xlink:href="#vent" transform="rotate(288)"/>
+<use xlink:href="#vent" transform="rotate(324)"/>
+        <circle r="264" fill="none" stroke="#ffffff" stroke-width="3" opacity=".6"/>
+        <circle r="252" fill="none" stroke="#adadad" stroke-width="4" opacity=".5"/>
+        <use xlink:href="#lug" transform="rotate(18)"/>
+<use xlink:href="#lug" transform="rotate(54)"/>
+<use xlink:href="#lug" transform="rotate(90)"/>
+<use xlink:href="#lug" transform="rotate(126)"/>
+<use xlink:href="#lug" transform="rotate(162)"/>
+<use xlink:href="#lug" transform="rotate(198)"/>
+<use xlink:href="#lug" transform="rotate(234)"/>
+<use xlink:href="#lug" transform="rotate(270)"/>
+<use xlink:href="#lug" transform="rotate(306)"/>
+<use xlink:href="#lug" transform="rotate(342)"/>
+        
+      <circle r="139" fill="#383838" stroke="#848484" stroke-width="5"/>
+      <circle r="127" fill="#606060" stroke="#ababab" stroke-width="3"/>
+      <use xlink:href="#hub-bolt" transform="rotate(0)"/>
+<use xlink:href="#hub-bolt" transform="rotate(36)"/>
+<use xlink:href="#hub-bolt" transform="rotate(72)"/>
+<use xlink:href="#hub-bolt" transform="rotate(108)"/>
+<use xlink:href="#hub-bolt" transform="rotate(144)"/>
+<use xlink:href="#hub-bolt" transform="rotate(180)"/>
+<use xlink:href="#hub-bolt" transform="rotate(216)"/>
+<use xlink:href="#hub-bolt" transform="rotate(252)"/>
+<use xlink:href="#hub-bolt" transform="rotate(288)"/>
+<use xlink:href="#hub-bolt" transform="rotate(324)"/>
+      <circle r="85" fill="#484848" stroke="#888888" stroke-width="4"/>
+      <circle r="70" fill="#727272" stroke="#3b3b3b" stroke-width="4"/>
+      <circle r="54" fill="#5d5d5d" stroke="#9b9b9b" stroke-width="3"/>
+      <circle r="34" fill="#505050"/>
+    
+        </g>
+      </g>
+    </svg>

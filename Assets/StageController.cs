@@ -13,9 +13,8 @@ public class StageController : MonoBehaviour
     [Header("Vehicle Transformation")]
     [FormerlySerializedAs("paperTransformation")]
     [SerializeField] private bool animateTransformations = true;
-    [Tooltip("An effect prefab with a VehicleTransition component. Leave empty to use the built-in default.")]
+    [Tooltip("Fallback effect before a player chooses a style in the garage. Leave empty for the built-in default.")]
     [SerializeField] private VehicleTransition transitionPrefab;
-    [SerializeField, Range(0.2f, 8f)] private float transformationDuration = 3.5f;
 
     private LevelSceneManager sceneManager;
     private TerrainWorkshop workshop;
@@ -23,14 +22,46 @@ public class StageController : MonoBehaviour
     private int currentVehicleIndex = -1;
     private GameObject[] runSlots = Array.Empty<GameObject>();
     private IReadOnlyDictionary<Enum, KeyCode>[] slotBindings;
+    private float[] slotDurability = Array.Empty<float>();
+    private float nextForcedShiftAttempt;
     private VehicleTransition activeTransition;
     private Coroutine transitionRoutine;
     private int transitionSourceIndex = -1;
 
     public Vehicle CurrentVehicle => currentVehicle;
+    internal bool CanUseVehicleEffects => CanDrive && activeTransition == null;
+    internal bool VehicleEffectsPaused => sceneManager != null && sceneManager.IsPaused;
+
+    private void Awake()
+    {
+        var wind = GetComponent<VehicleWindEffects>();
+        if (wind == null) wind = gameObject.AddComponent<VehicleWindEffects>();
+        wind.Configure(this, ProjectAssets.Current.AirborneWind);
+    }
+    // Animated shifts keep the outgoing vehicle's physics until the handoff.
+    internal Vehicle PhysicsVehicle => activeTransition != null && activeTransition.SourceVehicle != null
+        ? activeTransition.SourceVehicle : currentVehicle;
     public int CurrentVehicleIndex => currentVehicleIndex;
     public IReadOnlyList<GameObject> AvailableVehicles => vehicles;
+    public VehicleTransition SelectedTransitionPrefab => VehicleTransitionSelection.LoadSelected(transitionPrefab);
     public IReadOnlyList<GameObject> RunSlots => runSlots;
+    public string StatusMessage { get; private set; }
+    private float messageUntil;
+    public string VisibleMessage => Time.unscaledTime < messageUntil ? StatusMessage : "";
+
+    private void ShowMessage(string message)
+    {
+        StatusMessage = message;
+        messageUntil = Time.unscaledTime + 3f;
+    }
+
+    public float GetSlotDurability(int index)
+    {
+        if (index < 0 || index >= slotDurability.Length) return 0f;
+        return index == currentVehicleIndex && currentVehicle != null ? currentVehicle.Durability : slotDurability[index];
+    }
+
+    public bool IsSlotAvailable(int index) => index >= 0 && index < runSlots.Length && runSlots[index] != null && GetSlotDurability(index) > 0f;
 
     public bool Initialize(LevelSceneManager manager)
     {
@@ -40,14 +71,25 @@ public class StageController : MonoBehaviour
     }
 
     public void Initialize(TerrainWorkshop owner) { sceneManager = null; workshop = owner; }
-    private bool CanDrive => sceneManager != null ? sceneManager.isActiveAndEnabled && sceneManager.IsRunning
+    private bool CanDrive => sceneManager != null ? sceneManager.isActiveAndEnabled && sceneManager.IsRunning && !sceneManager.IsPaused
         : workshop != null && workshop.isActiveAndEnabled && workshop.Ready;
 
     public void SetLoadout(GameObject[] slots, IReadOnlyDictionary<Enum, KeyCode>[] bindings)
     {
         ClearVehicle();
-        runSlots = slots != null ? (GameObject[])slots.Clone() : Array.Empty<GameObject>();
+        int count = slots != null ? Mathf.Min(slots.Length, Level.MaxVehicleSlots) : 0;
+        runSlots = new GameObject[count];
+        if (count > 0) Array.Copy(slots, runSlots, count);
         slotBindings = bindings;
+        slotDurability = new float[runSlots.Length];
+        for (int i = 0; i < runSlots.Length; i++)
+        {
+            Vehicle prototype = runSlots[i] != null ? runSlots[i].GetComponent<Vehicle>() : null;
+            slotDurability[i] = prototype != null ? prototype.MaxDurability : 0f;
+        }
+        nextForcedShiftAttempt = 0f;
+        StatusMessage = "";
+        messageUntil = 0f;
     }
 
     public bool SpawnStartingVehicle()
@@ -75,18 +117,101 @@ public class StageController : MonoBehaviour
 
     private void Update()
     {
+        if (CanDrive && sceneManager != null && activeTransition == null && currentVehicle != null)
+        {
+            currentVehicle.TickDurability(Time.deltaTime);
+            slotDurability[currentVehicleIndex] = currentVehicle.Durability;
+            if (currentVehicle.IsDepleted)
+            {
+                currentVehicle.ControlsEnabled = false;
+                if (Time.unscaledTime >= nextForcedShiftAttempt) ForceAvailableVehicle();
+                return;
+            }
+        }
         if (!CanDrive || (workshop != null && workshop.EditingFields))
             return;
 
-        for (int i = 0; i < Mathf.Min(runSlots.Length, 9); i++)
+        for (int i = 0; i < runSlots.Length; i++)
         {
-            if (Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1 + i)) ||
-                Input.GetKeyDown((KeyCode)((int)KeyCode.Keypad1 + i)))
+            KeyCode number = i == 9 ? KeyCode.Alpha0 : (KeyCode)((int)KeyCode.Alpha1 + i);
+            KeyCode keypad = i == 9 ? KeyCode.Keypad0 : (KeyCode)((int)KeyCode.Keypad1 + i);
+            if (Input.GetKeyDown(number) || Input.GetKeyDown(keypad))
             {
                 SelectVehicle(i);
                 break;
             }
         }
+    }
+
+    private void ForceAvailableVehicle()
+    {
+        nextForcedShiftAttempt = Time.unscaledTime + 0.5f;
+        bool hasDurability = false;
+        for (int offset = 1; offset < runSlots.Length; offset++)
+        {
+            int index = (currentVehicleIndex + offset) % runSlots.Length;
+            if (!IsSlotAvailable(index)) continue;
+            hasDurability = true;
+            if (SelectVehicle(index)) { nextForcedShiftAttempt = 0f; return; }
+        }
+        if (currentVehicle != null && currentVehicle.IsDepleted) currentVehicle.ControlsEnabled = false;
+        if (!hasDurability) sceneManager.GameOver();
+        else ShowMessage("Can't transform: no room for the available vehicle.");
+    }
+
+    public bool RecoverVehicle()
+    {
+        if (!CanDrive || currentVehicle == null || currentVehicle.Body == null || currentVehicle.IsDepleted) return false;
+        if (activeTransition != null)
+        {
+            ShowMessage("Finish transforming before recovering.");
+            return false;
+        }
+        Vehicle previous = currentVehicle;
+        Vector2 position = previous.Body.position;
+        GameObject prefab = runSlots[currentVehicleIndex];
+        var replacement = Instantiate(prefab, (Vector3)position, prefab.transform.rotation).GetComponent<Vehicle>();
+        replacement.ControlsEnabled = false;
+        replacement.SetDurability(previous.Durability);
+        replacement.SetInputBindings(slotBindings != null && currentVehicleIndex < slotBindings.Length ? slotBindings[currentVehicleIndex] : null);
+        var bodies = replacement.GetComponentsInChildren<Rigidbody2D>();
+        var interpolation = new RigidbodyInterpolation2D[bodies.Length];
+        for (int i = 0; i < bodies.Length; i++)
+        {
+            interpolation[i] = bodies[i].interpolation;
+            bodies[i].interpolation = RigidbodyInterpolation2D.None;
+            bodies[i].collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        }
+        // The chassis can be kilometres from its prefab root. Recover around
+        // its physics position, rebuilding the suspension at its authored pose.
+        replacement.transform.position += (Vector3)position - replacement.Body.transform.position;
+        Physics2D.SyncTransforms();
+        var placement = new VehicleTransitionPlacement(previous, replacement, VehicleTransitionPlacement.VisualBounds(replacement));
+        if (!placement.FindRecovery(position, out Vector2 clear))
+        {
+            replacement.gameObject.SetActive(false);
+            Destroy(replacement.gameObject);
+            ShowMessage("Can't recover: no clear space nearby.");
+            return false;
+        }
+        replacement.transform.position += (Vector3)(clear - replacement.Body.position);
+        Physics2D.SyncTransforms();
+        for (int i = 0; i < bodies.Length; i++)
+        {
+            bodies[i].linearVelocity = Vector2.zero;
+            bodies[i].angularVelocity = 0f;
+            bodies[i].interpolation = interpolation[i];
+        }
+        previous.ControlsEnabled = false;
+        previous.gameObject.SetActive(false);
+        Destroy(previous.gameObject);
+        currentVehicle = replacement;
+        slotDurability[currentVehicleIndex] = replacement.Durability;
+        TrackDurability(replacement, currentVehicleIndex);
+        if (sceneManager != null) sceneManager.SetActiveVehicle(replacement, true);
+        else workshop.SetActiveVehicle(replacement, true);
+        ShowMessage("Vehicle recovered.");
+        return true;
     }
 
     public bool SelectVehicle(int index)
@@ -95,10 +220,15 @@ public class StageController : MonoBehaviour
             return false;
 
         if (currentVehicle != null && index == currentVehicleIndex)
-            return true;
+            return !currentVehicle.IsDepleted;
 
         if (index < 0 || index >= runSlots.Length || runSlots[index] == null)
             return false;
+        if (!IsSlotAvailable(index))
+        {
+            ShowMessage("This vehicle has no durability left.");
+            return false;
+        }
 
         GameObject prefab = runSlots[index];
         Vehicle prefabVehicle = prefab.GetComponent<Vehicle>();
@@ -111,6 +241,10 @@ public class StageController : MonoBehaviour
         Vector3 spawn = sceneManager != null ? sceneManager.SpawnPosition : workshop.SpawnPosition;
         GameObject replacementObject = Instantiate(prefab, spawn, prefab.transform.rotation);
         Vehicle replacement = replacementObject.GetComponent<Vehicle>();
+        foreach (var part in replacement.GetComponentsInChildren<Rigidbody2D>())
+            part.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        replacement.SetDurability(slotDurability[index]);
+        TrackDurability(replacement, index);
         replacement.SetInputBindings(slotBindings != null && index < slotBindings.Length ? slotBindings[index] : null);
         Vehicle previous = currentVehicle;
         if (previous != null)
@@ -126,27 +260,51 @@ public class StageController : MonoBehaviour
         }
 
         Physics2D.SyncTransforms();
+        Bounds replacementBounds = VehicleTransitionPlacement.VisualBounds(replacement);
+        VehicleTransitionPlacement placement = previous != null ? new VehicleTransitionPlacement(previous, replacement, replacementBounds) : null;
+        if (placement != null && !placement.CanFitAtSource(Quaternion.Euler(0, 0, previous.Body.rotation), replacementBounds.center))
+        {
+            replacementObject.SetActive(false);
+            Destroy(replacementObject);
+            ShowMessage("Selected vehicle Too Big");
+            return false;
+        }
         if (previous != null)
+        {
+            slotDurability[currentVehicleIndex] = previous.Durability;
             replacement.CopyMotionFrom(previous);
+        }
 
         if (previous != null && animateTransformations)
         {
-            VehicleTransition effectPrefab = transitionPrefab;
-            if (effectPrefab == null)
-            {
-                GameObject defaultEffect = Resources.Load<GameObject>("VehicleTransitions/Default");
-                if (defaultEffect != null) effectPrefab = defaultEffect.GetComponent<VehicleTransition>();
-            }
+            VehicleTransition effectPrefab = SelectedTransitionPrefab;
             if (effectPrefab != null)
             {
                 activeTransition = Instantiate(effectPrefab);
                 if (!activeTransition.Begin(previous, replacement))
                 {
                     activeTransition = null;
+                    ShowMessage("Can't transform: the selected vehicle doesn't fit here.");
                     return false;
                 }
                 transitionSourceIndex = currentVehicleIndex;
             }
+        }
+
+        if (previous != null && activeTransition == null)
+        {
+            Quaternion rotation = Quaternion.Euler(0f, 0f, previous.Body.rotation);
+            Bounds bounds = replacementBounds;
+            Vector3 center = (Vector3)previous.Body.position + rotation * bounds.center;
+            if (!placement.Find(center, rotation, bounds.center, 0.05f, 10f, 3f, previous.Body.position.x, out Vector3 clear))
+            {
+                replacementObject.SetActive(false);
+                Destroy(replacementObject);
+                ShowMessage("Can't transform: the selected vehicle doesn't fit here.");
+                return false;
+            }
+            replacement.transform.position += clear - center;
+            Physics2D.SyncTransforms();
         }
 
         currentVehicle = replacement;
@@ -170,15 +328,22 @@ public class StageController : MonoBehaviour
         return true;
     }
 
+    private void TrackDurability(Vehicle vehicle, int slot)
+    {
+        // Save costs and damage immediately, including hits on the outgoing
+        // physical vehicle while a transformation is playing.
+        vehicle.DurabilityChanged += remaining => slotDurability[slot] = remaining;
+    }
+
     private System.Collections.IEnumerator AnimateTransition()
     {
         VehicleTransition effect = activeTransition;
-        yield return effect.Play(transformationDuration);
+        yield return effect.Play();
         if (activeTransition != effect) yield break;
         RestoreRejectedTarget(effect);
         activeTransition = null;
         transitionRoutine = null;
-        if (currentVehicle != null) currentVehicle.ControlsEnabled = CanDrive;
+        if (currentVehicle != null) currentVehicle.ControlsEnabled = CanDrive && !currentVehicle.IsDepleted;
     }
 
     private void CancelTransition()
@@ -196,6 +361,7 @@ public class StageController : MonoBehaviour
     private void RestoreRejectedTarget(VehicleTransition effect)
     {
         if (!effect.TargetRejected || effect.SourceVehicle == null) return;
+        ShowMessage("Can't transform: the selected vehicle doesn't fit here.");
         currentVehicle = effect.SourceVehicle;
         currentVehicleIndex = transitionSourceIndex;
         if (sceneManager != null) sceneManager.SetActiveVehicle(currentVehicle, false);

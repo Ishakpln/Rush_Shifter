@@ -639,7 +639,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2041181e7637ff14693624035f4be7e7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Hypercar
+  m_EditorClassIdentifier: Assembly-CSharp::DownforceCar
   health: 100
   vehicleName: Hypercar
   previewSprite: {fileID: 2666845500136164236, guid: e70844e962ec4c94bab28280d32347a5, type: 3}

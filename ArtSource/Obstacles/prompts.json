@@ -1,0 +1,22 @@
+{
+  "tool": "built-in image_gen",
+  "transparent_background": true,
+  "prompts": [
+    {
+      "name": "FallenTree",
+      "prompt": "Use case: stylized-concept. Asset type: transparent PNG sprite for a 2D side-scrolling vehicle game. Draw ONE heavy fallen tree trunk lying horizontally, isolated on a genuinely transparent background. Strict side-view game artwork with only the right cut end slightly visible, no overhead view. Wide low silhouette, roughly 3.5:1 width to height. Rich warm brown chunky bark with a few simple dark bark grooves, small restrained patches of moss on top, pale tan visible cut end with simple rings. Clean dark outlines, flat cel shading with 2-3 tones, readable at small scale, match a colorful cartoon hill-climb car game. Centered with transparent padding, entire log visible. No ground, no cast shadow, no grass base, no scenery, no loose debris, no text, no UI, no photorealism, no glossy 3D render."
+    },
+    {
+      "name": "GiantBoulder",
+      "prompt": "Use case: stylized-concept. Asset type: transparent PNG sprite for a 2D side-scrolling vehicle game. Draw ONE giant heavy irregular boulder isolated on a genuinely transparent background. Strict side-view game prop with a broad flattened contact base and a roughly rounded angular silhouette, nearly square proportions. Cool neutral gray with very restrained bluish gray shadow tones, a few large clean polygonal stone planes, clean dark contour, subtle simple edge chips. Flat cel shading 2-3 tones, readable bold cartoon artwork matching a colorful hill-climb car game. Solid intact stone with NO cracks drawn across it; damage cracks will be animated separately. Entire rock visible, centered with transparent padding. No grass, no ground, no cast shadow, no scenery, no loose stones, no text, no UI, no photorealism, no glossy 3D render."
+    },
+    {
+      "name": "WoodPlank",
+      "prompt": "Use case: stylized-concept. Asset type: transparent PNG individual plank sprite used to ASSEMBLE a wooden barricade in a 2D side-scrolling vehicle game. Draw exactly ONE long straight horizontal wooden board, almost rectangular with slightly chipped corners. Front-on orthographic broad face, no perspective taper, length-to-height about 7:1. Warm honey brown timber, clean dark outline, restrained simple wood-grain strokes and two small dark nail heads near each end. Flat 2-3 tone cel shading, readable at small scale, colorful clean cartoon game art. Board must be straight and uniformly thick so duplicates can become horizontal, vertical or diagonal barricade slats. Entire board visible with generous genuine transparent padding. No extra planks, no crate, no assembled barricade, no ground, no shadow, no text, no UI, no photorealism, no glossy 3D render."
+    },
+    {
+      "name": "ConcreteRoadblock",
+      "prompt": "Use case: stylized-concept. Asset type: transparent PNG sprite for a 2D side-scrolling vehicle game. Draw ONE heavy concrete Jersey road barrier viewed straight from the side, isolated on a genuinely transparent background. Broad low 2.3:1 width to height silhouette, beveled upper corners, thick wide base with two modest foot cutouts. Medium gray concrete with simple slightly lighter top plane and darker lower bevel. One restrained black-and-yellow diagonal hazard stripe band across its middle. Clean dark outlines and flat 2-3 tone cel shading, readable cartoon art matching a colorful hill-climb car game. Solid intact concrete, no damage cracks. Entire barrier visible centered with transparent padding. No ground, no cast shadow, no scenery, no text, no UI, no photorealism, no realistic texture noise, no glossy 3D render."
+    }
+  ]
+}

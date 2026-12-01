@@ -1,0 +1,1040 @@
+fileFormatVersion: 2
+guid: 8bd5e791eeca548489faac03417f605e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2376145196101976775
+    second: torpedo_0
+  - first:
+      213: 6663180696854701952
+    second: torpedo_1
+  - first:
+      213: -5691914598940179942
+    second: torpedo_2
+  - first:
+      213: -4581806749106174397
+    second: torpedo_3
+  - first:
+      213: 860008917833309259
+    second: torpedo_4
+  - first:
+      213: 2088731134628953938
+    second: torpedo_5
+  - first:
+      213: 5018117605862693946
+    second: torpedo_6
+  - first:
+      213: -2505241649334423368
+    second: torpedo_7
+  - first:
+      213: -3938127979457755676
+    second: torpedo_8
+  - first:
+      213: 3894501798354233044
+    second: torpedo_9
+  - first:
+      213: 8725226237100745787
+    second: torpedo_10
+  - first:
+      213: -7887969747506540677
+    second: torpedo_11
+  - first:
+      213: 8064059431224846663
+    second: torpedo_12
+  - first:
+      213: -6393614980224650248
+    second: torpedo_13
+  - first:
+      213: -694107692196536787
+    second: torpedo_14
+  - first:
+      213: 2227718117649470336
+    second: torpedo_15
+  - first:
+      213: 7673303691062463708
+    second: torpedo_16
+  - first:
+      213: -849316761868016552
+    second: torpedo_17
+  - first:
+      213: -6660608195851637978
+    second: torpedo_18
+  - first:
+      213: 8383160663590348949
+    second: torpedo_19
+  - first:
+      213: 4910823534487087930
+    second: torpedo_20
+  - first:
+      213: 6446059326115530269
+    second: torpedo_21
+  - first:
+      213: -3090372771992551146
+    second: torpedo_22
+  - first:
+      213: 2948568887236884691
+    second: torpedo_23
+  - first:
+      213: 615748015083400588
+    second: torpedo_24
+  - first:
+      213: -8158663330578789105
+    second: torpedo_25
+  - first:
+      213: 7974492587529162560
+    second: torpedo_26
+  - first:
+      213: -1866640639744593125
+    second: torpedo_27
+  - first:
+      213: -1245290538296160373
+    second: torpedo_28
+  - first:
+      213: 5288695904040986253
+    second: torpedo_29
+  - first:
+      213: -3494688491847175652
+    second: torpedo_30
+  - first:
+      213: 5850504671049554937
+    second: torpedo_31
+  - first:
+      213: 7475790127760873751
+    second: torpedo_32
+  - first:
+      213: 336689393285443083
+    second: torpedo_33
+  - first:
+      213: -5234592410963966979
+    second: torpedo_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 800
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: torpedo_0
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 55
+        width: 1936
+        height: 585
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93d3793988c360fd0800000000000000
+      internalID: -2376145196101976775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_1
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 538
+        width: 27
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 087a34e6a8f587c50800000000000000
+      internalID: 6663180696854701952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_2
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 560
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a128f4e44d14201b0800000000000000
+      internalID: -5691914598940179942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_3
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 560
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3460a0289072a60c0800000000000000
+      internalID: -4581806749106174397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_4
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 562
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4c5f13ed8d5feb00800000000000000
+      internalID: 860008917833309259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_5
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 562
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25f7bde76e9acfc10800000000000000
+      internalID: 2088731134628953938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_6
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 563
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3c549a106fe3a540800000000000000
+      internalID: 5018117605862693946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_7
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 569
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b078e64ef79b3dd0800000000000000
+      internalID: -2505241649334423368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_8
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 564
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e5c460c775f859c0800000000000000
+      internalID: -3938127979457755676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_9
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 538
+        width: 86
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d6260c60cc0c0630800000000000000
+      internalID: 3894501798354233044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_10
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 568
+        width: 50
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b34ee4fc80b361970800000000000000
+      internalID: 8725226237100745787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_11
+      rect:
+        serializedVersion: 2
+        x: 1601
+        y: 562
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7f48d09e4d488290800000000000000
+      internalID: -7887969747506540677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_12
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 549
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 749abc5d35b49ef60800000000000000
+      internalID: 8064059431224846663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_13
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 544
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3f711ec015547a0800000000000000
+      internalID: -6393614980224650248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_14
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 546
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2e52c24bb80e56f0800000000000000
+      internalID: -694107692196536787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_15
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 546
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 083d23633d17aee10800000000000000
+      internalID: 2227718117649470336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_16
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 546
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdcc8775d0d0d7a60800000000000000
+      internalID: 7673303691062463708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_17
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 538
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 854621ba7ee9634f0800000000000000
+      internalID: -849316761868016552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_18
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 532
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62b2532a224c093a0800000000000000
+      internalID: -6660608195851637978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_19
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 548
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 598a4582538f65470800000000000000
+      internalID: 8383160663590348949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_20
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 549
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3b2bb76cffb62440800000000000000
+      internalID: 4910823534487087930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_21
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 546
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16c53eedc0057950800000000000000
+      internalID: 6446059326115530269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_22
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 546
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61148dd565acc15d0800000000000000
+      internalID: -3090372771992551146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_23
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 546
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d8f58fd7cb6be820800000000000000
+      internalID: 2948568887236884691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_24
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 538
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8da23eae839b8800800000000000000
+      internalID: 615748015083400588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_25
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 548
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0d88d26dea96ce80800000000000000
+      internalID: -8158663330578789105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_26
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 544
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04f49a7f1c61bae60800000000000000
+      internalID: 7974492587529162560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_27
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 532
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1337b06a3c5816e0800000000000000
+      internalID: -1866640639744593125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_28
+      rect:
+        serializedVersion: 2
+        x: 2049
+        y: 276
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8fc3be6ad6d7bee0800000000000000
+      internalID: -1245290538296160373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_29
+      rect:
+        serializedVersion: 2
+        x: 2075
+        y: 264
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d862d6d67e8356940800000000000000
+      internalID: 5288695904040986253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_30
+      rect:
+        serializedVersion: 2
+        x: 2075
+        y: 256
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c12bdc2155f508fc0800000000000000
+      internalID: -3494688491847175652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_31
+      rect:
+        serializedVersion: 2
+        x: 2008
+        y: 248
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fb1ca2400b213150800000000000000
+      internalID: 5850504671049554937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_32
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 82
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7191f8443875fb760800000000000000
+      internalID: 7475790127760873751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_33
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 79
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0eab6628392ca400800000000000000
+      internalID: 336689393285443083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torpedo_34
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 79
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df38980bfedfa57b0800000000000000
+      internalID: -5234592410963966979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      torpedo_0: -2376145196101976775
+      torpedo_1: 6663180696854701952
+      torpedo_10: 8725226237100745787
+      torpedo_11: -7887969747506540677
+      torpedo_12: 8064059431224846663
+      torpedo_13: -6393614980224650248
+      torpedo_14: -694107692196536787
+      torpedo_15: 2227718117649470336
+      torpedo_16: 7673303691062463708
+      torpedo_17: -849316761868016552
+      torpedo_18: -6660608195851637978
+      torpedo_19: 8383160663590348949
+      torpedo_2: -5691914598940179942
+      torpedo_20: 4910823534487087930
+      torpedo_21: 6446059326115530269
+      torpedo_22: -3090372771992551146
+      torpedo_23: 2948568887236884691
+      torpedo_24: 615748015083400588
+      torpedo_25: -8158663330578789105
+      torpedo_26: 7974492587529162560
+      torpedo_27: -1866640639744593125
+      torpedo_28: -1245290538296160373
+      torpedo_29: 5288695904040986253
+      torpedo_3: -4581806749106174397
+      torpedo_30: -3494688491847175652
+      torpedo_31: 5850504671049554937
+      torpedo_32: 7475790127760873751
+      torpedo_33: 336689393285443083
+      torpedo_34: -5234592410963966979
+      torpedo_4: 860008917833309259
+      torpedo_5: 2088731134628953938
+      torpedo_6: 5018117605862693946
+      torpedo_7: -2505241649334423368
+      torpedo_8: -3938127979457755676
+      torpedo_9: 3894501798354233044
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

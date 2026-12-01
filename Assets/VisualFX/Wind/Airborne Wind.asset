@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b584e2ada48744cd941fc0ecb413ecf1, type: 3}
+  m_Name: Airborne Wind
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleWindSettings
+  frames:
+  - {fileID: 21300000, guid: 86b0aba8c7e2e3446bb2e29634275f0a, type: 3}
+  - {fileID: 21300000, guid: 46b28e7011aa40a4498c163150c4b862, type: 3}
+  - {fileID: 21300000, guid: 179a180c72b720543a950be36403e636, type: 3}
+  - {fileID: 21300000, guid: 2c1604debc295464a971624424e0a688, type: 3}
+  - {fileID: 21300000, guid: cfdcff05e2a90354fac9db1d501eab66, type: 3}
+  - {fileID: 21300000, guid: 44b7be41e2ed6994b9906a8a34dd26a7, type: 3}
+  - {fileID: 21300000, guid: 4d7da8f0222942b43bfc3b3698fc57f4, type: 3}
+  - {fileID: 21300000, guid: 9d9c1595573bb5a429cc45849b900dfb, type: 3}
+  - {fileID: 21300000, guid: 87af8ec399e583d4c8cdcf3668800bf0, type: 3}
+  - {fileID: 21300000, guid: f97fea643e9a8dd4fb269817edd73988, type: 3}
+  - {fileID: 21300000, guid: 4e9ae6c6191e5354cbb783fda9e14393, type: 3}
+  - {fileID: 21300000, guid: da7ce3afd69ea3a47b08c2ebd1418f3b, type: 3}
+  - {fileID: 21300000, guid: 86045120e25ef614a9864ce383190aba, type: 3}
+  - {fileID: 21300000, guid: 1adfa8fcaf1212c498642927161ce1a7, type: 3}
+  - {fileID: 21300000, guid: 93bef991782a1fb4f9832def50e82d9b, type: 3}
+  - {fileID: 21300000, guid: a133ecb85369bc743b1efc89cfff9731, type: 3}
+  - {fileID: 21300000, guid: b8c39338604732941893739f9e129dc1, type: 3}
+  - {fileID: 21300000, guid: 6c9c80be4f3592e4a8fb5b4cf6d24a47, type: 3}
+  - {fileID: 21300000, guid: a2325618eecb2034d9455e37b781e5f4, type: 3}
+  - {fileID: 21300000, guid: d541655940a834646896623ef7fc22c7, type: 3}
+  - {fileID: 21300000, guid: 3e02daf090ac066479ca4576fa562b26, type: 3}
+  - {fileID: 21300000, guid: 75d9bd75a4e05d745abb99265a936b72, type: 3}
+  - {fileID: 21300000, guid: 93060ec413c5bdd409df13f5f7d8e624, type: 3}
+  - {fileID: 21300000, guid: 54a3d2e8f5cafe44e85d28788e3e795e, type: 3}
+  - {fileID: 21300000, guid: f6fc7f52b2481c64c8135fc72280e109, type: 3}
+  - {fileID: 21300000, guid: 31f25090ee03c314a905f4d9858faa07, type: 3}
+  - {fileID: 21300000, guid: 4ca97370110dd7741add90a6261ceaea, type: 3}
+  - {fileID: 21300000, guid: 9a132e62126f37f4daa51450dc0d1c58, type: 3}
+  - {fileID: 21300000, guid: 787e099abd0306f418666565214051a3, type: 3}
+  - {fileID: 21300000, guid: 376e1cb21e26e6f4bb106487317d55ab, type: 3}
+  - {fileID: 21300000, guid: 1cfbf24228cc51547ba6aea015da9fb9, type: 3}
+  - {fileID: 21300000, guid: 1b85cd1b5aecac64e81923aeaffcc809, type: 3}
+  framesPerSecond: 20
+  visualWidth: 14
+  forwardOffset: 2.5
+  maximumOpacity: 0.3
+  sortingOffset: 10
+  low: {fileID: 8300000, guid: 1872d4cc01d0902439cc2a90a642ec36, type: 3}
+  mid: {fileID: 8300000, guid: 5e289be413039eb4fade1a770afccbea, type: 3}
+  high: {fileID: 8300000, guid: 8206a79655858374084ff1253bc86fec, type: 3}
+  maximumVolume: 0.65
+  minimumSpeed: 2
+  midSpeed: 15
+  highSpeed: 35
+  fullIntensitySpeed: 50
+  responseTime: 0.25

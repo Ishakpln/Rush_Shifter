@@ -38,6 +38,8 @@ public class Background : MonoBehaviour
         public float width;
         public float horizontalBoundsOffset;
         public bool boundsDirty;
+        public SpriteRenderer[] renderers;
+        public int[] originalLayers;
 #if UNITY_EDITOR
         public bool hasAppliedTransform;
         public Vector3 appliedPosition, appliedScale;
@@ -48,6 +50,7 @@ public class Background : MonoBehaviour
 
     private Transform cameraTransform;
     private Camera viewCamera;
+    private BackgroundCamera cameraRig;
     private Vector3 cameraOrigin;
     private RuntimeLayer[] runtimeLayers = Array.Empty<RuntimeLayer>();
     private readonly List<GameObject> retiredCopies = new List<GameObject>();
@@ -61,6 +64,12 @@ public class Background : MonoBehaviour
         if (cameraTransform == null) return;
 
         viewCamera = cameraTransform.GetComponent<Camera>();
+        if (viewCamera != null && Application.isPlaying)
+        {
+            cameraRig = viewCamera.GetComponent<BackgroundCamera>();
+            if (cameraRig == null) cameraRig = viewCamera.gameObject.AddComponent<BackgroundCamera>();
+            viewCamera = cameraRig.Register(this);
+        }
         if (!keepOrigin) cameraOrigin = cameraTransform.position;
         runtimeLayers = new RuntimeLayer[layers.Count];
         for (int i = 0; i < layers.Count; i++)
@@ -70,8 +79,14 @@ public class Background : MonoBehaviour
 
             Vector3 originalPosition = element.transform.position;
             int order = FirstSortingOrder + layers.Count - 1 - i;
-            foreach (SpriteRenderer renderer in element.GetComponentsInChildren<SpriteRenderer>(true))
+            SpriteRenderer[] renderers = element.GetComponentsInChildren<SpriteRenderer>(true);
+            int[] originalLayers = new int[renderers.Length];
+            int backgroundLayer = LayerMask.NameToLayer(BackgroundCamera.BackgroundLayer);
+            for (int r = 0; r < renderers.Length; r++)
             {
+                SpriteRenderer renderer = renderers[r];
+                originalLayers[r] = renderer.gameObject.layer;
+                if (cameraRig != null && backgroundLayer >= 0) renderer.gameObject.layer = backgroundLayer;
                 renderer.sortingLayerName = BackgroundSortingLayer;
                 renderer.sortingOrder = order;
             }
@@ -85,6 +100,8 @@ public class Background : MonoBehaviour
                 element = element.transform,
                 originalPosition = originalPosition,
                 originalScale = originalScale,
+                renderers = renderers,
+                originalLayers = originalLayers,
                 centeredPosition = centeredPosition,
                 width = bounds.size.x,
                 horizontalBoundsOffset = Mathf.Abs(bounds.center.x - originalPosition.x)
@@ -178,6 +195,7 @@ public class Background : MonoBehaviour
 
     private float GetViewWidth(float worldZ)
     {
+        if (cameraRig != null) viewCamera = cameraRig.ViewCamera;
         if (viewCamera == null) return 0f;
         if (viewCamera.orthographic)
             return viewCamera.orthographicSize * 2f * viewCamera.aspect;
@@ -246,10 +264,14 @@ public class Background : MonoBehaviour
                 layer.element.position = layer.originalPosition;
                 layer.element.localScale = layer.originalScale;
             }
+            for (int i = 0; i < layer.renderers.Length; i++)
+                if (layer.renderers[i] != null) layer.renderers[i].gameObject.layer = layer.originalLayers[i];
             foreach (GameObject copy in layer.copies) RemoveCopy(copy);
         }
         runtimeLayers = Array.Empty<RuntimeLayer>();
         initialized = false;
+        if (cameraRig != null) cameraRig.Unregister(this);
+        cameraRig = null;
     }
 
 #if UNITY_EDITOR

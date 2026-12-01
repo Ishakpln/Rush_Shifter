@@ -42,9 +42,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 17648369017286430}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5043b481a8de4a079503ae7cdc01903c, type: 3}
+  m_Script: {fileID: 11500000, guid: 72c89abaa21248a3b821e009666d763b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TearVehicleTransition
+  m_EditorClassIdentifier: Assembly-CSharp::CollapseVehicleTransition
+  duration: 0.3
   slowMotionScale: 0.2
   timeBlendDuration: 0.3
   engineFadeDuration: 0.25
@@ -54,31 +55,22 @@ MonoBehaviour:
   electricitySound: {fileID: 8300000, guid: b8b23a984dd5bae4784fe9d950b90f41, type: 3}
   electricityVolume: 0.6
   electricityFadeOutDuration: 0.4
-  afterTransformingSound: {fileID: 8300000, guid: b50b04b421f11ae4f999de3cba054195, type: 3}
-  afterTransformingVolume: 0.427
-  pieceCount: 23
-  slicingIrregularity: 0.176
-  assemblyGap: 0.3
-  migrationAcceleration: 2
-  forwardOffsetCoefficient: 0.3
-  maxForwardOffset: 8
-  placementClearance: 0.1
-  placementSearchDistance: 20
-  pathSpread: 1
-  maxPieceRotation: 23.9
-  randomizeEachTime: 1
-  seed: 1741
+  collapsePortion: 0.5
+  edgeColor: {r: 0.08, g: 0.8, b: 1, a: 1}
+  edgeGlow: 6
+  edgeWidth: 0.045
+  cutIrregularity: 0.04
+  placementClearance: 0.05
+  placementSearchDistance: 6
+  maxHorizontalOffset: 3
   lightningPrefab: {fileID: 232503731788373732, guid: 97f5b152f8835fa46a85fe96c951624d, type: 3}
+  edgeBolts: 10
+  lightningPeriod: 0.05
+  lightningWidth: 0.07
+  lightningIntensity: 1
   sparkPrefab: {fileID: 11400000, guid: d356b93d6672441789fd27f09e9856a3, type: 3}
-  pieceDepartureSound: {fileID: 0}
-  pieceArrivalSound: {fileID: 0}
-  pieceDepartureVolume: 0.22
-  pieceArrivalVolume: 0.28
-  afterLightningDuration: 1.5
-  afterLightningBolts: 32
-  afterLightningIntensity: 5
-  afterLightningPeriod: 0.1
-  afterLightningWidth: 0.7
+  sparksPerSecond: 10
+  sparkScale: 0.2
 --- !u!114 &11400001
 MonoBehaviour:
   m_ObjectHideFlags: 0

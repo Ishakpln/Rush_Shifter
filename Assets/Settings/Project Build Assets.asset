@@ -1,0 +1,436 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fdde73c9a6943e3961c558e0b9bf8a8, type: 3}
+  m_Name: Project Build Assets
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::ProjectBuildAssets
+  references:
+  - id: Afterburner art/1
+    asset: {fileID: 2800000, guid: 7c09bb4e768c58e4f96890bd166a7143, type: 3}
+    outputFolder: {fileID: 102900000, guid: 055b321fa7bb3fe4e94eddb905c71ffe, type: 3}
+    outputFileName: flame_1.png
+  - id: Afterburner art/2
+    asset: {fileID: 2800000, guid: 8d18c10ccdd183d45b73301dcdc5d7ed, type: 3}
+    outputFolder: {fileID: 102900000, guid: 055b321fa7bb3fe4e94eddb905c71ffe, type: 3}
+    outputFileName: flame_2.png
+  - id: Afterburner art/3
+    asset: {fileID: 2800000, guid: 78c4a99fea5eb9646b6498889a62c258, type: 3}
+    outputFolder: {fileID: 102900000, guid: 055b321fa7bb3fe4e94eddb905c71ffe, type: 3}
+    outputFileName: flame_3.png
+  - id: Afterburner art/4
+    asset: {fileID: 2800000, guid: bce1a81a29970e24e95dc3f4482e0dfa, type: 3}
+    outputFolder: {fileID: 102900000, guid: 055b321fa7bb3fe4e94eddb905c71ffe, type: 3}
+    outputFileName: flame_4.png
+  - id: Afterburner art/5
+    asset: {fileID: 2800000, guid: eb6150b458791c84a86978d2307521e2, type: 3}
+    outputFolder: {fileID: 102900000, guid: 055b321fa7bb3fe4e94eddb905c71ffe, type: 3}
+    outputFileName: flame_5.png
+  - id: Afterburner art/6
+    asset: {fileID: 2800000, guid: d5636a5ad49e81742bbc45ae55ab8fe3, type: 3}
+    outputFolder: {fileID: 102900000, guid: 055b321fa7bb3fe4e94eddb905c71ffe, type: 3}
+    outputFileName: flame_6.png
+  - id: Aircraft art/Front gear
+    asset: {fileID: 2800000, guid: 69783986bca9d884888640a789279fe2, type: 3}
+    outputFolder: {fileID: 102900000, guid: 648b3681ce2eba84a8bc3261b392cc36, type: 3}
+    outputFileName: front_gear.png
+  - id: Aircraft art/Jet chassis
+    asset: {fileID: 2800000, guid: bf759d0af550da34a9a15a021756f264, type: 3}
+    outputFolder: {fileID: 102900000, guid: 648b3681ce2eba84a8bc3261b392cc36, type: 3}
+    outputFileName: jatos no g.png
+  - id: Aircraft art/Rear gear
+    asset: {fileID: 2800000, guid: f8227fa5e07067848b729cb288b88629, type: 3}
+    outputFolder: {fileID: 102900000, guid: 648b3681ce2eba84a8bc3261b392cc36, type: 3}
+    outputFileName: rear_gear.png
+  - id: Aircraft audio/Afterburner
+    asset: {fileID: 8300000, guid: daad1ac9816d4dee8cb4c0429a2a4d1a, type: 3}
+    outputFolder: {fileID: 102900000, guid: 7fc7c5923a694c28b22ff8b2b5b34724, type: 3}
+    outputFileName: Afterburner.wav
+  - id: Aircraft audio/Idle
+    asset: {fileID: 8300000, guid: 0c125eea15f840428783ed95999a2dfd, type: 3}
+    outputFolder: {fileID: 102900000, guid: f969779159e047178d7832ab6472e451, type: 3}
+    outputFileName: Idle1.wav
+  - id: Aircraft/Garage gear
+    asset: {fileID: 8412165686970372731, guid: fd92007c332927d4eb7cfe129bc7ffa1, type: 3}
+    outputFolder: {fileID: 102900000, guid: 648b3681ce2eba84a8bc3261b392cc36, type: 3}
+    outputFileName: GarageLandingGear.prefab
+  - id: Demo art/Block
+    asset: {fileID: 21300000, guid: 674b58341015f9e41a49db8c4ad10e0b, type: 3}
+    outputFolder: {fileID: 102900000, guid: 9fe1f1f17f16d214bb969d5c943c0f90, type: 3}
+    outputFileName: Block.png
+  - id: Demo backgrounds/Hills
+    asset: {fileID: 21300000, guid: 711e00cee7e8407a920b5a0c11db0616, type: 3}
+    outputFolder: {fileID: 102900000, guid: 132fefbc087a49d99b64125850b54992, type: 3}
+    outputFileName: Hills-seamless.png
+  - id: Demo backgrounds/Meadow
+    asset: {fileID: 21300000, guid: 59f9ec85054544ec8a264793e39fd0e1, type: 3}
+    outputFolder: {fileID: 102900000, guid: 132fefbc087a49d99b64125850b54992, type: 3}
+    outputFileName: Meadow-seamless.png
+  - id: Demo backgrounds/Mountains
+    asset: {fileID: 21300000, guid: 0dfed5d360444b6c94be99eac9188f1f, type: 3}
+    outputFolder: {fileID: 102900000, guid: 132fefbc087a49d99b64125850b54992, type: 3}
+    outputFileName: Mountains-seamless.png
+  - id: Demo backgrounds/Sky
+    asset: {fileID: 21300000, guid: f7dadc9249074596b53146135dc22523, type: 3}
+    outputFolder: {fileID: 102900000, guid: 132fefbc087a49d99b64125850b54992, type: 3}
+    outputFileName: Sky-seamless.png
+  - id: Demo profiles/Asphalt
+    asset: {fileID: 11400000, guid: b69ec8723228ebd499dbd6e62f5da39c, type: 2}
+    outputFolder: {fileID: 102900000, guid: 9fe1f1f17f16d214bb969d5c943c0f90, type: 3}
+    outputFileName: AsphaltRoad.asset
+  - id: Demo profiles/Grass
+    asset: {fileID: 11400000, guid: 8b76ae7f9a426724a9279f08190dc4bf, type: 2}
+    outputFolder: {fileID: 102900000, guid: 9fe1f1f17f16d214bb969d5c943c0f90, type: 3}
+    outputFileName: GrassRoad.asset
+  - id: Demo profiles/Rock
+    asset: {fileID: 11400000, guid: 2d63464970e41354ebc1561a98324b74, type: 2}
+    outputFolder: {fileID: 102900000, guid: 9fe1f1f17f16d214bb969d5c943c0f90, type: 3}
+    outputFileName: RockProfile.asset
+  - id: Demo profiles/Snow
+    asset: {fileID: 11400000, guid: 42b5c2f7def22eb43b775538db7f9d64, type: 2}
+    outputFolder: {fileID: 102900000, guid: 9fe1f1f17f16d214bb969d5c943c0f90, type: 3}
+    outputFileName: SnowRoad.asset
+  - id: Explosion art/Big sheet
+    asset: {fileID: 2800000, guid: d8be76a2708f5764d8e8030b1fe30df1, type: 3}
+    outputFolder: {fileID: 102900000, guid: 77a7b9b781f88464b8c74aa8f7ec6133, type: 3}
+    outputFileName: explosion3_thin_spritesheet.png
+  - id: Explosion art/Frame 1
+    asset: {fileID: 2800000, guid: 9ff2af1c7275e55479af0c04d4b52957, type: 3}
+    outputFolder: {fileID: 102900000, guid: 8cd0330f1c4921848bae98f73c876e14, type: 3}
+    outputFileName: explosion_1.png
+  - id: Explosion art/Frame 2
+    asset: {fileID: 2800000, guid: 786c36d57d9875340bdaa5ce5a56fd5b, type: 3}
+    outputFolder: {fileID: 102900000, guid: 8cd0330f1c4921848bae98f73c876e14, type: 3}
+    outputFileName: explosion_2.png
+  - id: Explosion art/Frame 3
+    asset: {fileID: 2800000, guid: b7fe5bdd1bca1c04f8a3be6deada5476, type: 3}
+    outputFolder: {fileID: 102900000, guid: 8cd0330f1c4921848bae98f73c876e14, type: 3}
+    outputFileName: explosion_3.png
+  - id: Explosion art/Frame 4
+    asset: {fileID: 2800000, guid: 7c4cda0b4d8380b4a95d83b2d9593504, type: 3}
+    outputFolder: {fileID: 102900000, guid: 8cd0330f1c4921848bae98f73c876e14, type: 3}
+    outputFileName: explosion_4.png
+  - id: Explosion art/Frame 5
+    asset: {fileID: 2800000, guid: fa216f21b2d011c44b1d547b198ff144, type: 3}
+    outputFolder: {fileID: 102900000, guid: 8cd0330f1c4921848bae98f73c876e14, type: 3}
+    outputFileName: explosion_5.png
+  - id: Explosion art/Frame 6
+    asset: {fileID: 2800000, guid: f146356adab2e824e8ae407aff5d10c9, type: 3}
+    outputFolder: {fileID: 102900000, guid: 8cd0330f1c4921848bae98f73c876e14, type: 3}
+    outputFileName: explosion_6.png
+  - id: Explosion art/Frame 7
+    asset: {fileID: 2800000, guid: 4ad981cae482cf74ea5e2b96f00b1cc0, type: 3}
+    outputFolder: {fileID: 102900000, guid: 8cd0330f1c4921848bae98f73c876e14, type: 3}
+    outputFileName: explosion_7.png
+  - id: Explosion art/Frame 8
+    asset: {fileID: 2800000, guid: ba9b1d98c41abe849a6ee91e6f0c475f, type: 3}
+    outputFolder: {fileID: 102900000, guid: 8cd0330f1c4921848bae98f73c876e14, type: 3}
+    outputFileName: explosion_8.png
+  - id: Explosion art/Small sheet
+    asset: {fileID: 2800000, guid: 60cc81a610198a840870f5dcc04b9cfa, type: 3}
+    outputFolder: {fileID: 102900000, guid: 36349839ffb5bb847a220a6e3c418b1d, type: 3}
+    outputFileName: explosion2_spritesheet.png
+  - id: Explosions/Explosion
+    asset: {fileID: 4215402996433458881, guid: 31b4b87d72cd2e04c893b4e8fea10eb7, type: 3}
+    outputFolder: {fileID: 102900000, guid: ad9f98accbf5771458c7b55db5e5ae08, type: 3}
+    outputFileName: Explosion.prefab
+  - id: Explosions/ExplosionBig
+    asset: {fileID: 7542911339437074095, guid: 118e93e2ef6f43446a1d2e385b9fb182, type: 3}
+    outputFolder: {fileID: 102900000, guid: ad9f98accbf5771458c7b55db5e5ae08, type: 3}
+    outputFileName: ExplosionBig.prefab
+  - id: Explosions/ExplosionSmall
+    asset: {fileID: 7710892626017223493, guid: 6c1da4c23cce734469bc3f98c995abb3, type: 3}
+    outputFolder: {fileID: 102900000, guid: ad9f98accbf5771458c7b55db5e5ae08, type: 3}
+    outputFileName: ExplosionSmall.prefab
+  - id: Family Car art/Chassis
+    asset: {fileID: 2800000, guid: a0db4b39222836143859a8be5ca4a274, type: 3}
+    outputFolder: {fileID: 102900000, guid: 1217f5e114efc5d469b2c065eff30f54, type: 3}
+    outputFileName: Chassis.png
+  - id: Family Car art/Wheel
+    asset: {fileID: 2800000, guid: 80c252e8bf8ddfe4e8755f5d3081db70, type: 3}
+    outputFolder: {fileID: 102900000, guid: 1217f5e114efc5d469b2c065eff30f54, type: 3}
+    outputFileName: Wheel.png
+  - id: Materials/Aircraft sprites
+    asset: {fileID: 2100000, guid: 35fef4eb42647a142800e4a1ef0228b5, type: 2}
+    outputFolder: {fileID: 102900000, guid: 934dd7a46684f6f4e975027f7bc3fc78, type: 3}
+    outputFileName: AircraftSprites.mat
+  - id: Materials/Demo props
+    asset: {fileID: 2100000, guid: e0cdbb43a59ea0a449801077ea4d9094, type: 2}
+    outputFolder: {fileID: 102900000, guid: 9fe1f1f17f16d214bb969d5c943c0f90, type: 3}
+    outputFileName: Props.mat
+  - id: Materials/Explosion
+    asset: {fileID: 2100000, guid: 156db4a2f49682648ab7dde094e36904, type: 2}
+    outputFolder: {fileID: 102900000, guid: ad9f98accbf5771458c7b55db5e5ae08, type: 3}
+    outputFileName: Explosion.mat
+  - id: Materials/Jet flame
+    asset: {fileID: 2100000, guid: dbe1cfff5be9acc42b40051dd4865695, type: 2}
+    outputFolder: {fileID: 102900000, guid: 934dd7a46684f6f4e975027f7bc3fc78, type: 3}
+    outputFileName: JetFlame.mat
+  - id: Obstacle art/ConcreteRoadblock
+    asset: {fileID: 2800000, guid: fe53120957f1fe54dbf743ee1d2cae05, type: 3}
+    outputFolder: {fileID: 102900000, guid: 6f0de995edb54689b3f9fb4910dc8c09, type: 3}
+    outputFileName: ConcreteRoadblock.png
+  - id: Obstacle art/FallenTree
+    asset: {fileID: 2800000, guid: f9c8497b5c3f2d147b01482431ab6330, type: 3}
+    outputFolder: {fileID: 102900000, guid: 6f0de995edb54689b3f9fb4910dc8c09, type: 3}
+    outputFileName: Log.png
+  - id: Obstacle art/GiantBoulder
+    asset: {fileID: 2800000, guid: 673f3737dec691648a40b2deab220c10, type: 3}
+    outputFolder: {fileID: 102900000, guid: 6f0de995edb54689b3f9fb4910dc8c09, type: 3}
+    outputFileName: GiantBoulder.png
+  - id: Obstacle art/WoodPlank
+    asset: {fileID: 2800000, guid: b37961e28479bc743b24c1f475ffe9e3, type: 3}
+    outputFolder: {fileID: 102900000, guid: 6f0de995edb54689b3f9fb4910dc8c09, type: 3}
+    outputFileName: Plank.png
+  - id: Obstacle materials/ObstacleSprites
+    asset: {fileID: 2100000, guid: 48bcb42787839674ab03d587bd5b5feb, type: 2}
+    outputFolder: {fileID: 102900000, guid: 5cbd6803f18be104a9cb65c332e0a92e, type: 3}
+    outputFileName: ObstacleSprites.mat
+  - id: Obstacle materials/Projectile
+    asset: {fileID: 2100000, guid: 71c481fcdffc6a748807e1eb252ad404, type: 2}
+    outputFolder: {fileID: 102900000, guid: 5cbd6803f18be104a9cb65c332e0a92e, type: 3}
+    outputFileName: Projectile.mat
+  - id: Obstacle physics/ConcreteRoadblock
+    asset: {fileID: 6200000, guid: 11959ab625d8db845bc7be5cc29e8b8b, type: 2}
+    outputFolder: {fileID: 102900000, guid: 5cbd6803f18be104a9cb65c332e0a92e, type: 3}
+    outputFileName: ConcreteRoadblock.physicsMaterial2D
+  - id: Obstacle physics/Debris
+    asset: {fileID: 6200000, guid: 8d128f1c27dd29848b726fedb20b5e69, type: 2}
+    outputFolder: {fileID: 102900000, guid: 5cbd6803f18be104a9cb65c332e0a92e, type: 3}
+    outputFileName: Debris.physicsMaterial2D
+  - id: Obstacle physics/FallenTree
+    asset: {fileID: 6200000, guid: 46023ca52a575c44983f547974c72512, type: 2}
+    outputFolder: {fileID: 102900000, guid: 5cbd6803f18be104a9cb65c332e0a92e, type: 3}
+    outputFileName: FallenTree.physicsMaterial2D
+  - id: Obstacle physics/GiantBoulder
+    asset: {fileID: 6200000, guid: c4a37f8dc28077b4a99fbc1fcec2c24b, type: 2}
+    outputFolder: {fileID: 102900000, guid: 5cbd6803f18be104a9cb65c332e0a92e, type: 3}
+    outputFileName: GiantBoulder.physicsMaterial2D
+  - id: Obstacle physics/WoodenBarricade
+    asset: {fileID: 6200000, guid: e550cf30be5c705419853c2659c716b3, type: 2}
+    outputFolder: {fileID: 102900000, guid: 5cbd6803f18be104a9cb65c332e0a92e, type: 3}
+    outputFileName: WoodenBarricade.physicsMaterial2D
+  - id: Obstacles/ConcreteRoadblock
+    asset: {fileID: 5946421688078286889, guid: a76a02afe6d180e4d9a59226235faad3, type: 3}
+    outputFolder: {fileID: 102900000, guid: 1d61db0dcfc9470a9d196e38651a124e, type: 3}
+    outputFileName: ConcreteRoadblock.prefab
+  - id: Obstacles/Enemy car
+    asset: {fileID: 8151789626635743172, guid: 816f60d947a9235469bce56dff492aed, type: 3}
+    outputFolder: {fileID: 102900000, guid: 27865753b9aafb14f9ec9582e0dfbf0c, type: 3}
+    outputFileName: EnemyCar.prefab
+  - id: Obstacles/Enemy sedan
+    asset: {fileID: 4683001165635818010, guid: eace297c85d6b7a49b61b95fd49f78ca, type: 3}
+    outputFolder: {fileID: 102900000, guid: 5671e436167304a40a9f5ad7ecccc3fe, type: 3}
+    outputFileName: EnemySedan.prefab
+  - id: Obstacles/FallenTree
+    asset: {fileID: 4157020533647531232, guid: 138a84115fc9efc468c0a32370a4c290, type: 3}
+    outputFolder: {fileID: 102900000, guid: 1d61db0dcfc9470a9d196e38651a124e, type: 3}
+    outputFileName: FallenTree.prefab
+  - id: Obstacles/GiantBoulder
+    asset: {fileID: 4070682532982253077, guid: 11b5ca04ff3f04c43a0e90776cb61777, type: 3}
+    outputFolder: {fileID: 102900000, guid: 1d61db0dcfc9470a9d196e38651a124e, type: 3}
+    outputFileName: GiantBoulder.prefab
+  - id: Obstacles/ObstacleProjectile
+    asset: {fileID: 6248180959314170457, guid: d9f104f52a228c04781685cce84da6b2, type: 3}
+    outputFolder: {fileID: 102900000, guid: 1d61db0dcfc9470a9d196e38651a124e, type: 3}
+    outputFileName: ObstacleProjectile.prefab
+  - id: Obstacles/WoodenBarricade
+    asset: {fileID: 3902921668868348875, guid: b551de361b281da4484ac699a8ed9202, type: 3}
+    outputFolder: {fileID: 102900000, guid: 1d61db0dcfc9470a9d196e38651a124e, type: 3}
+    outputFileName: WoodenBarricade.prefab
+  - id: Physics/Airframe
+    asset: {fileID: 6200000, guid: 2cf80a9acbc672d49af160b075e2ebc5, type: 2}
+    outputFolder: {fileID: 102900000, guid: 934dd7a46684f6f4e975027f7bc3fc78, type: 3}
+    outputFileName: Airframe.physicsMaterial2D
+  - id: Shaders/Lightning glow
+    asset: {fileID: 4800000, guid: 1dbaef464c174d1493553c59c08c8967, type: 3}
+    outputFolder: {fileID: 102900000, guid: b97263ee8ab7f9043a75b9f54d3c3306, type: 3}
+    outputFileName: LightningGlow.shader
+  - id: Terrain profiles/Asphalt
+    asset: {fileID: 11400000, guid: bb1546ff8ab310c44a1bfa5daec00ceb, type: 2}
+    outputFolder: {fileID: 102900000, guid: c95a93f08d57e3b42bd39b115b268b6e, type: 3}
+    outputFileName: Asphalt.asset
+  - id: Terrain profiles/Grass
+    asset: {fileID: 11400000, guid: a8e3e072180d32c408986cacea1f5d78, type: 2}
+    outputFolder: {fileID: 102900000, guid: c95a93f08d57e3b42bd39b115b268b6e, type: 3}
+    outputFileName: Grass.asset
+  - id: Terrain profiles/Snow
+    asset: {fileID: 11400000, guid: 1ea9d4d569ae065418305f36a771612f, type: 2}
+    outputFolder: {fileID: 102900000, guid: c95a93f08d57e3b42bd39b115b268b6e, type: 3}
+    outputFileName: Ice.asset
+  - id: Terrain/Chunk profile cache
+    asset: {fileID: 102900000, guid: 552970e73a128ad469e1de88e4e896eb, type: 3}
+    outputFolder: {fileID: 102900000, guid: 7f89289644de850499b4fea502367724, type: 3}
+    outputFileName: ChunkProfiles
+  - id: Terrain/Demo level
+    asset: {fileID: 2459896352078283387, guid: bb393aebdf97c00428877a8c2fb40c1c, type: 3}
+    outputFolder: {fileID: 102900000, guid: dce894244d7fb9d43910aaf6b23174ba, type: 3}
+    outputFileName: LevelBackUp.prefab
+  - id: Terrain/Finish line
+    asset: {fileID: 21300000, guid: 8a198787f687444e80049734862809f8, type: 3}
+    outputFolder: {fileID: 102900000, guid: 09a58a9cc39acac47a4a4288cdc28dfe, type: 3}
+    outputFileName: FinishLineStrip.png
+  - id: Terrain/Level folder
+    asset: {fileID: 102900000, guid: 7f89289644de850499b4fea502367724, type: 3}
+    outputFolder: {fileID: 102900000, guid: 00000000000000001000000000000000, type: 3}
+    outputFileName: Level
+  - id: Terrain/Water prefab
+    asset: {fileID: 7762089090376222653, guid: 34838cdf8145f9548a2ed519b8ee6b6e, type: 3}
+    outputFolder: {fileID: 102900000, guid: 0b1ff8fd35da578486a0fbda12ac5570, type: 3}
+    outputFileName: DynamicWater.prefab
+  - id: Terrain/Workshop scene
+    asset: {fileID: 102900000, guid: 24e68aaa653b4c0ba972551e214cdf60, type: 3}
+    outputFolder: {fileID: 102900000, guid: 109e9bdd0fcc649c5bc59085c35bdc83, type: 3}
+    outputFileName: TerrainWorkshop.unity
+  - id: Vehicles/Attack Heli
+    asset: {fileID: 2519463711806277571, guid: 1e6ca1982ce307a498ffd0a9f5b36561, type: 3}
+    outputFolder: {fileID: 102900000, guid: cc4a8296f485eb2468311d142ef1c7e0, type: 3}
+    outputFileName: AttackHeli.prefab
+  - id: Vehicles/Family Car
+    asset: {fileID: 192981857039666676, guid: b9b15c6b87f40254aa69541ea1dae35c, type: 3}
+    outputFolder: {fileID: 102900000, guid: 1217f5e114efc5d469b2c065eff30f54, type: 3}
+    outputFileName: FamilyCar.prefab
+  - id: Vehicles/Hill Car
+    asset: {fileID: 3317582837132556807, guid: 715b610870a7e744d9ff8be8cc094801, type: 3}
+    outputFolder: {fileID: 102900000, guid: 9a10e8e160a679d4d9bfa8622a20aa3f, type: 3}
+    outputFileName: HillCar.prefab
+  - id: Vehicles/SuperJet
+    asset: {fileID: 1899300968747259672, guid: cae0f53cb080fb6428026315641a64f0, type: 3}
+    outputFolder: {fileID: 102900000, guid: 648b3681ce2eba84a8bc3261b392cc36, type: 3}
+    outputFileName: SuperJet.prefab
+  - id: Vehicles/War Submarine
+    asset: {fileID: 5363106548875982651, guid: 1b198cbe60708f940a31c609e06c8252, type: 3}
+    outputFolder: {fileID: 102900000, guid: 907ab3e0d96209f4e80ff98bdac0960c, type: 3}
+    outputFileName: WarSubmarine.prefab
+  - id: Warhead art/Bomb
+    asset: {fileID: 2800000, guid: 62fead09eab6f4c4ca8ce404211c85c4, type: 3}
+    outputFolder: {fileID: 102900000, guid: a9800f4e28103af4093893b388b3bd9a, type: 3}
+    outputFileName: Bomb.png
+  - id: Warhead art/Hellfire
+    asset: {fileID: 2800000, guid: 5bd5434217687064fbbeee5f55c11153, type: 3}
+    outputFolder: {fileID: 102900000, guid: a9800f4e28103af4093893b388b3bd9a, type: 3}
+    outputFileName: hellfire.png
+  - id: Warhead art/Hydra
+    asset: {fileID: 2800000, guid: 6c980508126ae9840aee4297c010dec6, type: 3}
+    outputFolder: {fileID: 102900000, guid: a9800f4e28103af4093893b388b3bd9a, type: 3}
+    outputFileName: Rocket.png
+  - id: Warhead art/Missile
+    asset: {fileID: 2800000, guid: 83e768d04529e2a4a89d7eaa21fa435d, type: 3}
+    outputFolder: {fileID: 102900000, guid: a9800f4e28103af4093893b388b3bd9a, type: 3}
+    outputFileName: missile.png
+  - id: Warhead art/Torpedo
+    asset: {fileID: 2800000, guid: 62cd776ae2b82a5428fdc5ede9a68027, type: 3}
+    outputFolder: {fileID: 102900000, guid: a9800f4e28103af4093893b388b3bd9a, type: 3}
+    outputFileName: Torpedo.png
+  - id: Warheads/Bomb
+    asset: {fileID: 7651319761645560555, guid: 9fdbc7d920209ef458e40104f73d4bff, type: 3}
+    outputFolder: {fileID: 102900000, guid: ad9f98accbf5771458c7b55db5e5ae08, type: 3}
+    outputFileName: Bomb.prefab
+  - id: Warheads/Hellfire
+    asset: {fileID: 5292358270078410329, guid: 575038a34ab29054f892af056ce907ec, type: 3}
+    outputFolder: {fileID: 102900000, guid: ad9f98accbf5771458c7b55db5e5ae08, type: 3}
+    outputFileName: Hellfire.prefab
+  - id: Warheads/Hydra
+    asset: {fileID: 1849707948687868962, guid: b0f972d3a7032cc419214c2c8c733bf6, type: 3}
+    outputFolder: {fileID: 102900000, guid: ad9f98accbf5771458c7b55db5e5ae08, type: 3}
+    outputFileName: Hydra.prefab
+  - id: Warheads/Missile
+    asset: {fileID: 6854235270823281717, guid: f4e7b6f759248c340bea374eeefa913e, type: 3}
+    outputFolder: {fileID: 102900000, guid: ad9f98accbf5771458c7b55db5e5ae08, type: 3}
+    outputFileName: Missile.prefab
+  - id: Warheads/Torpedo
+    asset: {fileID: 6694367627677999139, guid: 6430d04e9a88f794396cc2f57e7871e4, type: 3}
+    outputFolder: {fileID: 102900000, guid: ad9f98accbf5771458c7b55db5e5ae08, type: 3}
+    outputFileName: Torpedo.prefab
+  - id: Weapon audio/Bomb falling
+    asset: {fileID: 8300000, guid: e0e651cd8d9053b48878a183afbd60db, type: 3}
+    outputFolder: {fileID: 102900000, guid: ebcad2b3db02c2048a683ed1c3c65096, type: 3}
+    outputFileName: Falling.wav
+  - id: Weapon audio/Explosion 1
+    asset: {fileID: 8300000, guid: c2968fd45d9d92c4c8e2a418d3acf9f5, type: 3}
+    outputFolder: {fileID: 102900000, guid: 6d4085591464dd548b0f3784f202ee92, type: 3}
+    outputFileName: 1.wav
+  - id: Weapon audio/Explosion 2
+    asset: {fileID: 8300000, guid: 37174b32dd268ed4bade08c658557153, type: 3}
+    outputFolder: {fileID: 102900000, guid: 6d4085591464dd548b0f3784f202ee92, type: 3}
+    outputFileName: 2.wav
+  - id: Weapon audio/Explosion 3
+    asset: {fileID: 8300000, guid: df1e9c51d577db145a04ae4f4d878d22, type: 3}
+    outputFolder: {fileID: 102900000, guid: 6d4085591464dd548b0f3784f202ee92, type: 3}
+    outputFileName: 3.wav
+  - id: Weapon audio/Launch 1
+    asset: {fileID: 8300000, guid: 078a5da41a7b3fc4eaf14c3188177436, type: 3}
+    outputFolder: {fileID: 102900000, guid: 2a7835c862b44f04eb4e1eca4c4747ee, type: 3}
+    outputFileName: 1.wav
+  - id: Weapon audio/Launch 2
+    asset: {fileID: 8300000, guid: 60b31f045631b1e49983c89e0a1ae83e, type: 3}
+    outputFolder: {fileID: 102900000, guid: 2a7835c862b44f04eb4e1eca4c4747ee, type: 3}
+    outputFileName: 2.wav
+  - id: Weapon audio/Torpedo launch
+    asset: {fileID: 8300000, guid: aea5b61019453504cae040ec6e66b5b2, type: 3}
+    outputFolder: {fileID: 102900000, guid: 2a7835c862b44f04eb4e1eca4c4747ee, type: 3}
+    outputFileName: 3_torpedo.wav
+  - id: Weapon audio/Tank launch
+    asset: {fileID: 8300000, guid: c4f1bc4567f744ec8c51148aef18d5de, type: 3}
+    outputFolder: {fileID: 102900000, guid: 96e4355562a30b542be6a3ddd0160aa6, type: 3}
+    outputFileName: 4_tank.wav
+  - id: Tank art/Body
+    asset: {fileID: 2800000, guid: 5cfa916ace5b4732bf6598cdeee89108, type: 3}
+    outputFolder: {fileID: 102900000, guid: 96e4355562a30b542be6a3ddd0160aa6, type: 3}
+    outputFileName: TankBody.png
+  - id: Tank art/Barrel
+    asset: {fileID: 2800000, guid: a76ca08597e04502b2a2eb2525ffc25f, type: 3}
+    outputFolder: {fileID: 102900000, guid: 96e4355562a30b542be6a3ddd0160aa6, type: 3}
+    outputFileName: Barrel.png
+  - id: Obstacles/Tank
+    asset: {fileID: 2936257504672657635, guid: da39cdd624947dc488e0c66d275aad7f, type: 3}
+    outputFolder: {fileID: 102900000, guid: 96e4355562a30b542be6a3ddd0160aa6, type: 3}
+    outputFileName: Tank.prefab
+  - id: Obstacles/TankShell
+    asset: {fileID: 3592083714424205110, guid: d61477c14f35b1743be50f822136a80f, type: 3}
+    outputFolder: {fileID: 102900000, guid: 96e4355562a30b542be6a3ddd0160aa6, type: 3}
+    outputFileName: TankShell.prefab
+  - id: Ramp art/Small
+    asset: {fileID: 2800000, guid: 6ce81c88f548469bb7eff808a0b08233, type: 3}
+    outputFolder: {fileID: 102900000, guid: f3e860003d4340d193f62a31cab924cb, type: 3}
+    outputFileName: SmallRamp.png
+  - id: Ramps/Small
+    asset: {fileID: 8051393515306221614, guid: 127d778d9b13ecf408a3f3130203e0b2, type: 3}
+    outputFolder: {fileID: 102900000, guid: f3e860003d4340d193f62a31cab924cb, type: 3}
+    outputFileName: SmallRamp.prefab
+  - id: Ramp art/Medium
+    asset: {fileID: 2800000, guid: da148c045bdb4d819bd33e79c83cc657, type: 3}
+    outputFolder: {fileID: 102900000, guid: f3e860003d4340d193f62a31cab924cb, type: 3}
+    outputFileName: MediumRamp.png
+  - id: Ramps/Medium
+    asset: {fileID: 6787400735152323746, guid: 8dc9bec335c5d5144b36036cd6feb645, type: 3}
+    outputFolder: {fileID: 102900000, guid: f3e860003d4340d193f62a31cab924cb, type: 3}
+    outputFileName: MediumRamp.prefab
+  - id: Ramp art/Large
+    asset: {fileID: 2800000, guid: 58288cb945f841dba4b17c0fa566cab4, type: 3}
+    outputFolder: {fileID: 102900000, guid: f3e860003d4340d193f62a31cab924cb, type: 3}
+    outputFileName: LargeRamp.png
+  - id: Ramps/Large
+    asset: {fileID: 5123434174323259287, guid: a25cca28dbc905c4e922d58bc7c9e021, type: 3}
+    outputFolder: {fileID: 102900000, guid: f3e860003d4340d193f62a31cab924cb, type: 3}
+    outputFileName: LargeRamp.prefab
+  - id: Levels/LevelCopy
+    asset: {fileID: 487574072146272591, guid: f4c14aeac1a2dad4c8ee57c88e5eb200, type: 3}
+    outputFolder: {fileID: 0}
+    outputFileName: 
+  - id: Coastal profiles/Grass
+    asset: {fileID: 11400000, guid: d8e26526db3643e41b373c416ba6f7b4, type: 2}
+    outputFolder: {fileID: 102900000, guid: 552970e73a128ad469e1de88e4e896eb, type: 3}
+    outputFileName: CoastalGrass.asset
+  - id: Coastal profiles/Asphalt
+    asset: {fileID: 11400000, guid: 411f359706744a840a0d7131b39d0da0, type: 2}
+    outputFolder: {fileID: 102900000, guid: 552970e73a128ad469e1de88e4e896eb, type: 3}
+    outputFileName: CoastalAsphalt.asset
+  enginePreparationScript: ArtSource/prepare_engine_sounds.py

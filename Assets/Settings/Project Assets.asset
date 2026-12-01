@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69c3e85b4dd8472ab526ff70b2892a69, type: 3}
+  m_Name: Project Assets
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectAssets
+  spriteUnlit: {fileID: 4800000, guid: 13c02b14c4d048fa9653293d54f6e0e1, type: 3}
+  vehiclePaper: {fileID: 4800000, guid: e44e15e03b3640a6892d1749fcf3ff42, type: 3}
+  vehicleFragments: {fileID: 4800000, guid: abf314d95c7343619db952c9f7db3648, type: 3}
+  vehicleCollapse: {fileID: 4800000, guid: b32f37da6b9945e7b8abda73d2ffc57b, type: 3}
+  garagePreview: {fileID: 4800000, guid: edc764d811fc4c80b84b7ddaf8ff338a, type: 3}
+  backgroundComposite: {fileID: 4800000, guid: aee38981e59b4bbcaad14b0ce001977b, type: 3}
+  garageWaterPool: {fileID: 5860581891155099834, guid: 2a2e434e807c24d48919da933216b6a4, type: 3}
+  garages:
+  - Id: penthouse
+    Name: Penthouse
+    Background: {fileID: 7705127687563758259, guid: c10f7fed49cd2a54ab2c6f311b8441a6, type: 3}
+  - Id: cherry-blossom
+    Name: Cherry Blossom
+    Background: {fileID: -90375647409325229, guid: 0b131342020bada49b9f3bd772b97f4c, type: 3}
+  airborneWind: {fileID: 11400000, guid: dcc777dfd3a8a56499ddce47a69db21c, type: 2}
+  transitionStyles:
+  - Id: collapse
+    Name: Electric Collapse
+    Description: Close inward. Reveal a new vehicle.
+    prefab: {fileID: 11400000, guid: 9e0166f7529b4ca3a739be0f5fe5c2aa, type: 3}
+  - Id: tear
+    Name: Fragment Shift
+    Description: Break apart, assemble.
+    prefab: {fileID: 11400000, guid: 533cd29c8fde4492a6e09650491d9f0d, type: 3}

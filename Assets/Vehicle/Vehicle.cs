@@ -18,8 +18,111 @@ public abstract class Vehicle : MonoBehaviour
         }
     }
 
-    [SerializeField] protected float maxUsability;
-    protected float usability;
+    [Header("Durability")]
+    [Tooltip("Durability when this slot starts a new run. Older prefabs with zero use 100.")]
+    [FormerlySerializedAs("maxUsability"), SerializeField, Min(1f)] protected float maxDurability = 100f;
+    [Tooltip("Durability lost per gameplay second while this vehicle is selected. Zero disables decay.")]
+    [FormerlySerializedAs("usabilityDrainPerSecond"), SerializeField, Min(0f)] private float durabilityDrainPerSecond = 1f;
+    protected float durability;
+    private bool durabilityInitialized;
+    public event Action<float> DurabilityChanged;
+    protected virtual float AdditionalDurabilityDrainPerSecond => 0f;
+
+    public float MaxDurability => maxDurability > 0f ? maxDurability : 100f;
+    public float Durability { get { EnsureDurability(); return durability; } }
+    public float DurabilityPercentage => Mathf.Clamp01(Durability / MaxDurability);
+    public bool IsDepleted => Durability <= 0f;
+
+    [Header("Airborne Drag")]
+    [Tooltip("Extra airborne deceleration = coefficient x speed raised to Speed Exponent. Applied equally per kilogram to the chassis and wheels. Zero disables this penalty.")]
+    [SerializeField, Min(0f)] private float airborneDragCoefficient = 0.02f;
+    [Tooltip("Relationship to movement speed: 1 = linear, 2 = quadratic, 3 = cubic.")]
+    [SerializeField, Min(0.1f)] private float airborneDragSpeedExponent = 2f;
+    [Tooltip("Seconds to smoothly reach full airborne drag after takeoff, or remove it after landing.")]
+    [SerializeField, Min(0.01f)] private float airborneDragTransitionTime = 0.4f;
+
+    private Rigidbody2D[] airDragBodies;
+    private readonly List<ContactPoint2D> airDragContacts = new List<ContactPoint2D>(16);
+    private float airborneDragBlend;
+    public bool IsAirborne { get; private set; }
+    public virtual bool ShowAirborneWindVisual => true;
+
+    protected virtual void FixedUpdate()
+    {
+        if (IsTransforming || Body == null || !Body.simulated
+            || Body.bodyType != RigidbodyType2D.Dynamic || Time.fixedDeltaTime <= 0f) return;
+
+        if (airDragBodies == null) airDragBodies = GetComponentsInChildren<Rigidbody2D>(true);
+        bool supported = HasAirborneDragSupport();
+        IsAirborne = !supported;
+        airborneDragBlend = Mathf.MoveTowards(airborneDragBlend, supported ? 0f : 1f,
+            Time.fixedDeltaTime / Mathf.Max(0.01f, airborneDragTransitionTime));
+        float strength = Mathf.SmoothStep(0f, 1f, airborneDragBlend) * Mathf.Max(0f, airborneDragCoefficient);
+        if (strength <= 0f) return;
+
+        foreach (Rigidbody2D part in airDragBodies)
+        {
+            if (part == null || !part.gameObject.activeInHierarchy || !part.simulated
+                || part.bodyType != RigidbodyType2D.Dynamic) continue;
+            Vector2 velocity = part.linearVelocity;
+            float speed = velocity.magnitude;
+            if (speed < 0.0001f) continue;
+            // Use double precision before capping: even a large exponent or
+            // coefficient must never reverse movement in a single physics step.
+            double deceleration = strength * Math.Pow(speed, Mathf.Max(0.1f, airborneDragSpeedExponent));
+            float capped = (float)Math.Min(deceleration, speed / Time.fixedDeltaTime);
+            part.AddForce(-velocity / speed * (capped * part.mass));
+        }
+    }
+
+    protected virtual bool HasAirborneDragSupport()
+    {
+        Vector2 up = Physics2D.gravity.sqrMagnitude > 0f ? -Physics2D.gravity.normalized : Vector2.up;
+        foreach (Rigidbody2D part in airDragBodies)
+        {
+            if (part == null || !part.gameObject.activeInHierarchy || !part.simulated) continue;
+            // Water already supplies its own resistance, including for cars.
+            if (DynamicWater.IsPointUnderwater(part.worldCenterOfMass)) return true;
+            part.GetContacts(airDragContacts);
+            foreach (ContactPoint2D contact in airDragContacts)
+            {
+                Collider2D own = contact.collider != null && contact.collider.attachedRigidbody == part
+                    ? contact.collider : contact.otherCollider;
+                Collider2D other = own == contact.collider ? contact.otherCollider : contact.collider;
+                if (own == null || other == null || own.isTrigger || other.isTrigger
+                    || other.transform.IsChildOf(transform)) continue;
+                Vector2 normal = contact.normal;
+                if (Vector2.Dot(normal, (Vector2)own.bounds.center - contact.point) < 0f) normal = -normal;
+                // A wall/ceiling contact is not support. Wheels or chassis
+                // resting on ground, obstacles or another vehicle all count.
+                if (Vector2.Dot(normal, up) > 0.05f) return true;
+            }
+        }
+        return false;
+    }
+
+    private void EnsureDurability()
+    {
+        if (durabilityInitialized) return;
+        durability = MaxDurability;
+        durabilityInitialized = true;
+    }
+
+    public void SetDurability(float remaining)
+    {
+        durabilityInitialized = true;
+        float next = Mathf.Clamp(remaining, 0f, MaxDurability);
+        if (durability == next) return;
+        durability = next;
+        DurabilityChanged?.Invoke(durability);
+    }
+
+    public void TickDurability(float gameplaySeconds)
+    {
+        if (!ControlsEnabled || IsTransforming || !isActiveAndEnabled) return;
+        float rate = Mathf.Max(0f, durabilityDrainPerSecond) + Mathf.Max(0f, AdditionalDurabilityDrainPerSecond);
+        ReduceDurability(Mathf.Max(0f, gameplaySeconds) * rate);
+    }
 
     [SerializeField] protected float health = 100f;
     [FormerlySerializedAs("displayName")]
@@ -86,6 +189,7 @@ public abstract class Vehicle : MonoBehaviour
     {
         if (Body == null || source == null || source.Body == null)
             return;
+        airborneDragBlend = source.airborneDragBlend;
         foreach (Rigidbody2D part in GetComponentsInChildren<Rigidbody2D>())
         {
             part.linearVelocity = source.Body.GetPointVelocity(part.worldCenterOfMass);
@@ -94,11 +198,10 @@ public abstract class Vehicle : MonoBehaviour
         Body.linearVelocity = source.Body.linearVelocity;
     }
 
-    protected void reduceUsability(float amount) {
-        
-        if (amount <= 0f)
-            //immediately change to next car, if every car is also run out of usabilty, then game over. but dont implement this yet
-            return;
-        usability = Mathf.Max(0f, usability - amount);
+    /// <summary>Spend durability on use or incoming damage, clamped at zero.</summary>
+    public void ReduceDurability(float amount)
+    {
+        if (!(amount > 0f)) return;
+        SetDurability(Durability - amount);
     }
 }

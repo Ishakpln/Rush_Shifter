@@ -179,11 +179,20 @@ MonoBehaviour:
   asphaltSkidVolume: 0.9
   grassRollVolume: 0.15
   snowRollVolume: 0.15
+  skidVolumeMultiplier: 2
+  skidSlipSpeed: 1.5
+  skidSlipRatio: 0.18
+  minimumAudioSpeed: 0.25
+  fullAudioSpeed: 10
   audioFadeTime: 0.2
+  audioNearDistance: 10
+  audioFarDistance: 55
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
   maxTractionForce: 0
+  slipSpeed: 0
+  isSkidding: 0
 --- !u!1 &6386820411115193899
 GameObject:
   m_ObjectHideFlags: 0
@@ -233,13 +242,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aac0b6aa7960e54f81817c8c2fd9f92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Car
+  maxDurability: 100
+  durabilityDrainPerSecond: 1
   health: 100
   vehicleName: Muscle Car
   previewSprite: {fileID: 2738764042440034004, guid: 7e32a75ed6e1e104aa15b2065bc8ca36, type: 3}
   wheels:
   - {fileID: 7818534728805356341}
   - {fileID: 9134352488893008533}
-  activeMotors: 0100
+  activeMotors: 0101
   maxMotorTorque: 500
   maxMotorSpeed: 2200
   maxReverseMotorSpeed: 2400
@@ -253,7 +264,7 @@ MonoBehaviour:
   absRecoverySpeed: 5
   body: {fileID: 5497262951638036757}
   maxBodyTorque: 600
-  centerOfMassLowering: 0.504
+  centerOfMassLowering: 0.704
   aerodynamicDragCoefficient: 0.2
   thisismotorfuck: 0
 --- !u!82 &8945152739264934489
@@ -366,18 +377,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EngineSound
   samples:
-  - {fileID: 8300000, guid: 8b5d9460a1444e2db7670c748e5e99a0, type: 3}
-  - {fileID: 8300000, guid: 54ef648d134146be92dda26e2c661d86, type: 3}
-  - {fileID: 8300000, guid: 9f490a19e66e4f38b42dd646c9ef34fa, type: 3}
-  - {fileID: 8300000, guid: fe717de179ac4f31b07ba9a5c8272f5e, type: 3}
-  - {fileID: 8300000, guid: edfd90348efc40a391a1e8e77c8dfdda, type: 3}
-  - {fileID: 8300000, guid: ece173d503c84db881c326284d775396, type: 3}
-  - {fileID: 8300000, guid: 6fbc804f30a64a89841680ad43b44af4, type: 3}
-  - {fileID: 8300000, guid: d6babc1ae2e34cd1a9cd3dbbe7752785, type: 3}
-  - {fileID: 8300000, guid: 30969e5fec83446399532172d83079ac, type: 3}
-  - {fileID: 8300000, guid: ff10647747394e8188bea40b76bafe91, type: 3}
-  - {fileID: 8300000, guid: a549b9ca689247cc99cebe31d057f983, type: 3}
-  sampleCycles: 0a0000000a000000180000001e00000025000000260000002600000026000000260000002600000026000000
+  - {fileID: 8300000, guid: f57a9e18d0964c32a31e4f9f9c54af90, type: 3}
+  - {fileID: 8300000, guid: b3f96717ae9e440d84f896575c032529, type: 3}
+  - {fileID: 8300000, guid: d5a7c9b400184ed9b743ae04d0dd8d24, type: 3}
+  - {fileID: 8300000, guid: 45c2745221be48388e86d42e97daf405, type: 3}
+  - {fileID: 8300000, guid: afdfd796767e47c2a1582cc746b95898, type: 3}
+  - {fileID: 8300000, guid: 4c7d8bade46f4a78b812899091dcc9a2, type: 3}
+  - {fileID: 8300000, guid: 9141436e21464161bc78e8f8365859f7, type: 3}
+  - {fileID: 8300000, guid: ffdaafde30a8419a90084f1db2f4f12e, type: 3}
+  - {fileID: 8300000, guid: 9195d232cc2943ffaedd5f2454651428, type: 3}
+  - {fileID: 8300000, guid: 85bd88cc3c214074b70418ce72b1f925, type: 3}
+  - {fileID: 8300000, guid: e59a464831a14151979b19684f6f9d34, type: 3}
+  - {fileID: 8300000, guid: f2bdd4f101074fa5a53c1daf164afca6, type: 3}
+  - {fileID: 8300000, guid: e1e1daa809eb44f299cdcb41e5a2aae3, type: 3}
+  sampleCycles: 0300000006000000090000000d0000000e000000130000001a0000002100000029000000310000003c000000450000004f000000
   volume: 0.9
   responseTime: 0.15
   offThrottleCutoff: 1800
@@ -783,8 +796,17 @@ MonoBehaviour:
   asphaltSkidVolume: 0.9
   grassRollVolume: 0.15
   snowRollVolume: 0.15
+  skidVolumeMultiplier: 2
+  skidSlipSpeed: 1.5
+  skidSlipRatio: 0.18
+  minimumAudioSpeed: 0.25
+  fullAudioSpeed: 10
   audioFadeTime: 0.2
+  audioNearDistance: 10
+  audioFarDistance: 55
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
   maxTractionForce: 0
+  slipSpeed: 0
+  isSkidding: 0

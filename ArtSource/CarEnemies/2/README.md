@@ -21,9 +21,12 @@ plain silver hub and five lug nuts, transparent square background, no text,
 perspective or external shadow.
 
 The sprite import sizes provide the final relative scale; the prefab has no
-runtime visual resizing script. Assign the whole prefab to an EnemySpawner's
+runtime visual resizing script. Its root X scale is negative so the whole
+assembly (artwork, wheels and colliders) faces left toward the approaching player.
+EnemyCar's wheel motors drive left. Assign the whole prefab to an EnemySpawner's
 Enemy Prefab field to use it.
 
-Validation: 15 checks passed in the isolated Unity 6000.3.2f1 project, including
-idle settling, trigger activation, forward travel, suspension attachment and
-terrain surface detection. Preview: `Library/CodexChecks/SedanPreview.png`.
+Validation: 30 checks passed in the isolated Unity 6000.3.2f1 project for both
+enemy prefabs, including idle settling, leftward travel, wheel attachment,
+grass contact and proximity spawning with the correct facing. Log:
+`Library/CodexChecks/EnemyDirection.log`.

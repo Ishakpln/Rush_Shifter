@@ -75,8 +75,8 @@ public sealed class EngineSoundEditor : Editor
         }
 
         string root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
-        string script = Path.Combine(root, "ArtSource/prepare_engine_sounds.py");
-        if (!File.Exists(script)) throw new FileNotFoundException("Cannot find ArtSource/prepare_engine_sounds.py.");
+        string script = ProjectBuildAssets.EnginePreparationScript;
+        if (!File.Exists(script)) throw new FileNotFoundException("Cannot find the assigned engine preparation script.", script);
         string cache = Path.Combine(root, "Library/EngineSoundBuild");
         Directory.CreateDirectory(cache);
         string request = Path.Combine(cache, Guid.NewGuid().ToString("N") + ".request.json");

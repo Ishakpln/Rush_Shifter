@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &17648369017286430
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 400100000}
+  - component: {fileID: 11400000}
+  - component: {fileID: 11400001}
+  m_Layer: 0
+  m_Name: Tear
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400100000
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17648369017286430}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17648369017286430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5043b481a8de4a079503ae7cdc01903c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TearVehicleTransition
+  duration: 2
+  slowMotionScale: 0.2
+  timeBlendDuration: 0.3
+  engineFadeDuration: 0.25
+  slowMotionSound: {fileID: 8300000, guid: 51804898b0fdd944faccfb9192a16868, type: 3}
+  slowMotionSoundVolume: 1
+  slowMotionSoundFullVolumeSpeed: 20
+  electricitySound: {fileID: 8300000, guid: b8b23a984dd5bae4784fe9d950b90f41, type: 3}
+  electricityVolume: 0.6
+  electricityFadeOutDuration: 0.4
+  afterTransformingSound: {fileID: 8300000, guid: b50b04b421f11ae4f999de3cba054195, type: 3}
+  afterTransformingVolume: 0.427
+  pieceCount: 23
+  slicingIrregularity: 0.176
+  assemblyGap: 0.3
+  migrationAcceleration: 2
+  forwardOffsetCoefficient: 0.3
+  maxForwardOffset: 8
+  placementClearance: 0.1
+  placementSearchDistance: 20
+  pathSpread: 1
+  maxPieceRotation: 23.9
+  randomizeEachTime: 1
+  seed: 1741
+  lightningPrefab: {fileID: 232503731788373732, guid: 97f5b152f8835fa46a85fe96c951624d, type: 3}
+  sparkPrefab: {fileID: 11400000, guid: d356b93d6672441789fd27f09e9856a3, type: 3}
+  pieceDepartureSound: {fileID: 0}
+  pieceArrivalSound: {fileID: 0}
+  pieceDepartureVolume: 0.22
+  pieceArrivalVolume: 0.28
+  afterLightningDuration: 1.5
+  afterLightningBolts: 32
+  afterLightningIntensity: 5
+  afterLightningPeriod: 0.1
+  afterLightningWidth: 0.7
+--- !u!114 &11400001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17648369017286430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 10
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 37c15f1ac94647f994c3ae4c785c43bd, type: 2}

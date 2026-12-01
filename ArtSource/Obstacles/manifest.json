@@ -1,0 +1,18 @@
+{
+  "validation": "55 native Unity Play Mode checks passed",
+  "unity": "6000.3.2f1",
+  "art_tool": "built-in image_gen",
+  "sprites": {
+    "ConcreteRoadblock.png": "257a04f4a402bc99cfe31c28b864a4e9d3aaa5d37ab294c9d3f185a7d04c516c",
+    "FallenTree.png": "74b6423d9e9f6af4c1940624353a70609a052c586b1b710b82dece82269d4917",
+    "GiantBoulder.png": "e9575bbb1b4254af1deb10c67ea412d827aa830c66a773d231d2d8d5ed35877c",
+    "WoodPlank.png": "420886e037be596ba278f630c27cd16db50d93a9929fd0ff9e17da9f1eaf4c5e"
+  },
+  "prefabs": [
+    "ConcreteRoadblock.prefab",
+    "FallenTree.prefab",
+    "GiantBoulder.prefab",
+    "ObstacleProjectile.prefab",
+    "WoodenBarricade.prefab"
+  ]
+}

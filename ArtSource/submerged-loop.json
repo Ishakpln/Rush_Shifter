@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "source": "myaudio.wav",
+      "sha256": "1068fcf895a246c6489d9b2b2ef8451e6475ec08121b5ef6791eef038db886b2"
+    },
+    {
+      "source": "myaudio2.wav",
+      "sha256": "1ab1c5a0ade31a293fd2763130974db1f5858e954337af97fdd67e23090f3d8d"
+    },
+    {
+      "source": "myaudio3.wav",
+      "sha256": "4da8e764db8aefee5bffbd46b1553efdea2912a08f5aaa96f805954027e53019"
+    },
+    {
+      "source": "myaudio4.wav",
+      "sha256": "94464b46ec70d38f8a94391b7798a6a9350e3bd78aed4fc9c828d39ac41d6a89"
+    }
+  ],
+  "seconds": 10.931065759637189,
+  "crossfade_seconds": 0.22,
+  "rms": 0.14,
+  "peak": 0.59191456923908
+}

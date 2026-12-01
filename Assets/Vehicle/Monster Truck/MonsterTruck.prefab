@@ -179,11 +179,20 @@ MonoBehaviour:
   asphaltSkidVolume: 0.9
   grassRollVolume: 0.15
   snowRollVolume: 0.15
+  skidVolumeMultiplier: 2
+  skidSlipSpeed: 1.5
+  skidSlipRatio: 0.18
+  minimumAudioSpeed: 0.25
+  fullAudioSpeed: 10
   audioFadeTime: 0.2
+  audioNearDistance: 10
+  audioFarDistance: 55
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
   maxTractionForce: 0
+  slipSpeed: 0
+  isSkidding: 0
 --- !u!1 &1460516161280371925
 GameObject:
   m_ObjectHideFlags: 0
@@ -363,11 +372,20 @@ MonoBehaviour:
   asphaltSkidVolume: 0.9
   grassRollVolume: 0.15
   snowRollVolume: 0.15
+  skidVolumeMultiplier: 2
+  skidSlipSpeed: 1.5
+  skidSlipRatio: 0.18
+  minimumAudioSpeed: 0.25
+  fullAudioSpeed: 10
   audioFadeTime: 0.2
+  audioNearDistance: 10
+  audioFarDistance: 55
   currentSurface: -1
   currentFriction: 0
   tractionForce: 0
   maxTractionForce: 0
+  slipSpeed: 0
+  isSkidding: 0
 --- !u!1 &5502645963251691439
 GameObject:
   m_ObjectHideFlags: 0
@@ -417,7 +435,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aac0b6aa7960e54f81817c8c2fd9f92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Car
-  maxUsability: 0
+  maxDurability: 100
+  durabilityDrainPerSecond: 1
   health: 100
   vehicleName: Monster Truck
   previewSprite: {fileID: -5744033989156091507, guid: 05e7de80f1df6ae4cb242b2bd2d50eb2, type: 3}
@@ -551,15 +570,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EngineSound
   samples:
-  - {fileID: 8300000, guid: e59c5ad3d7a841bfb9c44f4e4dae2ae4, type: 3}
-  - {fileID: 8300000, guid: fa837974352f4beba4db080f3be8b10a, type: 3}
-  - {fileID: 8300000, guid: f61ea1ef9a224738871506cc2dff2194, type: 3}
-  - {fileID: 8300000, guid: d35f279f0d8e453ebce024c1738574f1, type: 3}
-  - {fileID: 8300000, guid: 146b772971df462998139bd3d00e9a67, type: 3}
-  - {fileID: 8300000, guid: 10e477c7801a4cfd875ca025cc505279, type: 3}
-  - {fileID: 8300000, guid: 9ed64ee7ea1e48c3b26a46d75a1ac00f, type: 3}
-  - {fileID: 8300000, guid: a916811f6d314759a3d2a49d2794a326, type: 3}
-  sampleCycles: 0a0000000a000000180000001e00000025000000260000002600000026000000
+  - {fileID: 8300000, guid: fbb23d1eddd645e59b2bb2a56b810896, type: 3}
+  - {fileID: 8300000, guid: 77ebf1c785534c439d30a7e8384b3ac8, type: 3}
+  - {fileID: 8300000, guid: da9bbb0bb3db4e8f92c5981d52a2f19d, type: 3}
+  - {fileID: 8300000, guid: 928f4ad40d26445da73410ce3bef3773, type: 3}
+  - {fileID: 8300000, guid: 74c474a61747406dac05fa70f391e7f5, type: 3}
+  - {fileID: 8300000, guid: 4c211940fdef4ec89dab1cd0a4831e5f, type: 3}
+  - {fileID: 8300000, guid: ef04479ff84046389fa0aec823819599, type: 3}
+  - {fileID: 8300000, guid: c9280848dbc64366bc976b9eb22bee42, type: 3}
+  - {fileID: 8300000, guid: 8185e9fe7af348508fd4e6d003d247dc, type: 3}
+  - {fileID: 8300000, guid: 974c5ae749cc44f595bf37e2b8bbcb44, type: 3}
+  - {fileID: 8300000, guid: 2bded8e8b57d4ab99841147e24e1a5e3, type: 3}
+  sampleCycles: 0a0000000a000000180000001e00000025000000260000002600000026000000260000002600000026000000
   volume: 0.9
   responseTime: 0.15
   offThrottleCutoff: 1800

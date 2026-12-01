@@ -33,10 +33,13 @@ public sealed class TerrainStreaming : MonoBehaviour
     public void UnregisterActor(GameObject actor) { if (actor != null) actors.Remove(actor); }
 
     public void EnsureGroundAt(float worldX)
+        => EnsureGroundBetween(worldX - 10f, worldX + 10f);
+
+    public void EnsureGroundBetween(float left, float right)
     {
         Refresh();
         wanted.Clear();
-        AddRange(worldX - 10f, worldX + 10f);
+        AddRange(left, right);
         foreach (var chunk in wanted) { chunk.gameObject.SetActive(true); active.Add(chunk); }
         wanted.Clear();
     }

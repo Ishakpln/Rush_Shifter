@@ -23,7 +23,7 @@ public sealed class PaperVehicleTransition : VehicleTransition
     protected override void OnBegin()
     {
         Vehicle source = Context.Source;
-        Shader shader = Resources.Load<Shader>("VehiclePaper");
+        Shader shader = ProjectAssets.Current.VehiclePaper;
         if (shader == null) throw new InvalidOperationException("VehiclePaper shader is missing.");
         before = VehicleSnapshot.Capture(source);
         after = VehicleSnapshot.Capture(Context.Target);

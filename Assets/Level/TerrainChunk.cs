@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.U2D;
 
-[DisallowMultipleComponent]
-public sealed class TerrainChunk : MonoBehaviour
+[ExecuteAlways, DisallowMultipleComponent]
+public sealed partial class TerrainChunk : MonoBehaviour
 {
     [SerializeField, HideInInspector] private Vector3 roadStart;
     [SerializeField, HideInInspector] private Vector3 roadEnd;
@@ -27,11 +27,21 @@ public sealed class TerrainChunk : MonoBehaviour
     public void SetColliderNeighbors(Vector2 second, Vector2 penultimate)
     { secondRoadPoint = second; penultimateRoadPoint = penultimate; }
 
+    private void OnEnable() { ApplySortingLayer(); InitializeDecor(); }
+
+    private void ApplySortingLayer()
+    {
+        if (TryGetComponent<SpriteShapeRenderer>(out var renderer))
+            renderer.sortingLayerName = TerrainData.SortingLayerName;
+    }
+
     public void Configure(Vector3 start, Vector3 end, Bounds bounds, TerrainData.BuildSettings section, SpriteShape profile = null)
     {
         roadStart = start; roadEnd = end; localBounds = bounds;
         settings = JsonUtility.FromJson<TerrainData.BuildSettings>(JsonUtility.ToJson(section));
         sourceProfile = profile;
+        ApplySortingLayer();
+        if (decor.Length > 0) RegenerateDecor();
     }
 
     public Bounds WorldBounds

@@ -110,7 +110,7 @@ public sealed class TerrainWorkshop : MonoBehaviour
     private void Update()
     {
         if (stage != null && stage.CurrentVehicle != null) stage.CurrentVehicle.ControlsEnabled = !editingFields;
-        if (Ready && !editingFields && Input.GetKeyDown(KeyCode.R)) ResetCar();
+        if (Ready && !editingFields && Input.GetKeyDown(KeyCode.R)) stage.RecoverVehicle();
     }
 
     public void ResetCar()
@@ -147,6 +147,28 @@ public sealed class TerrainWorkshop : MonoBehaviour
         return float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float parsed) && !float.IsNaN(parsed) && !float.IsInfinity(parsed) ? parsed : value;
     }
 
+    private string VehicleChunkLabel
+    {
+        get
+        {
+            TerrainData terrain = Terrain;
+            if (terrain == null || terrain.Chunks.Count == 0) return "Vehicle chunk: No chunks";
+            Rigidbody2D body = stage != null && stage.CurrentVehicle != null ? stage.CurrentVehicle.Body : null;
+            if (body == null) return "Vehicle chunk: No vehicle";
+            // Use the chassis physics position so the label also works in the
+            // air/water and immediately after resetting or switching vehicles.
+            // At a shared endpoint, report the later chunk in the track.
+            float x = body.position.x;
+            for (int i = terrain.Chunks.Count - 1; i >= 0; i--)
+            {
+                TerrainChunk chunk = terrain.Chunks[i];
+                if (chunk != null && x >= chunk.MinX && x <= chunk.MaxX)
+                    return $"Vehicle chunk: {i + 1} / {terrain.Chunks.Count} ({chunk.SurfaceType})";
+            }
+            return "Vehicle chunk: Outside terrain / in a gap";
+        }
+    }
+
     private void OnGUI()
     {
         float width = Mathf.Min(340f, Screen.width * .42f);
@@ -159,8 +181,10 @@ public sealed class TerrainWorkshop : MonoBehaviour
         {
             GUILayout.Label(status ?? "Preparing terrain..."); GUILayout.EndArea(); return;
         }
+        GUILayout.Label(VehicleChunkLabel);
         scroll = GUILayout.BeginScrollView(scroll);
         GUILayout.Label("Build in Play mode. Finish Terrain saves the level before you stop.");
+        if (stage != null && !string.IsNullOrEmpty(stage.VisibleMessage)) GUILayout.Label(stage.VisibleMessage);
         TerrainData.BuildSettings s = Terrain.BuilderSettings;
         GUILayout.Label("Next chunk settings");
 #if UNITY_EDITOR
@@ -195,7 +219,8 @@ public sealed class TerrainWorkshop : MonoBehaviour
             if (GUILayout.Button("Rebuild Selected Chunk")) Execute(Command.RebuildChunk);
             if (GUILayout.Button("Repair Surface Rendering (All Chunks)")) Execute(Command.RepairSurfaceRendering);
             if (GUILayout.Button("Delete Selected Chunk")) Execute(Command.DeleteChunk);
-            if (GUILayout.Button("Test From Selected Chunk / R")) ResetCar();
+            if (GUILayout.Button("Test From Selected Chunk")) ResetCar();
+            if (GUILayout.Button("Recover Vehicle / R")) stage.RecoverVehicle();
         }
         GUILayout.Space(8);
         GUILayout.Label("Vehicle slots (number keys also switch)");

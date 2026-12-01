@@ -11,7 +11,10 @@ TagManager:
   - 
   - Water
   - UI
-  - Bouncable
+  - Enemy
+  - Obstacle
+  - ParallaxBackground
+  - WorldLighting
   - 
   - 
   - 
@@ -33,16 +36,19 @@ TagManager:
   - 
   - 
   - 
-  - 
-  - 
-  - 
-  - 
+  - VehiclePreview
   m_SortingLayers:
   - name: Background
     uniqueID: 2094711304
     locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Water
+    uniqueID: 1480329451
+    locked: 0
+  - name: Terrain
+    uniqueID: 1480329452
     locked: 0
   m_RenderingLayers:
   - Default

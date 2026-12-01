@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc7b32b9f65145b692ff565f98d0cefc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainWorkshop
-  sourceLevel: {fileID: 0}
+  sourceLevel: {fileID: 3351086530746244535, guid: bf3b7d917bcae0047894acca8b30dad5, type: 3}
   sourceTerrain: {fileID: 0}
   profile: {fileID: 11400000, guid: a510525f9c0b0044988aef9bd1054a49, type: 2}
   terrainMaterial: {fileID: 0}
@@ -172,11 +172,21 @@ MonoBehaviour:
   - {fileID: 920743039678986919, guid: b8564e0062df9e44e8e588a2a4934481, type: 3}
   - {fileID: 7339325098057873812, guid: d8a21298959e94f47876f16bd11a5727, type: 3}
   - {fileID: 5502645963251691439, guid: b9c98d5addc59e045afc924bc13e3d97, type: 3}
+  - {fileID: 6386820411115193899, guid: 4e2b86fa8b83ed6489d6de23e6a3d93e, type: 3}
+  - {fileID: 3604544671858834555, guid: 2d756f22887aa5e43a9c193f10fc5c64, type: 3}
+  - {fileID: 3479035001376620367, guid: 3373f36ba6d455d40a20b9b18b6e6cb5, type: 3}
+  - {fileID: 4990360730636987786, guid: 98ed6151b8850894c9f6d4bd10a2b1bf, type: 3}
+  - {fileID: 4415104058547528721, guid: ff826f3226830fa4d99856561a0a72d9, type: 3}
+  - {fileID: 2519463711806277571, guid: 1e6ca1982ce307a498ffd0a9f5b36561, type: 3}
+  - {fileID: 5363106548875982651, guid: 1b198cbe60708f940a31c609e06c8252, type: 3}
+  - {fileID: 9100204945676462042, guid: 222eabb52ac77ca42baa0e0fafe92010, type: 3}
+  - {fileID: 5614539176672261388, guid: 0396b51af17f9c34f8aa014c216c2196, type: 3}
+  - {fileID: 1899300968747259672, guid: cae0f53cb080fb6428026315641a64f0, type: 3}
+  - {fileID: 192981857039666676, guid: b9b15c6b87f40254aa69541ea1dae35c, type: 3}
   followCamera: {fileID: 519420033}
   stage: {fileID: 0}
   savePath: Assets/Level/lv5/Level.prefab
   workingLevel: {fileID: 0}
-  selectedChunk: 0
   physicsPoses: []
 --- !u!114 &900004
 MonoBehaviour:
@@ -190,6 +200,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 738fb852048d464bba241b3e5ba96adc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundMusic
+  musicTracks:
+  - {fileID: 8300000, guid: 60c7cd3beff31ef4aa38cec141468185, type: 3}
+  - {fileID: 8300000, guid: c5de1101f0744e5db9d7aa817ad89ee0, type: 3}
+  - {fileID: 8300000, guid: 45c57283167d4addb5d88d0069743cf2, type: 3}
   musicClip: {fileID: 8300000, guid: 60c7cd3beff31ef4aa38cec141468185, type: 3}
   musicVolume: 0.35
   switchDuration: 0.2
@@ -209,6 +223,7 @@ GameObject:
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
   - component: {fileID: 519420033}
+  - component: {fileID: 519420034}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -363,6 +378,19 @@ MonoBehaviour:
   zoomSmoothTime: 0.8
   groundScreenPadding: 1.5
   groundHeightSmoothTime: 0.6
+--- !u!114 &519420034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4393bcc276f24771b951906ab7f01646, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BackgroundCamera
+  orthographicSize: 0
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -373,7 +401,7 @@ GameObject:
   m_Component:
   - component: {fileID: 619394802}
   - component: {fileID: 619394801}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Global Light 2D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -400,7 +428,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 0000000008c2da7c
+  m_ApplyToSortingLayers: 0000000008c2da7cec083c58
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0

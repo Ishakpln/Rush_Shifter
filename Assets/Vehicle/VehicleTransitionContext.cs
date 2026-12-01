@@ -135,6 +135,10 @@ public sealed class VehicleTransitionContext
         private readonly bool[] engineMuted;
         private readonly float[] engineGains;
         private readonly bool[] engineSources;
+        private readonly HelicopterAudio[] helicopterAudio;
+        private readonly float[] helicopterGains;
+        private readonly PlaneAudio[] planeAudio;
+        private readonly float[] planeGains;
         private readonly bool controlsEnabled;
         private readonly bool wasTransforming;
         private readonly WheelJoint2D[] motors;
@@ -156,7 +160,12 @@ public sealed class VehicleTransitionContext
             engines = owner.GetComponentsInChildren<EngineSound>(true);
             engineMuted = engines.Select(e => e.TransitionMuted).ToArray();
             engineGains = engines.Select(e => e.TransitionVolumeMultiplier).ToArray();
-            engineSources = audio.Select(a => engines.Any(e => e.GetComponent<AudioSource>() == a)).ToArray();
+            helicopterAudio = owner.GetComponentsInChildren<HelicopterAudio>(true);
+            helicopterGains = helicopterAudio.Select(h => h.TransitionVolumeMultiplier).ToArray();
+            planeAudio = owner.GetComponentsInChildren<PlaneAudio>(true);
+            planeGains = planeAudio.Select(p => p.TransitionVolumeMultiplier).ToArray();
+            engineSources = audio.Select(a => engines.Any(e => e.GetComponent<AudioSource>() == a)
+                || helicopterAudio.Any(h => h.Owns(a)) || planeAudio.Any(p => p.Owns(a))).ToArray();
         }
 
         public void Suspend(bool suspendPhysics = true)
@@ -164,7 +173,13 @@ public sealed class VehicleTransitionContext
             if (vehicle != null) { vehicle.ControlsEnabled = false; vehicle.IsTransforming = true; }
             foreach (var motor in motors) if (motor != null) motor.useMotor = false;
             if (suspendPhysics)
+            {
                 foreach (var body in bodies) if (body != null) body.simulated = false;
+            }
+            else
+            {
+                foreach (var body in bodies) if (body != null) body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            }
         }
 
         public void Hold(bool show, bool suspendPhysics, float audioGain)
@@ -177,6 +192,10 @@ public sealed class VehicleTransitionContext
 
         public void SetAudioGain(float gain)
         {
+            for (int i = 0; i < planeAudio.Length; i++)
+                if (planeAudio[i] != null) planeAudio[i].TransitionVolumeMultiplier = planeGains[i] * gain;
+            for (int i = 0; i < helicopterAudio.Length; i++)
+                if (helicopterAudio[i] != null) helicopterAudio[i].TransitionVolumeMultiplier = helicopterGains[i] * gain;
             for (int i = 0; i < audio.Length; i++)
                 if (audio[i] != null) audio[i].mute = muted[i] || !engineSources[i] || gain <= 0f;
             for (int i = 0; i < engines.Length; i++)
@@ -202,6 +221,10 @@ public sealed class VehicleTransitionContext
                 engines[i].TransitionVolumeMultiplier = engineGains[i];
                 engines[i].TransitionMuted = engineMuted[i];
             }
+            for (int i = 0; i < helicopterAudio.Length; i++)
+                if (helicopterAudio[i] != null) helicopterAudio[i].TransitionVolumeMultiplier = helicopterGains[i];
+            for (int i = 0; i < planeAudio.Length; i++)
+                if (planeAudio[i] != null) planeAudio[i].TransitionVolumeMultiplier = planeGains[i];
             for (int i = 0; i < motors.Length; i++) if (motors[i] != null) motors[i].useMotor = motorEnabled[i];
             if (vehicle != null) { vehicle.ControlsEnabled = controlsEnabled; vehicle.IsTransforming = wasTransforming; }
         }

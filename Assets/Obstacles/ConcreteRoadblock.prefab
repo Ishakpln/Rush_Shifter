@@ -1,0 +1,288 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &555259169103729188
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3228847410003328794}
+  - component: {fileID: 1822959200527165251}
+  m_Layer: 7
+  m_Name: Artwork
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3228847410003328794
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555259169103729188}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7695645210588949476}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1822959200527165251
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555259169103729188}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 48bcb42787839674ab03d587bd5b5feb, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 3
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 377106081, guid: fe53120957f1fe54dbf743ee1d2cae05, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 3.2, y: 1.0443588}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!1 &5946421688078286889
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7695645210588949476}
+  - component: {fileID: 5446831023037813287}
+  - component: {fileID: 9123888703416654931}
+  - component: {fileID: 144780579662154086}
+  m_Layer: 7
+  m_Name: ConcreteRoadblock
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7695645210588949476
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5946421688078286889}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3228847410003328794}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &5446831023037813287
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5946421688078286889}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 300
+  m_LinearDamping: 0.6
+  m_AngularDamping: 3
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 4
+--- !u!60 &9123888703416654931
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5946421688078286889}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 6200000, guid: 11959ab625d8db845bc7be5cc29e8b8b, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -1.3874213, y: 0.8750355}
+      - {x: -1.6019788, y: 0.18991518}
+      - {x: -1.5686018, y: 0.012738824}
+      - {x: 1.5694958, y: 0.00814566}
+      - {x: 1.598064, y: 0.18148723}
+      - {x: 1.3691527, y: 0.89299655}
+      - {x: 1.219437, y: 1.006294}
+      - {x: -1.2375338, y: 1.0311412}
+  m_UseDelaunayMesh: 1
+--- !u!114 &144780579662154086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5946421688078286889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: daf58e6d0e5f4a8b96a0f08933b0c0fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BreakableObstacle
+  health: 420
+  damagePerImpulse: 0.055
+  minimumImpactImpulse: 60
+  minimumImpactSpeed: 3.5
+  showHealthBar: 1
+  healthBarSize: {x: 2.5600002, y: 0.13}
+  healthBarOffset: 0.25
+  fullHealthColor: {r: 0.35, g: 1, b: 0.1, a: 1}
+  halfHealthColor: {r: 0.95, g: 1, b: 0.08, a: 1}
+  lowHealthColor: {r: 1, g: 0.12, b: 0.06, a: 1}
+  healthBarBackground: {r: 0.42, g: 0.42, b: 0.42, a: 1}
+  deathThrowVelocity: {x: 1.8, y: 3.6}
+  deathSpin: 300
+  deathDuration: 1.5
+  deathThrowScale: 1.15
+  breakup: 1
+  artwork: {fileID: 1822959200527165251}
+  fractureOutline:
+  - {x: -1.6, y: 0.16730875}
+  - {x: -1.5894331, y: 0.102146395}
+  - {x: -1.5859108, y: 0.08101266}
+  - {x: -1.575344, y: 0.021133738}
+  - {x: -1.5700605, y: 0.010566869}
+  - {x: -1.5647771, y: 0.0052834344}
+  - {x: -1.5577326, y: 0.0017611447}
+  - {x: -1.5524491, y: 0}
+  - {x: 1.5524491, y: 0.0017611447}
+  - {x: 1.5577326, y: 0.0035222895}
+  - {x: 1.5612549, y: 0.0052834344}
+  - {x: 1.5718217, y: 0.015850302}
+  - {x: 1.5735829, y: 0.019372592}
+  - {x: 1.575344, y: 0.024656026}
+  - {x: 1.5771052, y: 0.031700604}
+  - {x: 1.5859108, y: 0.082773805}
+  - {x: 1.6, y: 0.16730875}
+  - {x: 1.6, y: 0.17787562}
+  - {x: 1.5982388, y: 0.18492019}
+  - {x: 1.3780957, y: 0.8929004}
+  - {x: 1.3763347, y: 0.8981838}
+  - {x: 1.3728123, y: 0.9052284}
+  - {x: 1.3622454, y: 0.9175564}
+  - {x: 1.2970831, y: 0.98624104}
+  - {x: 1.2530545, y: 1.0320308}
+  - {x: 1.247771, y: 1.0373143}
+  - {x: 1.2424877, y: 1.0408366}
+  - {x: 1.2319207, y: 1.0443588}
+  - {x: -1.2319207, y: 1.0425977}
+  - {x: -1.2372042, y: 1.0408366}
+  - {x: -1.2442487, y: 1.0373143}
+  - {x: -1.2495322, y: 1.033792}
+  - {x: -1.3622454, y: 0.91579527}
+  - {x: -1.3728123, y: 0.90346724}
+  - {x: -1.3763347, y: 0.8964227}
+  - {x: -1.3780957, y: 0.89113927}
+  - {x: -1.5982388, y: 0.18315905}
+  - {x: -1.6, y: 0.17435333}
+  pieceCount: 9
+  fractureSeed: 7421
+  scatterSpeed: 2
+  upwardSpeed: 2.8
+  fragmentSpin: 160
+  debrisLifetime: 12
+  debrisMaterial: {fileID: 6200000, guid: 8d128f1c27dd29848b726fedb20b5e69, type: 2}
+  showDamageCracks: 1
+  crackWidth: 0.025
+  crackColor: {r: 0.12, g: 0.13, b: 0.16, a: 0.95}

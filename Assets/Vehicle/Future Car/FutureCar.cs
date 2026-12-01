@@ -69,6 +69,8 @@ public class FutureCar : Car
     [Tooltip("How quickly neutral flight brakes vertical movement. Lift stays between zero and twice the vehicle's weight.")]
     [SerializeField, Min(0.01f)] private float hoverStabilizationTime = 0.35f;
     [SerializeField, Min(0.01f)] private float transformationDuration = 0.65f;
+    [Tooltip("Extra durability lost per gameplay second only while flying, holding thrust, and commanding climb or descent together. Added to the normal durability drain.")]
+    [SerializeField, Min(0f)] private float flightManeuverDurabilityDrainPerSecond = 2f;
 
     [Header("Transformation Animation")]
     [SerializeField] private SpriteSequence[] wings = Array.Empty<SpriteSequence>();
@@ -83,6 +85,9 @@ public class FutureCar : Car
     public float TransformationProgress { get; private set; }
     public bool IsFlying => CurrentMode == Mode.Flying;
     public bool IsThrusting => isActiveAndEnabled && IsFlying && ControlsEnabled && thrustHeld;
+    public override bool ShowAirborneWindVisual => !IsThrusting;
+    protected override float AdditionalDurabilityDrainPerSecond => IsThrusting && FlightPitchInput != 0
+        ? flightManeuverDurabilityDrainPerSecond : 0f;
     protected override bool WheelDriveEnabled => !IsFlying && TransformationProgress <= 0f;
     protected override bool AllowGroundedBodyTorque => IsFlying;
 
@@ -130,7 +135,6 @@ public class FutureCar : Car
         if (IsTransforming) return;
         TransformationProgress = Mathf.MoveTowards(TransformationProgress, IsFlying ? 1f : 0f,
             Time.fixedDeltaTime / Mathf.Max(0.01f, transformationDuration));
-        if (IsFlying) LimitFlightPitch();
         // Update sprite scale before sizing its attached folding hitbox.
         ApplyAnimation();
         ApplyWheelPhysics();
@@ -145,50 +149,9 @@ public class FutureCar : Car
         if (!IsFlying) base.ApplyBodyTorque(bodyTorque);
     }
 
-    private void LimitFlightPitch()
-    {
-        if (Body == null) return;
-        float pitch = FlightPitch;
-        float boundedPitch = Mathf.Clamp(pitch, -PitchLimit, PitchLimit);
-        float correction = boundedPitch - pitch;
-        if (Mathf.Abs(correction) > 0.0001f)
-        {
-            // Correct the entire suspension together, preserving world momentum
-            // and joint alignment if flight starts at a steep/upside-down angle.
-            Vector2 pivot = Body.position;
-            Quaternion rotation = Quaternion.Euler(0f, 0f, correction);
-            foreach (Rigidbody2D part in parts)
-            {
-                if (part == null || !part.simulated || part.bodyType != RigidbodyType2D.Dynamic) continue;
-                part.position = pivot + (Vector2)(rotation * (Vector3)(part.position - pivot));
-                part.rotation += correction;
-            }
-        }
-        float step = Time.fixedDeltaTime;
-        if (step > 0f)
-            Body.angularVelocity = Mathf.Clamp(Body.angularVelocity,
-                (-PitchLimit - boundedPitch) / step, (PitchLimit - boundedPitch) / step);
-    }
-
     private void ApplyFlightPitch()
     {
-        if (Body == null || Body.inertia <= 0f || Time.fixedDeltaTime <= 0f) return;
-        float torqueLimit = BodyTorqueLimit;
-        float step = Time.fixedDeltaTime;
-        int direction = FlightPitchInput;
-        float desiredSpeed = 0f;
-        if (PitchLimit > 0f)
-        {
-            float targetPitch = direction * PitchLimit;
-            float error = (targetPitch - FlightPitch) * Mathf.Deg2Rad;
-            float acceleration = torqueLimit / Body.inertia;
-            // Use the same torque and angular braking for pitching either way
-            // and returning to level when both controls are released.
-            desiredSpeed = Mathf.Sign(error) * Mathf.Min(Mathf.Abs(error) / step,
-                Mathf.Sqrt(2f * acceleration * Mathf.Abs(error))) * Mathf.Rad2Deg;
-        }
-        float torque = (desiredSpeed - Body.angularVelocity) * Mathf.Deg2Rad * Body.inertia / step;
-        Body.AddTorque(Mathf.Clamp(torque, -torqueLimit, torqueLimit));
+        VehiclePitchControl.Apply(Body, PitchLimit, FlightPitchInput * PitchLimit, BodyTorqueLimit);
     }
 
     protected override void ApplyAdditionalForces()

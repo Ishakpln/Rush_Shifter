@@ -35,7 +35,7 @@ public class Wheel : MonoBehaviour
     [SerializeField, Min(0.01f)] private float audioFarDistance = 55f;
 
     [Header("Current Contact")]
-    [Tooltip("Detected automatically during play. None means the wheel is not touching a configured terrain surface.")]
+    [Tooltip("Detected automatically during play. Obstacle contacts have no terrain type, but still provide grip.")]
     [SerializeField] private TerrainData.TerrainType currentSurface = TerrainData.TerrainType.None;
     [Tooltip("The assigned surface friction coefficient used by the traction calculation.")]
     [SerializeField] private float currentFriction;
@@ -56,6 +56,7 @@ public class Wheel : MonoBehaviour
 
     private const float MaximumGripMultiplier = 2f;
     private readonly List<ContactPoint2D> contacts = new List<ContactPoint2D>(8);
+    private int obstacleLayer;
     private CircleCollider2D wheelCollider;
     private Rigidbody2D wheelBody;
     private Rigidbody2D[] vehicleBodies;
@@ -73,6 +74,7 @@ public class Wheel : MonoBehaviour
 
     private void Awake()
     {
+        obstacleLayer = LayerMask.NameToLayer("Obstacle");
         wheelCollider = GetComponent<CircleCollider2D>();
         wheelBody = wheelCollider.attachedRigidbody;
         vehicle = GetComponentInParent<Vehicle>();
@@ -150,7 +152,12 @@ public class Wheel : MonoBehaviour
             HasSurfaceContact = false;
             currentSurface = TerrainData.TerrainType.None;
             friction = defaultFriction;
-            if (TryGetContactSurface(ground, out TerrainData.TerrainType surface))
+            if (ground.gameObject.layer == obstacleLayer)
+            {
+                HasSurfaceContact = true;
+                friction = 1f;
+            }
+            else if (TryGetContactSurface(ground, out TerrainData.TerrainType surface))
             {
                 HasSurfaceContact = true;
                 currentSurface = surface;

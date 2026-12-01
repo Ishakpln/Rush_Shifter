@@ -1,0 +1,171 @@
+[
+  {
+    "asset": "Assets/Backgrounds/Close/Hill.png",
+    "size": [
+      3840,
+      1894
+    ],
+    "repaired": true,
+    "border_width": 256,
+    "center_unchanged": true,
+    "wrap_rgba_equal": true,
+    "original_sha256": "d610122b6954e9bf05970a024f0a54deba8ad66d5701245311a8c1989125dca4",
+    "output_sha256": "66ec37cc8ba53bf75a500e2becfde52e987703ba415c31e73f859489a591246e"
+  },
+  {
+    "asset": "Assets/Backgrounds/Close/Hill2.png",
+    "size": [
+      1672,
+      941
+    ],
+    "repaired": true,
+    "border_width": 209,
+    "center_unchanged": true,
+    "wrap_rgba_equal": true,
+    "original_sha256": "18bed8efc80cd0d7fc0ca6d9a79374d5a88973848c519d05875876545322dd15",
+    "output_sha256": "3a3f2612b43435c1a0220a84e3360f3355ba9f34cdaf3220b2ae9a686295045b"
+  },
+  {
+    "asset": "Assets/Backgrounds/Distant/Mountains.png",
+    "size": [
+      1672,
+      941
+    ],
+    "repaired": true,
+    "border_width": 209,
+    "center_unchanged": true,
+    "wrap_rgba_equal": true,
+    "original_sha256": "c2ef9dfd1a2b12c46550dd1ca0df27b68fa8bd929ca68c0b042e543b0d9d7a10",
+    "output_sha256": "1adcd9617acc067aac95f80e2f0008f826fa0cccdeb0bc3f9bed647d83fe030d"
+  },
+  {
+    "asset": "Assets/Backgrounds/Distant/Mountains2.png",
+    "size": [
+      1672,
+      941
+    ],
+    "repaired": true,
+    "border_width": 209,
+    "center_unchanged": true,
+    "wrap_rgba_equal": true,
+    "original_sha256": "7dc0941178508b854a1ea689e330b108fe948bfcc6a24a93f1d4231910feb156",
+    "output_sha256": "215844aed05ca407df27060f6b5f1683d11c759794e1865aff94ab0fbb2af8a2"
+  },
+  {
+    "asset": "Assets/Backgrounds/Distant/sunset_sky.png",
+    "size": [
+      1672,
+      941
+    ],
+    "repaired": true,
+    "border_width": 209,
+    "center_unchanged": true,
+    "wrap_rgba_equal": true,
+    "original_sha256": "df34657f968027fe046aaf3e7d25ad3b5bc027f75acc516f3a8bd6b403c077e0",
+    "output_sha256": "53c6276f41902f8902673db983b43a4d8ff62d94799259408ab27c57303e710c"
+  },
+  {
+    "asset": "Assets/Backgrounds/Intermiediate/city_ocean_parallax.png",
+    "size": [
+      6688,
+      3340
+    ],
+    "repaired": true,
+    "border_width": 256,
+    "center_unchanged": true,
+    "wrap_rgba_equal": true,
+    "original_sha256": "472ae7cf03c697070f95adee90eb3d2039cbdf5f2a90fd9cb70bcae7e595ee10",
+    "output_sha256": "b6366a8a8d89f3479e0d3c47d2cf89853b8d3798f7e0bf8528b948ff7790be07"
+  },
+  {
+    "asset": "Assets/Backgrounds/Intermiediate/Hill.png",
+    "size": [
+      1672,
+      941
+    ],
+    "repaired": true,
+    "border_width": 209,
+    "center_unchanged": true,
+    "wrap_rgba_equal": true,
+    "original_sha256": "6a47cbd2d457f8cc26c6464bdc1f54f7d1a1ebb69d5d144f7e0d46a01ac59c67",
+    "output_sha256": "1fb7616926d8c78c942bce4a2139195c534a8741dbf440c787090debf81e15c7"
+  },
+  {
+    "asset": "Assets/Backgrounds/Intermiediate/Hills.png",
+    "size": [
+      1672,
+      941
+    ],
+    "repaired": true,
+    "border_width": 209,
+    "center_unchanged": true,
+    "wrap_rgba_equal": true,
+    "original_sha256": "0f07d33fd63d230989a8132b81cfe812ab4ee36062a17d6b22ea6d141fd1b05d",
+    "output_sha256": "c23cd68bb2e759b089b7263dc07dca9dd2fadf4808b5e4e496b01782447e317a"
+  },
+  {
+    "asset": "Assets/Backgrounds/Intermiediate/Mountains.png",
+    "size": [
+      1672,
+      941
+    ],
+    "repaired": true,
+    "border_width": 209,
+    "center_unchanged": true,
+    "wrap_rgba_equal": true,
+    "original_sha256": "49cee55de10d65df28cfafae9a94e67eefea83c5f23cb28cf3a4296971f9e908",
+    "output_sha256": "89b737074d8b57e01180ef7d5b5e7fd98040c569ea0fd507f45632487efc5f0f"
+  },
+  {
+    "asset": "Assets/Backgrounds/Level3/Hills-seamless.png",
+    "size": [
+      4180,
+      941
+    ],
+    "repaired": false,
+    "border_width": 0,
+    "center_unchanged": true,
+    "wrap_rgba_equal": true,
+    "original_sha256": "632f319dbc0877d8d07528a413cc5b93e8a79f0dd77b8a7da925486429367c12",
+    "output_sha256": "632f319dbc0877d8d07528a413cc5b93e8a79f0dd77b8a7da925486429367c12"
+  },
+  {
+    "asset": "Assets/Backgrounds/Level3/Meadow-seamless.png",
+    "size": [
+      6688,
+      2541
+    ],
+    "repaired": false,
+    "border_width": 0,
+    "center_unchanged": true,
+    "wrap_rgba_equal": true,
+    "original_sha256": "7ad8eebb6af9bd0ca6e360f4fe6b4d5113b9ce6fe9c4d03af164042c701f86ef",
+    "output_sha256": "7ad8eebb6af9bd0ca6e360f4fe6b4d5113b9ce6fe9c4d03af164042c701f86ef"
+  },
+  {
+    "asset": "Assets/Backgrounds/Level3/Mountains-seamless.png",
+    "size": [
+      2508,
+      941
+    ],
+    "repaired": false,
+    "border_width": 0,
+    "center_unchanged": true,
+    "wrap_rgba_equal": true,
+    "original_sha256": "547663a65e249fc8c4fe703efe6f6cb099bafb379107fee05e8c9a10505aad29",
+    "output_sha256": "547663a65e249fc8c4fe703efe6f6cb099bafb379107fee05e8c9a10505aad29"
+  },
+  {
+    "asset": "Assets/Backgrounds/Level3/Sky-seamless.png",
+    "size": [
+      2090,
+      941
+    ],
+    "repaired": false,
+    "border_width": 0,
+    "center_unchanged": true,
+    "wrap_rgba_equal": true,
+    "original_sha256": "7ca6200116dc6cc00393f769b6e7a394d545cd680977f781b7b6614917456ccb",
+    "output_sha256": "7ca6200116dc6cc00393f769b6e7a394d545cd680977f781b7b6614917456ccb"
+  }
+]

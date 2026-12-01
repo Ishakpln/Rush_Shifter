@@ -1,0 +1,86 @@
+{
+  "method": "simultaneous stereo afterburner layers; independent idle loops; smooth constant-power wrap crossfades; 18 Hz DC/subsonic cleanup; PCM import",
+  "afterburner_layers": [
+    {
+      "file": "1.wav",
+      "start_seconds": 0.15,
+      "end_seconds": 3.5,
+      "mix_weight": 0.38
+    },
+    {
+      "file": "2.wav",
+      "start_seconds": 0.65,
+      "end_seconds": 3.25,
+      "mix_weight": 0.3
+    },
+    {
+      "file": "3.wav",
+      "start_seconds": 1.8,
+      "end_seconds": 6.15,
+      "mix_weight": 0.32
+    }
+  ],
+  "source_hashes_unchanged": {
+    "Assets\\AudioFX\\Jet\\Afterburner\\1.wav": "ffb6eb91881a4ea4512f4cfbb7683de4453b2a14c3b327537e2afb07a9d14d3a",
+    "Assets\\AudioFX\\Jet\\Afterburner\\1.wav.meta": "8d842b2e52b4b062366b82913ed790613e80dba3bb7b82aa86d9fa91fcfa3bc6",
+    "Assets\\AudioFX\\Jet\\Afterburner\\2.wav": "f175bd15289dc4649cdf2b59d18e273e2eee1befb295cb1f6c624d6175a94533",
+    "Assets\\AudioFX\\Jet\\Afterburner\\2.wav.meta": "c31be6666097db2cf6fee18ebfd14c19b641d36bfed5f8afdffc141a4339a295",
+    "Assets\\AudioFX\\Jet\\Afterburner\\3.wav": "1bad89c0df71422b9ea7fbde0d7bf1332a065fdc9bf7b71e67e39b3e2aea8f63",
+    "Assets\\AudioFX\\Jet\\Afterburner\\3.wav.meta": "46b83f961cdbaaf6f894552fab5a26e2936ee484921ea5b76021970adcfbab92",
+    "Assets\\AudioFX\\Jet\\Idle\\1.wav": "23f00492ac48d15f15c04bce971c4676c7c58ff516ecb54dc4bf9e91754922f2",
+    "Assets\\AudioFX\\Jet\\Idle\\1.wav.meta": "08aaf37a988c33b09e01fd5f4e25d24abbd4c56f6b00e60f1390122cb38699c9",
+    "Assets\\AudioFX\\Jet\\Idle\\2.wav": "1e64eb849ebdc11cf24f05d6513d36db67c2e284c3d61c739402c80f33f2420a",
+    "Assets\\AudioFX\\Jet\\Idle\\2.wav.meta": "a25acbd0b4793fd6937105e34aebfeb8a8b2502b43d0f58e986a657a3c28d1ae"
+  },
+  "outputs": [
+    {
+      "path": "Assets/AudioFX/Jet/Afterburner/Loops/Afterburner.wav",
+      "seconds": 12.0,
+      "frames": 529200,
+      "sample_rate": 44100,
+      "channels": 2,
+      "rms_dbfs": -17.721132957554307,
+      "true_peak_dbtp": -4.1351713422298495,
+      "loop_sample_jump": 6.103515625e-05,
+      "ordinary_step_99_9": 0.10350958251953202,
+      "quietest_50ms_relative_to_median": 0.8416215407614298,
+      "wrap_50ms_relative_to_median": 0.9607339238880573,
+      "max_dc": 1.6954210069444444e-08,
+      "sha256": "45bc04c84d4e078ab2e1609c1b46ed8cf5ac042aa28321fcc4fc0cd913679f53"
+    },
+    {
+      "path": "Assets/AudioFX/Jet/Idle/Loops/Idle1.wav",
+      "seconds": 11.1,
+      "frames": 489510,
+      "sample_rate": 44100,
+      "channels": 2,
+      "rms_dbfs": -20.792657496728154,
+      "true_peak_dbtp": -9.596061339698537,
+      "loop_sample_jump": 6.103515625e-05,
+      "ordinary_step_99_9": 0.11857580566406334,
+      "quietest_50ms_relative_to_median": 0.6760530485838364,
+      "wrap_50ms_relative_to_median": 0.8035351545303198,
+      "max_dc": 1.4900004436834794e-08,
+      "sha256": "9c0f746e45159f4c0b3150c7416d3f6b211cf9278f5bc3ea10622c893cca2ae9",
+      "source": "Idle/1.wav",
+      "input_rms_dbfs": -20.792657076113752
+    },
+    {
+      "path": "Assets/AudioFX/Jet/Idle/Loops/Idle2.wav",
+      "seconds": 11.25,
+      "frames": 496125,
+      "sample_rate": 44100,
+      "channels": 2,
+      "rms_dbfs": -31.58636747100122,
+      "true_peak_dbtp": -17.19699980355102,
+      "loop_sample_jump": 0.0,
+      "ordinary_step_99_9": 0.039306640625,
+      "quietest_50ms_relative_to_median": 0.7659839785566993,
+      "wrap_50ms_relative_to_median": 1.2296312317064129,
+      "max_dc": 3.247826908541194e-08,
+      "sha256": "426210aae6a304733ad6e33d6a7ba465f666b2b252056aa01ec631071b10b826",
+      "source": "Idle/2.wav",
+      "input_rms_dbfs": -31.58636452889578
+    }
+  ]
+}

@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-[RequireComponent(typeof(Car), typeof(AudioSource))]
+[RequireComponent(typeof(AudioSource))]
 public sealed class EngineSound : MonoBehaviour
 {
     [Tooltip("Engine recordings in order from idle to max. Assign any number of clips (at least two), then click Rebuild Engine Loops.")]
@@ -16,6 +16,7 @@ public sealed class EngineSound : MonoBehaviour
     [SerializeField, Range(20f, 20000f)] private float offThrottleCutoff = 1800f;
 
     private Car car;
+    private Boat boat;
     private AudioSource source;
     private AudioClip carrier;
     private volatile EngineSoundMixer mixer;
@@ -53,6 +54,7 @@ public sealed class EngineSound : MonoBehaviour
     private void Awake()
     {
         car = GetComponent<Car>();
+        boat = GetComponent<Boat>();
         source = GetComponent<AudioSource>();
         source.playOnAwake = false;
         source.loop = true;
@@ -68,6 +70,8 @@ public sealed class EngineSound : MonoBehaviour
     {
         try
         {
+            if (car == null && boat == null)
+                throw new InvalidOperationException("Engine Sound needs a Car or Boat on the same GameObject.");
             if (samples == null || sampleCycles == null || samples.Length != sampleCycles.Length)
                 throw new InvalidOperationException("Samples changed. Click Rebuild Engine Loops in the Engine Sound Inspector before playing.");
             var loops = new EngineSoundMixer.Loop[samples.Length];
@@ -104,10 +108,12 @@ public sealed class EngineSound : MonoBehaviour
     private void Update()
     {
         EngineSoundMixer active = mixer;
-        if (active == null || car == null) return;
-        active.TargetSpeed = car.MotorSpeedFraction;
+        if (active == null) return;
+        // Cars follow their driven wheels; boats follow the engine throttle,
+        // so an unloaded propeller can rev even while the hull is out of water.
+        active.TargetSpeed = boat != null ? boat.ThrottleFraction : car.MotorSpeedFraction;
         UpdateGain();
-        active.TargetOffThrottle = car.IsThrottling ? 0f : 1f;
+        active.TargetOffThrottle = (boat != null ? boat.IsThrottling : car.IsThrottling) ? 0f : 1f;
         active.OffThrottleCutoff = offThrottleCutoff;
     }
 

@@ -10,14 +10,19 @@ public sealed class VehicleSnapshot : IDisposable
     public Bounds bounds;
 
     public static VehicleSnapshot Capture(Vehicle vehicle)
+        => Capture(vehicle.transform, vehicle.Body.transform);
+
+    // Also used for enemy death: capture any assembled sprite hierarchy in an
+    // unscaled reference frame, without requiring it to inherit Vehicle.
+    public static VehicleSnapshot Capture(Transform root, Transform reference)
     {
-        Shader shader = Resources.Load<Shader>("VehiclePaper");
+        Shader shader = ProjectAssets.Current.VehiclePaper;
         if (shader == null) throw new InvalidOperationException("VehiclePaper shader is missing.");
-        var renderers = vehicle.GetComponentsInChildren<SpriteRenderer>().Where(s => s.enabled && s.sprite != null)
+        var renderers = root.GetComponentsInChildren<SpriteRenderer>().Where(s => s.enabled && s.sprite != null)
             .OrderBy(s => SortingLayer.GetLayerValueFromID(s.sortingLayerID)).ThenBy(s => s.sortingOrder).ToArray();
         if (renderers.Length == 0) throw new InvalidOperationException("No visible vehicle sprites to capture.");
         // Keep capture coordinates in world-sized units even for authored chassis scale.
-        Matrix4x4 frame = Matrix4x4.TRS(vehicle.Body.transform.position, vehicle.Body.transform.rotation, Vector3.one).inverse;
+        Matrix4x4 frame = Matrix4x4.TRS(reference.position, reference.rotation, Vector3.one).inverse;
         var bounds = new Bounds(); bool first = true;
         foreach (var renderer in renderers) foreach (var vertex in renderer.sprite.vertices)
         {

@@ -25,10 +25,32 @@ public class LevelSceneManager : MonoBehaviour
     public Vehicle CurrentVehicle => vehicle;
     public Level CurrentLevel { get; private set; }
     public bool IsRunning { get; private set; }
+    public bool IsPaused { get; private set; }
     public bool IsCompleted { get; private set; }
+    public bool IsGameOver { get; private set; }
     public float ElapsedTime { get; private set; }
     public int EarnedStars { get; private set; }
     public Vector3 SpawnPosition => start.position + (Vector3)spawnOffset;
+    public float LevelProgress
+    {
+        get
+        {
+            if (IsCompleted) return 1f;
+            Vehicle active = stageController != null ? stageController.PhysicsVehicle : vehicle;
+            return start != null && finish != null && active != null && active.Body != null
+                ? Mathf.InverseLerp(start.position.x, finish.bounds.center.x, active.Body.position.x) : 0f;
+        }
+    }
+    public float CurrentSpeedKmh
+    {
+        get
+        {
+            Vehicle active = stageController != null ? stageController.PhysicsVehicle : vehicle;
+            return active != null && active.Body != null ? active.Body.linearVelocity.magnitude * 3.6f : 0f;
+        }
+    }
+    private float pausedTimeScale;
+    private bool listenerWasPaused;
 
     private void Start()
     {
@@ -52,10 +74,11 @@ public class LevelSceneManager : MonoBehaviour
 
     private void Update()
     {
-        if (IsRunning)
+        if (IsRunning && !IsPaused)
+        {
             ElapsedTime += Time.deltaTime;
-        if ((IsRunning || IsCompleted) && Input.GetKeyDown(KeyCode.R))
-            RestartLevel();
+            if (Input.GetKeyDown(KeyCode.R)) stageController.RecoverVehicle();
+        }
     }
 
     public bool StartLevel(Level level, GameObject[] slots, IReadOnlyDictionary<Enum, KeyCode>[] bindings)
@@ -91,8 +114,10 @@ public class LevelSceneManager : MonoBehaviour
 
     private bool BeginRun()
     {
+        ClearPause();
         IsRunning = false;
         IsCompleted = false;
+        IsGameOver = false;
         Time.timeScale = 0f;
         stageController.SetLoadout(runSlots, runBindings);
         vehicle = null;
@@ -128,7 +153,7 @@ public class LevelSceneManager : MonoBehaviour
     public void SetActiveVehicle(Vehicle activeVehicle, bool snapCamera)
     {
         vehicle = activeVehicle;
-        vehicle.ControlsEnabled = IsRunning;
+        vehicle.ControlsEnabled = IsRunning && !IsPaused && !vehicle.IsDepleted;
         foreach (CarCollision collision in vehicle.GetComponentsInChildren<CarCollision>(true))
             collision.Initialize(this, vehicle);
         followCamera.SetTarget(vehicle.Body.transform, snapCamera);
@@ -138,7 +163,7 @@ public class LevelSceneManager : MonoBehaviour
 
     public void HandleFinishTrigger(Collider2D other, Vehicle source)
     {
-        if (!IsRunning || source == null || (source != vehicle && (stageController == null || !stageController.IsTransitionSource(source))) ||
+        if (!IsRunning || IsPaused || source == null || (source != vehicle && (stageController == null || !stageController.IsTransitionSource(source))) ||
             other == null || other != finish || !other.isTrigger)
             return;
         IsRunning = false;
@@ -156,12 +181,53 @@ public class LevelSceneManager : MonoBehaviour
             BeginRun();
     }
 
+    public void PauseLevel()
+    {
+        if (!IsRunning || IsPaused) return;
+        pausedTimeScale = Time.timeScale;
+        listenerWasPaused = AudioListener.pause;
+        IsPaused = true;
+        if (vehicle != null) vehicle.ControlsEnabled = false;
+        Time.timeScale = 0f;
+        AudioListener.pause = true;
+        menuUI.ShowPause(ElapsedTime);
+    }
+
+    public void ContinueLevel()
+    {
+        if (!IsRunning || !IsPaused) return;
+        ClearPause();
+        Time.timeScale = pausedTimeScale;
+        if (vehicle != null) vehicle.ControlsEnabled = !vehicle.IsTransforming && !vehicle.IsDepleted;
+        menuUI.ResumeGameplay();
+    }
+
+    private void ClearPause()
+    {
+        if (!IsPaused) return;
+        IsPaused = false;
+        AudioListener.pause = listenerWasPaused;
+    }
+
+    public void GameOver()
+    {
+        if (!IsRunning || IsPaused) return;
+        IsRunning = false;
+        stageController.FinishTransformation();
+        IsGameOver = true;
+        if (vehicle != null) vehicle.ControlsEnabled = false;
+        Time.timeScale = 0f;
+        menuUI.ShowGameOver(ElapsedTime);
+    }
+
     public void ReturnToGarage()
     {
+        ClearPause();
         IsRunning = false;
         IsCompleted = false;
-        Time.timeScale = 0f;
+        IsGameOver = false;
         stageController.ClearVehicle();
+        Time.timeScale = 0f;
         vehicle = null;
         followCamera.SetTarget(null);
         ClearLevel();
@@ -184,6 +250,7 @@ public class LevelSceneManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        ClearPause();
         ClearLevel();
         // A paused menu must not leave the editor or the next scene paused.
         Time.timeScale = 1f;
